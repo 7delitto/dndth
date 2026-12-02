@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <rect width="80" height="80" rx="16" fill="#1C2128" />
+  <rect x="4" y="4" width="72" height="72" rx="13" stroke="#D98A1C" stroke-width="2.5" />
+  <path d="M40 16L58 26.5V47.5L40 58L22 47.5V26.5L40 16Z" fill="#D98A1C" fill-opacity="0.18" stroke="#D98A1C" stroke-width="2.2" stroke-linejoin="round" />
+  <text x="40" y="44" text-anchor="middle" fill="#F9F7F2" font-family="system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="1">HC</text>
+  <text x="40" y="68" text-anchor="middle" fill="#D98A1C" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">HAVEN</text>
+</svg>
