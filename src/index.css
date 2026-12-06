@@ -260,7 +260,7 @@
   top: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  padding: 2.5px 8px;
+  padding: 3px 10px;
   border-radius: 6px;
   background-color: #13171D;
   border: 1px solid var(--dnd-accent);
@@ -270,12 +270,23 @@
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
-  max-width: 148px;
+  max-width: 240px;
   overflow: hidden;
   text-overflow: ellipsis;
   box-shadow: 0 4px 12px rgba(7, 10, 15, 0.45);
   pointer-events: none;
   transition: opacity 140ms ease;
+}
+
+@media (min-width: 1024px) {
+  .dndth-logo-pin__caption {
+    max-width: 290px;
+  }
+}
+
+.dndth-logo-pin--selected .dndth-logo-pin__caption,
+.dndth-logo-pin:hover .dndth-logo-pin__caption {
+  max-width: 320px;
 }
 
 /* Hide dense overlapping captions when zoomed out; reveal on hover or selection */
