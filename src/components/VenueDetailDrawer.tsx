@@ -320,7 +320,7 @@ export function VenueDetailDrawer({
 
             {transitInfo && (
               <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
-                <TrainFront className="w-4 h-4 text-[#7DD3FC] mt-0.5 shrink-0" aria-hidden="true" />
+                <TrainFront className="w-4 h-4 text-[#97A3B5] mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
                   <dt className="text-[#97A3B5]">รถไฟฟ้าใกล้สุด (BTS / MRT)</dt>
                   <dd className="font-semibold mt-0.5">
@@ -329,7 +329,7 @@ export function VenueDetailDrawer({
                         href={transitInfo.directionsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#7DD3FC] hover:text-[#EFECE6] underline"
+                        className="text-[#EFECE6] hover:text-[#F2C679] underline decoration-[#5C6675] hover:decoration-[#F2C679] underline-offset-2 transition-colors"
                       >
                         {transitInfo.label} (ดูเส้นทาง)
                       </a>

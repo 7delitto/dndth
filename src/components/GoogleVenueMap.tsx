@@ -113,6 +113,7 @@ export function GoogleVenueMap({
   const onSelectRef = useRef(onSelectVenue);
   const [mapsReady, setMapsReady] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [mapZoom, setMapZoom] = useState<number>(APP_CONFIG.DEFAULT_MAP_ZOOM);
   const [mapTheme, setMapTheme] = useState<MapTheme>(() => {
     if (typeof window === 'undefined') return 'light';
     return window.localStorage.getItem(MAP_THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
@@ -157,6 +158,10 @@ export function GoogleVenueMap({
         });
 
         mapRef.current = map;
+        map.addListener('zoom_changed', () => {
+          const z = map.getZoom();
+          if (typeof z === 'number') setMapZoom(z);
+        });
         setMapsReady(true);
       })
       .catch((err) => {
@@ -356,7 +361,11 @@ export function GoogleVenueMap({
   };
 
   return (
-    <div className="relative isolate w-full h-full bg-[#1A2029]">
+    <div
+      className={`relative isolate w-full h-full bg-[#1A2029] ${
+        mapZoom < 13 ? 'dndth-map--compact-pins' : ''
+      }`}
+    >
       <div
         ref={containerRef}
         className="w-full h-full"
@@ -373,53 +382,53 @@ export function GoogleVenueMap({
         </div>
       )}
 
-      {/* Floating map controls */}
-      <div className="pointer-events-none absolute top-3.5 left-3.5 z-[500] flex flex-col items-start gap-2 pr-14">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="pointer-events-auto inline-flex items-center gap-2 min-h-[44px] lg:min-h-[36px] px-3.5 rounded-lg bg-[#13171D]/92 border border-[#2D3646] text-[#EFECE6] text-xs font-medium shadow-[0_6px_18px_rgba(7,10,15,0.35)]">
-            <CalendarClock className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
-            <span>ทุกร้านแนะนำจองล่วงหน้า · แตะโลโก้เพื่อดูรายละเอียด</span>
-          </div>
-
+      {/* Sleek unified floating map toolbar */}
+      <div className="pointer-events-none absolute top-3 left-3 right-3 z-[500] flex flex-col items-start gap-2">
+        <div className="pointer-events-auto inline-flex items-center p-1 rounded-xl bg-[#13171D]/92 border border-[#2D3646] shadow-[0_6px_18px_rgba(7,10,15,0.42)]">
           <button
             type="button"
             onClick={handleLocateMe}
             disabled={isLocating}
-            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.32)] cursor-pointer transition-colors disabled:opacity-70"
+            className="inline-flex items-center gap-1.5 min-h-[38px] lg:min-h-[34px] px-2.5 sm:px-3 rounded-lg hover:bg-[#212834] text-[#EFECE6] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors disabled:opacity-70"
           >
             {isLocating ? (
-              <Loader2 className="w-3.5 h-3.5 text-[#38BDF8] animate-spin" aria-hidden="true" />
+              <Loader2 className="w-3.5 h-3.5 text-[#38BDF8] animate-spin shrink-0" aria-hidden="true" />
             ) : (
-              <Crosshair className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+              <Crosshair className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" aria-hidden="true" />
             )}
-            <span>{isLocating ? 'กำลังหาพิกัด...' : 'พื้นที่ของฉัน'}</span>
+            <span>{isLocating ? 'กำลังหา...' : 'พื้นที่ของฉัน'}</span>
           </button>
 
           {venues.length > 0 && (
-            <button
-              type="button"
-              onClick={handleFitAll}
-              className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#C6CDD8] hover:text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.32)] cursor-pointer transition-colors"
-            >
-              <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>ดูทั้งประเทศ</span>
-            </button>
+            <>
+              <span className="w-px h-4 bg-[#2D3646] mx-0.5 shrink-0" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={handleFitAll}
+                className="inline-flex items-center gap-1.5 min-h-[38px] lg:min-h-[34px] px-2.5 sm:px-3 rounded-lg hover:bg-[#212834] text-[#C6CDD8] hover:text-[#EFECE6] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>ทั้งประเทศ</span>
+              </button>
+            </>
           )}
 
+          <span className="w-px h-4 bg-[#2D3646] mx-0.5 shrink-0" aria-hidden="true" />
           <button
             type="button"
             onClick={handleToggleMapTheme}
-            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.32)] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[38px] lg:min-h-[34px] px-2.5 sm:px-3 rounded-lg hover:bg-[#212834] text-[#EFECE6] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+            title={mapTheme === 'light' ? 'สลับเป็นแผนที่เข้ม' : 'สลับเป็นแผนที่สว่าง'}
           >
             {mapTheme === 'light' ? (
               <>
-                <Moon className="w-3.5 h-3.5 text-[#D98A1C]" aria-hidden="true" />
-                <span>แผนที่เข้ม</span>
+                <Moon className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
+                <span className="hidden sm:inline">แผนที่เข้ม</span>
               </>
             ) : (
               <>
-                <Sun className="w-3.5 h-3.5 text-[#D98A1C]" aria-hidden="true" />
-                <span>แผนที่สว่าง</span>
+                <Sun className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
+                <span className="hidden sm:inline">แผนที่สว่าง</span>
               </>
             )}
           </button>
@@ -433,6 +442,14 @@ export function GoogleVenueMap({
             {locationNotice}
           </div>
         )}
+      </div>
+
+      {/* Discreet desktop-only hint at bottom-left */}
+      <div className="pointer-events-none hidden lg:flex absolute bottom-5 left-3.5 z-[500]">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#13171D]/88 border border-[#2D3646] text-[#C6CDD8] text-[11px] font-medium shadow-[0_6px_16px_rgba(7,10,15,0.38)]">
+          <CalendarClock className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
+          <span>ทุกร้านแนะนำจองล่วงหน้า · คลิกหมุดเพื่อดูรายละเอียด</span>
+        </div>
       </div>
     </div>
   );

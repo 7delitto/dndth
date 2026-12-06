@@ -6,7 +6,6 @@ import {
   Plus,
   RotateCcw,
   SearchX,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { AdminApprovalModal } from './components/AdminApprovalModal';
 import { FilterBar } from './components/FilterBar';
@@ -493,7 +492,10 @@ export function App() {
       <MobileViewToggle
         activeView={mobileView}
         resultCount={filteredVenues.length}
+        activeFilterCount={activeFilterCount}
+        filtersOpen={mobileMapFiltersOpen}
         onChange={handleSwitchMobileView}
+        onToggleFilters={() => setMobileMapFiltersOpen((prev) => !prev)}
       />
 
       <main className="relative flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[468px_1fr] overflow-hidden">
@@ -643,27 +645,9 @@ export function App() {
             mobileView === 'map' ? 'flex' : 'hidden'
           } lg:flex flex-col relative flex-1 min-h-0 overflow-hidden`}
         >
-          {/* Mobile-only compact filter toggle bar above map */}
-          <div className="lg:hidden shrink-0 bg-[#1C222C] border-b border-[#2D3646]">
-            <div className="px-4 py-1.5 flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => setMobileMapFiltersOpen((prev) => !prev)}
-                aria-expanded={mobileMapFiltersOpen}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#161B23] border border-[#394457] text-xs font-semibold text-[#EFECE6] cursor-pointer"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>
-                  ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
-                </span>
-              </button>
-
-              <span className="text-xs text-[#97A3B5] tabular-nums">
-                แสดง {filteredVenues.length} หมุดบนแผนที่
-              </span>
-            </div>
-
-            {mobileMapFiltersOpen && (
+          {/* Mobile-only expandable filter drawer above map */}
+          {mobileMapFiltersOpen && (
+            <div className="lg:hidden shrink-0 bg-[#1C222C] border-b border-[#2D3646]">
               <FilterBar
                 filters={filters}
                 provinces={provinces}
@@ -671,8 +655,8 @@ export function App() {
                 onChange={setFilters}
                 onReset={handleResetFilters}
               />
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="relative flex-1 min-h-0">
             {APP_CONFIG.GOOGLE_MAPS_API_KEY.trim() ? (

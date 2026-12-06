@@ -17,7 +17,7 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="shrink-0 bg-[#13171D] text-[#EFECE6] border-b-2 border-[#D98A1C]">
-      <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="h-14 lg:h-16 px-3.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div
             className="w-9 h-9 rounded-lg bg-[#D98A1C] text-[#13171D] flex items-center justify-center shrink-0"
@@ -72,10 +72,11 @@ export function Header({
           <button
             type="button"
             onClick={onOpenEditor}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] active:bg-[#C27812] text-[#13171D] font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[40px] lg:min-h-[44px] px-3 sm:px-4 rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] active:bg-[#C27812] text-[#13171D] font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[2.5] shrink-0" aria-hidden="true" />
-            <span>เพิ่มร้าน / อัปเดตข้อมูล</span>
+            <span className="sm:hidden">เพิ่มร้าน</span>
+            <span className="hidden sm:inline">เพิ่มร้าน / อัปเดตข้อมูล</span>
           </button>
         </div>
       </div>

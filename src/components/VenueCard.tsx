@@ -157,7 +157,7 @@ export function VenueCard({
             <span className="text-[11px] font-medium text-[#97A3B5] mr-0.5">
               ระบบเกม:
             </span>
-            {venue.systems.map((system) => (
+            {venue.systems.slice(0, 4).map((system) => (
               <span
                 key={system}
                 className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#181D26] border border-[#2D3646] text-[#C6CDD8]"
@@ -165,6 +165,11 @@ export function VenueCard({
                 {system}
               </span>
             ))}
+            {venue.systems.length > 4 && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#181D26] border border-[#2D3646] text-[#97A3B5] tabular-nums">
+                +{venue.systems.length - 4}
+              </span>
+            )}
           </div>
         )}
 
@@ -248,7 +253,7 @@ export function VenueCard({
               {transitInfo && (
                 <div className="flex items-start gap-1.5">
                   <TrainFront
-                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#7DD3FC]"
+                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#97A3B5]"
                     aria-hidden="true"
                   />
                   <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
@@ -259,7 +264,7 @@ export function VenueCard({
                           href={transitInfo.directionsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#7DD3FC] hover:text-[#EFECE6] underline"
+                          className="text-[#EFECE6] hover:text-[#F2C679] underline decoration-[#5C6675] hover:decoration-[#F2C679] underline-offset-2 transition-colors"
                           title="เปิดเส้นทางจากสถานีรถไฟฟ้าที่ใกล้ที่สุดใน Google Maps"
                         >
                           {transitInfo.label}
@@ -342,9 +347,9 @@ export function VenueCard({
               {venue.notes}
             </p>
           ) : (
-            <div className="mt-2.5 px-3 py-2 rounded-lg bg-[#2B2317] border border-[#6B4D1D] text-xs font-medium text-[#F2C679] flex items-start gap-2">
-              <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
-              <span>{venue.notes}</span>
+            <div className="mt-2.5 px-3 py-2 rounded-lg bg-[#181D26] border border-[#2A3342] text-xs text-[#C6CDD8] leading-relaxed flex items-start gap-2">
+              <Info className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#D98A1C]" aria-hidden="true" />
+              <span className="line-clamp-2">{venue.notes}</span>
             </div>
           ))}
 
