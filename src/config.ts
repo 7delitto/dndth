@@ -14,7 +14,7 @@ export const APP_CONFIG = {
    * Google Maps JavaScript API Key.
    * Leave empty ("") to use OpenStreetMap; paste your AIza... key to use real Google Maps.
    */
-  GOOGLE_MAPS_API_KEY: '',
+  GOOGLE_MAPS_API_KEY: 'AIzaSyBQlnu5ya0EK7CC6cHkVhV4jFI6XgeRXG0',
 
   /** Published Google Sheets CSV URL. Empty string falls back to src/data/venues.json. */
   GOOGLE_SHEETS_CSV_URL: '',
