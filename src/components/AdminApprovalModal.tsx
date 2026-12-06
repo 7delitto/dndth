@@ -77,7 +77,7 @@ export function AdminApprovalModal({
       setPinInput('');
       onUnlock();
     } else {
-      setPinError('รหัส PIN ไม่ถูกต้อง (ตั้งค่ารหัสได้ที่ src/config.ts)');
+      setPinError('รหัส PIN ไม่ถูกต้อง');
     }
   };
 
@@ -136,7 +136,7 @@ export function AdminApprovalModal({
                 <Lock className="w-5 h-5" aria-hidden="true" />
               </div>
               <p className="text-xs text-[#C6CDD8] leading-relaxed">
-                กรอกรหัส PIN แอดมิน (ค่าเริ่มต้น <code className="px-1.5 py-0.5 rounded bg-[#13171D] text-[#F2C679]">1234</code> สามารถเปลี่ยนได้ใน <code className="px-1 py-0.5 rounded bg-[#13171D] text-[#C6CDD8]">src/config.ts</code>)
+                กรอกรหัส PIN แอดมิน
               </p>
               <input
                 type="password"

@@ -35,9 +35,8 @@ export const APP_CONFIG = {
 
   /**
    * Admin PIN to unlock the in-app Approval Queue ("แอดมิน").
-   * Change this to your own private code before deploying publicly.
    */
-  ADMIN_PIN: '1234',
+  ADMIN_PIN: '8705',
 
   /**
    * Optional webhook URL (e.g. Discord Webhook or Google Apps Script) to receive
