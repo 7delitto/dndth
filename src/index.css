@@ -2,16 +2,20 @@
 @import "leaflet/dist/leaflet.css";
 
 :root {
-  --dnd-header: #1C2128;
+  color-scheme: dark;
+  --dnd-header: #13171D;
+  --dnd-rail: #171C24;
+  --dnd-band: #1C222C;
+  --dnd-card: #212834;
+  --dnd-input: #161B23;
+  --dnd-border: #2D3646;
+  --dnd-border-strong: #394457;
+  --dnd-ink: #EFECE6;
+  --dnd-ink-secondary: #C6CDD8;
+  --dnd-ink-muted: #97A3B5;
   --dnd-accent: #D98A1C;
-  --dnd-accent-hover: #C27812;
-  --dnd-rail: #F5F2EB;
-  --dnd-band: #EFECE3;
-  --dnd-card: #FFFFFF;
-  --dnd-border: #DDD6C7;
-  --dnd-border-strong: #C5BCA7;
-  --dnd-ink: #1C2128;
-  --dnd-ink-muted: #525B66;
+  --dnd-accent-hover: #E59A2C;
+  --dnd-accent-active: #C27812;
 }
 
 @layer base {
@@ -38,8 +42,8 @@
   }
 
   ::selection {
-    background-color: #FEF3DC;
-    color: #1C2128;
+    background-color: rgba(217, 138, 28, 0.3);
+    color: #F5F2EB;
   }
 
   a {
@@ -84,21 +88,27 @@
   border-radius: 9999px;
 }
 
-/* Leaflet map refinements */
+/* Dark Leaflet map refinements */
 .leaflet-container {
   font-family: 'Noto Sans Thai', system-ui, sans-serif;
-  background-color: #E7E4DC;
+  background-color: #151A22;
 }
 
 .leaflet-tile-pane {
-  filter: saturate(0.84) contrast(1.02);
+  filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(55%);
+}
+
+/* Prevent faint 1px subpixel tile seams on high-DPI displays */
+.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+  outline: 1px solid transparent;
 }
 
 .leaflet-control-zoom {
-  border: 1px solid var(--dnd-border) !important;
+  border: 1px solid var(--dnd-border-strong) !important;
   border-radius: 8px !important;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(28, 33, 40, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(7, 10, 15, 0.45) !important;
 }
 
 .leaflet-control-zoom a {
@@ -106,7 +116,7 @@
   height: 44px !important;
   line-height: 44px !important;
   color: var(--dnd-ink) !important;
-  background-color: #FFFFFF !important;
+  background-color: #1C222C !important;
   border-bottom-color: var(--dnd-border) !important;
   font-weight: 700 !important;
   font-size: 18px !important;
@@ -122,17 +132,21 @@
 }
 
 .leaflet-control-zoom a:hover {
-  background-color: var(--dnd-rail) !important;
+  background-color: #262F3D !important;
 }
 
 .leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.88) !important;
+  background: rgba(19, 23, 29, 0.88) !important;
   color: var(--dnd-ink-muted) !important;
   font-size: 11px !important;
   padding: 2px 8px !important;
 }
 
-/* Custom Venue Logo Map Pins */
+.leaflet-control-attribution a {
+  color: var(--dnd-ink-secondary) !important;
+}
+
+/* Custom Venue Logo Map Pins (Dark Slate Mode) */
 .dndth-marker-wrapper {
   background: transparent;
   border: none;
@@ -154,9 +168,9 @@
   height: 48px;
   padding: 3px;
   border-radius: 12px;
-  background-color: #FFFFFF;
-  border: 2.5px solid #1C2128;
-  box-shadow: 0 6px 16px rgba(28, 33, 40, 0.28);
+  background-color: #212834;
+  border: 2px solid #C8C1B4;
+  box-shadow: 0 8px 20px rgba(7, 10, 15, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,9 +184,9 @@
   bottom: -7px;
   width: 11px;
   height: 11px;
-  background-color: #FFFFFF;
-  border-right: 2.5px solid #1C2128;
-  border-bottom: 2.5px solid #1C2128;
+  background-color: #212834;
+  border-right: 2px solid #C8C1B4;
+  border-bottom: 2px solid #C8C1B4;
   transform: translateX(-50%) rotate(45deg);
   transition: border-color 160ms ease;
 }
@@ -183,14 +197,14 @@
   border-radius: 8px;
   object-fit: cover;
   display: block;
-  background-color: #1C2128;
+  background-color: #13171D;
 }
 
 .dndth-logo-pin__fallback {
   width: 100%;
   height: 100%;
   border-radius: 8px;
-  background-color: #1C2128;
+  background-color: #13171D;
   color: #D98A1C;
   font-family: 'Anuphan', 'Noto Sans Thai', sans-serif;
   font-size: 14px;
@@ -203,29 +217,30 @@
 
 .dndth-logo-pin__caption {
   margin-top: 8px;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background-color: rgba(28, 33, 40, 0.92);
-  color: #F9F7F2;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: rgba(19, 23, 29, 0.94);
+  border: 1px solid #394457;
+  color: #EFECE6;
   font-family: 'Anuphan', 'Noto Sans Thai', sans-serif;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.25;
   white-space: nowrap;
-  max-width: 158px;
+  max-width: 162px;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 3px 10px rgba(28, 33, 40, 0.24);
+  box-shadow: 0 4px 14px rgba(7, 10, 15, 0.48);
 }
 
 .dndth-logo-pin--closed .dndth-logo-pin__frame {
-  border-color: #6B7280;
+  border-color: #5C6675;
   filter: grayscale(0.9);
-  opacity: 0.82;
+  opacity: 0.78;
 }
 
 .dndth-logo-pin--closed .dndth-logo-pin__frame::after {
-  border-color: #6B7280;
+  border-color: #5C6675;
 }
 
 .dndth-logo-pin:hover,
@@ -236,7 +251,7 @@
 .dndth-logo-pin:hover .dndth-logo-pin__frame,
 .dndth-logo-pin--hovered .dndth-logo-pin__frame {
   border-color: var(--dnd-accent);
-  box-shadow: 0 10px 22px rgba(28, 33, 40, 0.34);
+  box-shadow: 0 12px 26px rgba(7, 10, 15, 0.65);
 }
 
 .dndth-logo-pin:hover .dndth-logo-pin__frame::after,
@@ -250,7 +265,7 @@
 
 .dndth-logo-pin--selected .dndth-logo-pin__frame {
   border-color: var(--dnd-accent);
-  box-shadow: 0 0 0 4px rgba(217, 138, 28, 0.34), 0 10px 24px rgba(28, 33, 40, 0.36);
+  box-shadow: 0 0 0 4px rgba(217, 138, 28, 0.32), 0 12px 28px rgba(7, 10, 15, 0.7);
 }
 
 .dndth-logo-pin--selected .dndth-logo-pin__frame::after {
@@ -259,7 +274,39 @@
 
 .dndth-logo-pin--selected .dndth-logo-pin__caption {
   background-color: var(--dnd-accent);
-  color: #14181E;
+  border-color: var(--dnd-accent);
+  color: #13171D;
+}
+
+/* User current location indicator */
+.dndth-user-marker {
+  background: transparent;
+  border: none;
+}
+
+.dndth-user-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #38BDF8;
+  border: 2.5px solid #EFECE6;
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22), 0 2px 10px rgba(7, 10, 15, 0.5);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes userPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22), 0 2px 10px rgba(7, 10, 15, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(56, 189, 248, 0.08), 0 2px 10px rgba(7, 10, 15, 0.5);
+  }
+}
+
+.dndth-user-dot {
+  animation: userPulse 2.6s ease-in-out infinite;
 }
 
 @keyframes drawerEnter {
@@ -280,6 +327,7 @@
 @media (prefers-reduced-motion: reduce) {
   .dndth-logo-pin,
   .dndth-logo-pin__frame,
+  .dndth-user-dot,
   .drawer-enter {
     animation: none;
     transition: none;

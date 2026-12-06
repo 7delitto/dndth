@@ -16,10 +16,12 @@ import { VenueMap } from './components/VenueMap';
 import { APP_CONFIG, isPlaceholderFormUrl } from './config';
 import { loadVenues } from './lib/csvLoader';
 import {
+  calculateDistanceKm,
   countActiveFilters,
   filterVenues,
   getUniqueProvinces,
   getUniqueSystems,
+  type UserCoordinates,
 } from './lib/venueHelpers';
 import type { Venue, VenueFilters } from './types/venue';
 
@@ -38,19 +40,19 @@ function VenueListSkeleton() {
       {[0, 1, 2].map((index) => (
         <div
           key={index}
-          className="rounded-xl bg-[#FFFFFF] border border-[#DDD6C7] p-4 space-y-3 animate-pulse"
+          className="rounded-xl bg-[#212834] border border-[#2D3646] p-4 space-y-3 animate-pulse"
         >
           <div className="flex items-center justify-between gap-2">
-            <div className="h-5 w-3/5 rounded bg-[#EFECE3]" />
-            <div className="h-5 w-24 rounded bg-[#F5F2EB]" />
+            <div className="h-5 w-3/5 rounded bg-[#2A3342]" />
+            <div className="h-5 w-24 rounded bg-[#181D26]" />
           </div>
-          <div className="h-4 w-1/2 rounded bg-[#F5F2EB]" />
+          <div className="h-4 w-1/2 rounded bg-[#181D26]" />
           <div className="flex gap-2">
-            <div className="h-6 w-20 rounded-md bg-[#F5F2EB]" />
-            <div className="h-6 w-24 rounded-md bg-[#F5F2EB]" />
-            <div className="h-6 w-16 rounded-md bg-[#F5F2EB]" />
+            <div className="h-6 w-20 rounded-md bg-[#181D26]" />
+            <div className="h-6 w-24 rounded-md bg-[#181D26]" />
+            <div className="h-6 w-16 rounded-md bg-[#181D26]" />
           </div>
-          <div className="h-10 w-full rounded-lg bg-[#EFECE3]" />
+          <div className="h-10 w-full rounded-lg bg-[#2A3342]" />
         </div>
       ))}
     </div>
@@ -69,6 +71,48 @@ export function App() {
   const [mobileView, setMobileView] = useState<MobileView>('list');
   const [mobileMapFiltersOpen, setMobileMapFiltersOpen] = useState(false);
 
+  const [userLocation, setUserLocation] = useState<UserCoordinates | null>(null);
+  const [isLocating, setIsLocating] = useState(false);
+  const [locationNotice, setLocationNotice] = useState<string | undefined>();
+
+  const requestUserLocation = useCallback((silentOnFailure: boolean) => {
+    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
+      if (!silentOnFailure) {
+        setLocationNotice('เบราว์เซอร์นี้ไม่รองรับการค้นหาพิกัด');
+      }
+      return;
+    }
+
+    setIsLocating(true);
+    setLocationNotice(undefined);
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+        setIsLocating(false);
+      },
+      (error) => {
+        setIsLocating(false);
+        if (!silentOnFailure) {
+          if (error.code === error.PERMISSION_DENIED) {
+            setLocationNotice('กรุณาอนุญาตการเข้าถึงตำแหน่งในเบราว์เซอร์เพื่อซูมเข้าพื้นที่ของคุณ');
+          } else {
+            setLocationNotice('ไม่สามารถดึงพิกัดปัจจุบันได้ แสดงแผนที่โซนกรุงเทพฯ แทน');
+          }
+        }
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 6000,
+        maximumAge: 300000,
+      },
+    );
+  }, []);
+
+  // Load venues and gently request user location on startup
   useEffect(() => {
     const controller = new AbortController();
 
@@ -88,8 +132,10 @@ export function App() {
         setIsLoading(false);
       });
 
+    requestUserLocation(true);
+
     return () => controller.abort();
-  }, []);
+  }, [requestUserLocation]);
 
   const provinces = useMemo(() => getUniqueProvinces(venues), [venues]);
   const systems = useMemo(() => getUniqueSystems(venues), [venues]);
@@ -102,10 +148,24 @@ export function App() {
     [venues],
   );
 
-  const filteredVenues = useMemo(
-    () => filterVenues(venues, filters),
-    [venues, filters],
-  );
+  const distanceMap = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!userLocation) return map;
+    for (const venue of venues) {
+      map.set(venue.id, calculateDistanceKm(userLocation, { lat: venue.lat, lng: venue.lng }));
+    }
+    return map;
+  }, [venues, userLocation]);
+
+  const filteredVenues = useMemo(() => {
+    const matched = filterVenues(venues, filters);
+    if (!userLocation) return matched;
+    return [...matched].sort((a, b) => {
+      const distA = distanceMap.get(a.id) ?? Number.POSITIVE_INFINITY;
+      const distB = distanceMap.get(b.id) ?? Number.POSITIVE_INFINITY;
+      return distA - distB;
+    });
+  }, [venues, filters, userLocation, distanceMap]);
 
   const drawerVenue = useMemo(
     () => venues.find((v) => v.id === drawerVenueId) ?? null,
@@ -153,7 +213,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="h-dvh flex flex-col bg-[#F5F2EB] text-[#1C2128] overflow-hidden">
+    <div className="h-dvh flex flex-col bg-[#171C24] text-[#EFECE6] overflow-hidden">
       <Header totalActiveCount={activeVenueTotal} />
 
       <MobileViewToggle
@@ -168,7 +228,7 @@ export function App() {
           aria-label="รายชื่อร้าน D&D และ TRPG"
           className={`${
             mobileView === 'list' ? 'flex' : 'hidden'
-          } lg:flex flex-col flex-1 min-h-0 bg-[#F5F2EB] lg:border-r lg:border-[#DDD6C7] overflow-hidden`}
+          } lg:flex flex-col flex-1 min-h-0 bg-[#171C24] lg:border-r lg:border-[#2D3646] overflow-hidden`}
         >
           <FilterBar
             filters={filters}
@@ -179,14 +239,18 @@ export function App() {
           />
 
           {/* Result summary & source bar */}
-          <div className="shrink-0 px-4 sm:px-5 py-2 bg-[#F5F2EB] border-b border-[#E5DFD3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#525B66]">
+          <div className="shrink-0 px-4 sm:px-5 py-2 bg-[#171C24] border-b border-[#252D3B] flex flex-wrap items-center justify-between gap-2 text-xs text-[#97A3B5]">
             <div className="font-medium tabular-nums">
               {isLoading ? (
                 'กำลังโหลดรายชื่อร้าน...'
               ) : (
                 <>
-                  พบ <strong className="text-[#1C2128]">{filteredVenues.length}</strong> ร้าน
-                  {activeFilterCount > 0 ? ' ตามตัวกรองที่เลือก' : ' ที่เปิดให้บริการ'}
+                  พบ <strong className="text-[#EFECE6]">{filteredVenues.length}</strong> ร้าน
+                  {userLocation
+                    ? ' · เรียงจากใกล้คุณ'
+                    : activeFilterCount > 0
+                      ? ' ตามตัวกรองที่เลือก'
+                      : ' ที่เปิดให้บริการ'}
                 </>
               )}
             </div>
@@ -200,13 +264,13 @@ export function App() {
                     onChange={(e) =>
                       setFilters({ ...filters, showClosed: e.target.checked })
                     }
-                    className="rounded border-[#C9BFA9] accent-[#1C2128]"
+                    className="rounded border-[#394457] accent-[#D98A1C]"
                   />
                   <span>รวมร้านปิด ({closedVenueTotal})</span>
                 </label>
               )}
 
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#636C77]">
+              <span className="inline-flex items-center gap-1 text-[11px] text-[#97A3B5]">
                 <Database className="w-3 h-3" aria-hidden="true" />
                 {dataSource === 'sheets' ? 'Google Sheets' : 'ฐานข้อมูลตั้งต้น'}
               </span>
@@ -216,7 +280,7 @@ export function App() {
           {fallbackNotice && (
             <div
               role="status"
-              className="shrink-0 mx-4 sm:mx-5 mt-3 px-3 py-2 rounded-lg bg-[#FEF3DC] border border-[#E7C278] text-xs text-[#7C4A07] flex items-start gap-2"
+              className="shrink-0 mx-4 sm:mx-5 mt-3 px-3 py-2 rounded-lg bg-[#2B2317] border border-[#6B4D1D] text-xs text-[#F2C679] flex items-start gap-2"
             >
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
               <span>{fallbackNotice}</span>
@@ -228,15 +292,15 @@ export function App() {
             {isLoading ? (
               <VenueListSkeleton />
             ) : filteredVenues.length === 0 ? (
-              <div className="rounded-xl bg-[#FFFFFF] border border-[#DDD6C7] p-6 text-center space-y-3">
-                <div className="w-11 h-11 mx-auto rounded-full bg-[#EFECE3] text-[#525B66] flex items-center justify-center">
+              <div className="rounded-xl bg-[#212834] border border-[#2D3646] p-6 text-center space-y-3">
+                <div className="w-11 h-11 mx-auto rounded-full bg-[#181D26] text-[#97A3B5] flex items-center justify-center">
                   <SearchX className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1">
-                  <h2 className="font-display text-base font-bold text-[#1C2128]">
+                  <h2 className="font-display text-base font-bold text-[#EFECE6]">
                     ไม่พบร้านที่ตรงกับเงื่อนไขนี้
                   </h2>
-                  <p className="text-xs text-[#525B66] max-w-[34ch] mx-auto leading-relaxed">
+                  <p className="text-xs text-[#97A3B5] max-w-[34ch] mx-auto leading-relaxed">
                     ลองล้างตัวกรองบางตัว เช่น ระบบเกมหรือจังหวัด หรือช่วยเพิ่มร้านที่คุณรู้จักเข้าสู่รายชื่อชุมชน
                   </p>
                 </div>
@@ -244,7 +308,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-[#1C2128] hover:bg-[#2C3440] text-[#FFFFFF] text-xs font-semibold cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-[#EAE5DA] hover:bg-[#F5F2EB] text-[#13171D] text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>ล้างตัวกรองทั้งหมด</span>
@@ -258,7 +322,7 @@ export function App() {
                         ? 'ตั้งค่าลิงก์ Google Form จริงได้ที่ src/config.ts'
                         : undefined
                     }
-                    className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-[#FFFFFF] hover:bg-[#F5F2EB] border border-[#C9BFA9] text-[#1C2128] text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-[#181D26] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>แนะนำร้านใหม่</span>
@@ -271,6 +335,7 @@ export function App() {
                   <VenueCard
                     key={venue.id}
                     venue={venue}
+                    distanceKm={distanceMap.get(venue.id)}
                     isSelected={venue.id === selectedVenueId}
                     onSelect={handleSelectCard}
                     onOpenDetail={handleOpenDetail}
@@ -279,7 +344,7 @@ export function App() {
                 ))}
 
                 {/* Subtle community prompt at end of list */}
-                <footer className="pt-2 pb-4 text-center text-xs text-[#636C77]">
+                <footer className="pt-2 pb-4 text-center text-xs text-[#97A3B5]">
                   <p>
                     รู้จักร้านเล่น D&amp;D หรือ TRPG ที่ยังไม่อยู่ในแผนที่นี้ไหม?{' '}
                     <a
@@ -291,7 +356,7 @@ export function App() {
                           ? 'ตั้งค่าลิงก์ Google Form จริงได้ที่ src/config.ts'
                           : undefined
                       }
-                      className="font-semibold text-[#8C5105] hover:text-[#1C2128] underline"
+                      className="font-semibold text-[#F2C679] hover:text-[#EFECE6] underline"
                     >
                       ช่วยส่งข้อมูลร้านเพิ่มเติม
                     </a>
@@ -302,7 +367,7 @@ export function App() {
           </div>
         </section>
 
-        {/* Right column: Interactive Leaflet map */}
+        {/* Right column: Dark interactive Leaflet map */}
         <section
           aria-label="แผนที่ตำแหน่งร้าน"
           className={`${
@@ -310,13 +375,13 @@ export function App() {
           } lg:flex flex-col relative flex-1 min-h-0 overflow-hidden`}
         >
           {/* Mobile-only compact filter toggle bar above map */}
-          <div className="lg:hidden shrink-0 bg-[#EFECE3] border-b border-[#DDD6C7]">
+          <div className="lg:hidden shrink-0 bg-[#1C222C] border-b border-[#2D3646]">
             <div className="px-4 py-1.5 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setMobileMapFiltersOpen((prev) => !prev)}
                 aria-expanded={mobileMapFiltersOpen}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#FFFFFF] border border-[#C9BFA9] text-xs font-semibold text-[#1C2128] cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#161B23] border border-[#394457] text-xs font-semibold text-[#EFECE6] cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
@@ -324,7 +389,7 @@ export function App() {
                 </span>
               </button>
 
-              <span className="text-xs text-[#525B66] tabular-nums">
+              <span className="text-xs text-[#97A3B5] tabular-nums">
                 แสดง {filteredVenues.length} หมุดบนแผนที่
               </span>
             </div>
@@ -345,14 +410,23 @@ export function App() {
               venues={filteredVenues}
               selectedVenueId={selectedVenueId}
               hoveredVenueId={hoveredVenueId}
+              activeProvince={filters.province}
+              userLocation={userLocation}
+              isLocating={isLocating}
+              locationNotice={locationNotice}
               isVisible={mobileView === 'map'}
               onSelectVenue={handleSelectMapPin}
+              onRequestLocation={() => requestUserLocation(false)}
             />
           </div>
         </section>
 
-        {/* Detail drawer mounted outside hidden mobile map pane so List-view taps open it cleanly */}
-        <VenueDetailDrawer venue={drawerVenue} onClose={handleCloseDrawer} />
+        {/* Detail drawer mounted outside hidden mobile map pane */}
+        <VenueDetailDrawer
+          venue={drawerVenue}
+          distanceKm={drawerVenue ? distanceMap.get(drawerVenue.id) : undefined}
+          onClose={handleCloseDrawer}
+        />
       </main>
     </div>
   );

@@ -1,31 +1,36 @@
 ---
-name: Dndth
-description: Tabletop Club Ledger design system for Thailand's D&D and TRPG venue finder.
+name: DND-TH
+description: Nocturnal Tabletop Ledger design system for Thailand's dark-slate D&D and TRPG venue finder and logo-pinned map.
 colors:
   brass-amber: "#D98A1C"
   brass-amber-hover: "#E59A2C"
   brass-amber-active: "#C27812"
-  walkin-emerald: "#0F8A5F"
-  walkin-tint: "#E3F6EE"
-  walkin-ink: "#095C3F"
-  appointment-amber: "#C97A10"
-  appointment-tint: "#FEF3DC"
-  appointment-wash: "#FEF8EA"
-  appointment-ink: "#8C5105"
-  slate-command: "#1C2128"
-  slate-hover: "#2C3440"
-  slate-ink-secondary: "#364150"
-  slate-ink-muted: "#525B66"
-  slate-ink-subtle: "#636C77"
-  header-subtitle: "#C5CEDB"
-  alabaster-rail: "#F5F2EB"
-  stone-band: "#EFECE3"
-  ledger-white: "#FFFFFF"
-  parchment-tint: "#F9F7F2"
-  stone-hairline: "#DDD6C7"
-  stone-control-border: "#C9BFA9"
-  stone-divider-soft: "#E5DFD3"
-  service-chip-bg: "#EEF1F4"
+  amber-gold-ink: "#F2C679"
+  amber-wash-dark: "#2B2317"
+  amber-wash-hover: "#3A2E1D"
+  amber-border: "#6B4D1D"
+  location-sky: "#38BDF8"
+  distance-sky-ink: "#7DD3FC"
+  distance-sky-bg: "#182736"
+  distance-sky-border: "#254463"
+  slate-obsidian: "#13171D"
+  slate-map-canvas: "#151A22"
+  slate-input: "#161B23"
+  slate-rail: "#171C24"
+  slate-well: "#181D26"
+  slate-band: "#1C222C"
+  slate-card: "#212834"
+  slate-surface-hover: "#262F3D"
+  slate-chip: "#2A3342"
+  slate-border: "#2D3646"
+  slate-border-strong: "#394457"
+  slate-border-hover: "#4A566B"
+  ivory-ink: "#EFECE6"
+  ivory-action: "#EAE5DA"
+  ivory-action-hover: "#F5F2EB"
+  slate-ink-secondary: "#C6CDD8"
+  slate-ink-muted: "#97A3B5"
+  pin-rim-stone: "#C8C1B4"
 typography:
   display:
     fontFamily: "Anuphan, Noto Sans Thai, system-ui, sans-serif"
@@ -84,7 +89,7 @@ spacing:
 components:
   button-amber:
     backgroundColor: "{colors.brass-amber}"
-    textColor: "#14181E"
+    textColor: "{colors.slate-obsidian}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 16px"
@@ -94,259 +99,264 @@ components:
   button-amber-active:
     backgroundColor: "{colors.brass-amber-active}"
   button-primary:
-    backgroundColor: "{colors.slate-command}"
-    textColor: "{colors.ledger-white}"
+    backgroundColor: "{colors.ivory-action}"
+    textColor: "{colors.slate-obsidian}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 12px"
     height: "36px"
   button-primary-hover:
-    backgroundColor: "{colors.slate-hover}"
+    backgroundColor: "{colors.ivory-action-hover}"
   button-secondary:
-    backgroundColor: "{colors.ledger-white}"
-    textColor: "{colors.slate-command}"
+    backgroundColor: "{colors.slate-well}"
+    textColor: "{colors.ivory-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 12px"
     height: "36px"
   button-secondary-hover:
-    backgroundColor: "{colors.alabaster-rail}"
+    backgroundColor: "{colors.slate-chip}"
   button-booking:
-    backgroundColor: "{colors.appointment-wash}"
-    textColor: "{colors.appointment-ink}"
+    backgroundColor: "{colors.amber-wash-dark}"
+    textColor: "{colors.amber-gold-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 12px"
     height: "36px"
   button-booking-hover:
-    backgroundColor: "{colors.appointment-tint}"
+    backgroundColor: "{colors.amber-wash-hover}"
   chip-filter:
-    backgroundColor: "{colors.ledger-white}"
-    textColor: "{colors.slate-command}"
+    backgroundColor: "{colors.slate-input}"
+    textColor: "{colors.slate-ink-secondary}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
-    padding: "0 10px"
+    padding: "0 12px"
     height: "34px"
-  chip-filter-walkin:
-    backgroundColor: "{colors.walkin-emerald}"
-    textColor: "{colors.ledger-white}"
-  chip-filter-appointment:
-    backgroundColor: "{colors.appointment-amber}"
-    textColor: "{colors.ledger-white}"
-  chip-filter-service:
-    backgroundColor: "{colors.slate-command}"
-    textColor: "{colors.parchment-tint}"
+  chip-filter-active:
+    backgroundColor: "{colors.brass-amber}"
+    textColor: "{colors.slate-obsidian}"
   input-search:
-    backgroundColor: "{colors.ledger-white}"
-    textColor: "{colors.slate-command}"
+    backgroundColor: "{colors.slate-input}"
+    textColor: "{colors.ivory-ink}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: "0 44px 0 40px"
     height: "40px"
   card-venue:
-    backgroundColor: "{colors.ledger-white}"
-    textColor: "{colors.slate-command}"
+    backgroundColor: "{colors.slate-card}"
+    textColor: "{colors.ivory-ink}"
     rounded: "{rounded.lg}"
     padding: "16px"
   drawer-detail:
-    backgroundColor: "{colors.ledger-white}"
-    textColor: "{colors.slate-command}"
+    backgroundColor: "{colors.slate-card}"
+    textColor: "{colors.ivory-ink}"
     rounded: "{rounded.xl}"
     width: "380px"
-  badge-walkin:
-    backgroundColor: "{colors.walkin-tint}"
-    textColor: "{colors.walkin-ink}"
+  badge-booking:
+    backgroundColor: "{colors.amber-wash-dark}"
+    textColor: "{colors.amber-gold-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "2px 10px"
-  badge-appointment:
-    backgroundColor: "{colors.appointment-tint}"
-    textColor: "{colors.appointment-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "2px 10px"
+    padding: "4px 10px"
+  badge-distance:
+    backgroundColor: "{colors.distance-sky-bg}"
+    textColor: "{colors.distance-sky-ink}"
+    typography: "{typography.micro}"
+    rounded: "{rounded.xs}"
+    padding: "2px 8px"
   stamp-freshness:
-    backgroundColor: "{colors.alabaster-rail}"
+    backgroundColor: "{colors.slate-input}"
     textColor: "{colors.slate-ink-muted}"
     typography: "{typography.micro}"
     rounded: "{rounded.xs}"
     padding: "2px 8px"
+  pin-logo:
+    backgroundColor: "{colors.slate-card}"
+    textColor: "{colors.brass-amber}"
+    rounded: "{rounded.lg}"
+    padding: "3px"
+    size: "48px"
 ---
 
-# Design System: Dndth
+# Design System: DND-TH
 
 ## Overview
 
-**Creative North Star: "Tabletop Club Ledger"**
+**Creative North Star: "Nocturnal Tabletop Ledger"**
 
-Dndth is designed as a crisp, utilitarian club directory built for Thai tabletop RPG players and Game Masters deciding where to run a session. Every venue reads like a high-contrast physical club slip—leading with the venue name, verified date stamp, access policy, logistics, and direct map or booking handoffs—paired with a live OpenStreetMap workspace rather than decorative fantasy chrome or dark-neon gaming tropes.
+DND-TH is a low-glare, dark-slate club directory and live map crafted for Thai tabletop RPG players and Game Masters coordinating evening and weekend sessions. Rather than decorative fantasy parchment or neon esports chrome, every surface reads like an eye-comfortable obsidian-slate ledger trimmed in warm brass-amber and legible warm-ivory typography—letting real store logos stand out clearly across both venue cards and the inverted dark OpenStreetMap workspace.
 
-The visual structure relies on stark tonal separation between command chrome and working paper. A deep slate-charcoal header (`#1C2128`) trimmed with a 2px brass-amber rule (`#D98A1C`) anchors the application above a warm alabaster-stone rail (`#F5F2EB`) and slightly deeper stone control bands (`#EFECE3`). Pure white venue cards (`#FFFFFF`) sit flat on the rail, separated by 1px warm-stone hairlines (`#DDD6C7`), while only map-floating elements—custom squared markers, zoom controls, legend, and detail drawer—lift with ambient shadow.
+The entire application assumes advance booking by default (`จองล่วงหน้า`), eliminating walk-in policy clutter so players can scan each store's identity, proximity distance, resident GM availability, private rooms, supported RPG systems, BTS/MRT transit, price range, and verification date in seconds. Surfaces step quietly from deepest slate obsidian (`#13171D`) in the header to slate rail (`#171C24`), elevated control bands (`#1C222C`), and flat bordered venue cards (`#212834`), while map-floating overlays—48×48px store-logo pins, zoom controls, geolocation bar, and the detail drawer—lift with deep nocturnal shadows.
 
-Information density is tuned for fast operational scanning in natural Thai. `Anuphan` headings anchor titles with tight tracking, `Noto Sans Thai` keeps dense transit and badge rows legible, and tabular numerals align prices, venue totals, and `อัปเดตล่าสุด` timestamps across every card and counter.
+Typography is tuned for fast Thai operational scanning on dark ground. `Anuphan` gives the `DND-TH` wordmark, venue names, and map pin captions crisp architectural clarity at tight tracking, `Noto Sans Thai` keeps multi-line transit directions and dense badge rows balanced, and tabular numerals align prices, distances, venue totals, and `อัปเดตล่าสุด` dates across every stacked slip.
 
 **Key Characteristics:**
-- Dark slate-charcoal header anchored by a 2px brass-amber horizon trim and geometric D20 emblem
-- Warm alabaster-stone directory rail with flat, 1px-bordered pure white venue ledger cards
-- Two-signal access coding—emerald for Walk-in venues and warm amber for Appointment-only venues—synchronized across cards, filter chips, map pins, and legend
-- Title-first venue hierarchy with stamped verification dates and right-aligned tabular price readouts
-- Strict 44×44px mobile touch target floor that compacts cleanly at desktop (`1024px+`) split-view widths
+- Eye-comfortable dark-slate tonal ladder (`#13171D` → `#171C24` → `#1C222C` → `#212834`) anchored by a 2px brass-amber header horizon and geometric D20 emblem
+- Advance-booking-by-default directory flow with Walk-in filtering removed, pairing warm amber booking accents with warm ivory primary map-handoff buttons
+- Framed venue logo markers (`48×48px`) with stone rims and floating store-name captions over CSS-darkened OpenStreetMap tiles, synced with card hover and selection
+- Dedicated sky-blue proximity signal (`#38BDF8` / `#7DD3FC`) reserved strictly for user geolocation and `ห่าง X กม.` distance pills
+- Strict `44×44px` mobile touch target floor across controls, tabs, and Leaflet zoom buttons that compacts cleanly at desktop (`1024px+`) split-view widths
 
 ## Colors
 
-A disciplined warm-stone and dark-slate neutral foundation punctuated by a restrained brass-amber brand trim and two mutually exclusive access-policy signal hues.
+A disciplined cool-slate dark neutral ladder (`hue ~260°`) paired with warm ivory inks, restrained brass-amber command and booking accents, and a dedicated sky-blue geolocation signal.
 
 ### Primary
-- **Brass Amber** (`#D98A1C`): Brand trim and primary command accent—used for the 2px header bottom border, D20 emblem fill, primary `+ เพิ่มร้าน / อัปเดตข้อมูล` header CTA, selected venue card border and 25% opacity ring, booking handoff button border, caret color, and keyboard `:focus-visible` outlines.
+- **Brass Amber** (`#D98A1C`): Brand trim and active command accent—used for the 2px header bottom border, D20 emblem fill, `+ เพิ่มร้าน / อัปเดตข้อมูล` header CTA, active service filter chips (`มี GM ประจำร้าน`, `มีห้องส่วนตัว`), active mobile view tabs, selected venue card border and 30%-opacity ring, hovered/selected logo pin borders and selected pin captions, GM/private-room capability icons, map guidance icon, fallback monogram ink, checkbox accent, input focus borders, caret color, and keyboard `:focus-visible` outlines.
 - **Brass Amber Hover** (`#E59A2C`): Lifted warm hover fill for the primary header CTA.
 - **Brass Amber Active** (`#C27812`): Pressed active fill for the primary header CTA.
+- **Amber Gold Ink** (`#F2C679`): Luminous warm-gold label ink on dark amber surfaces—booking handoff buttons (Line OA / Discord), verified venue operational notes, detail drawer booking badge, CSV fallback and geolocation notices, active filter reset control, and list footer contribution link.
+- **Amber Wash Dark** (`#2B2317`): Recessed dark-amber surface fill for booking channel buttons, verified operational notes, advance-booking badges, status notices, and filter reset hover fill.
+- **Amber Wash Hover** (`#3A2E1D`): Slightly lifted dark-amber hover fill for booking handoff buttons.
+- **Amber Border** (`#6B4D1D`): Muted bronze-amber 1px border framing dark-amber booking buttons, verified venue notes, booking policy badges, and status banners.
 
 ### Secondary
-- **Walk-in Emerald** (`#0F8A5F`): Positive access signal for active Walk-in filter chips, Walk-in squared map pins, map legend swatches, and positive GM/private-room icons inside the detail drawer.
-- **Walk-in Tint** (`#E3F6EE`): Soft emerald badge background on venue cards and detail sheets when walk-in play is allowed.
-- **Walk-in Ink** (`#095C3F`): High-contrast dark emerald label ink paired with Walk-in Tint.
-
-### Tertiary
-- **Appointment Amber** (`#C97A10`): Caution-warm access signal for active Appointment-only filter chips, appointment map pins, and map legend swatches.
-- **Appointment Tint** (`#FEF3DC`): Warm cream-amber background for appointment policy badges, text selection highlights, booking button hovers, filter reset hovers, and CSV fallback notices.
-- **Appointment Wash** (`#FEF8EA`): Light amber surface for verified-venue operational notes and booking channel action buttons (Line / Discord).
-- **Appointment Ink** (`#8C5105`): Deep burnt-amber ink for appointment badges, booking buttons, filter reset controls, and list footer contribution links.
+- **Location Sky** (`#38BDF8`): Live user-location beacon fill on the dark map (`16×16px` pulsing dot) and the `พื้นที่ของฉัน` crosshair/spinner icon on the floating map toolbar.
+- **Distance Sky Ink** (`#7DD3FC`): High-contrast sky-blue tabular text for `ห่าง X กม.` distance pills on venue cards and inside the detail drawer.
+- **Distance Sky Background** (`#182736`): Deep navy-slate pill fill behind distance readouts.
+- **Distance Sky Border** (`#254463`): 1px steel-blue border framing distance pills.
 
 ### Neutral
-- **Slate Command** (`#1C2128`): Dark charcoal-slate chrome and primary ink—used for the 64px header bar, primary text, dark `เปิดใน Google Maps` action buttons, active service filter chips (`มี GM`, `ห้องส่วนตัว`), active mobile view tab, 95%-opacity floating map legend, and hover/selected map pin outlines.
-- **Slate Hover** (`#2C3440`): Hover fill for dark slate primary buttons across cards, empty states, and the detail drawer.
-- **Slate Ink Secondary** (`#364150`): Secondary dark ink for transit/parking lines, RPG system tags, detail drawer triggers, and inactive mobile tabs.
-- **Slate Ink Muted** (`#525B66`): Muted ink for district/province captions, icons, freshness stamps, result counts, and logistics labels.
-- **Slate Ink Subtle** (`#636C77`): Quiet metadata ink for data-source indicators, inaccuracy report links, and footer prompts.
-- **Header Subtitle** (`#C5CEDB`): Cool light-slate ink for the Thai directory subtitle on the dark header bar.
-- **Alabaster Rail** (`#F5F2EB`): Primary workspace canvas for the directory rail, card freshness stamps, drawer header band, drawer logistics panel, and secondary button hover fill.
-- **Stone Band** (`#EFECE3`): Recessed warm-stone band for the filter bar, mobile segmented toggle bar, card logistics horizontal rules, skeleton blocks, and closed-venue status badges.
-- **Ledger White** (`#FFFFFF`): High-contrast crisp white surface for venue cards, detail drawer body, search inputs, selects, unselected chips, secondary buttons, and 2px map pin borders.
-- **Parchment Tint** (`#F9F7F2`): Warm off-white ink on dark slate chrome (header title, active mobile tab, active dark chips, map legend) and background fill for RPG system tags.
-- **Stone Hairline** (`#DDD6C7`): Primary 1px structural border separating the directory rail from the map, framing venue cards at rest, dividing filter/drawer headers, and edging freshness stamps.
-- **Stone Control Border** (`#C9BFA9`): Slightly firmer 1px border for interactive controls at rest (search input, province/system selects, unselected filter chips, outlined secondary buttons).
-- **Stone Divider Soft** (`#E5DFD3`): Subtle 1px divider for the result-count bar, RPG system tag borders, and close-button hover fill.
-- **Service Chip Background** (`#EEF1F4`): Cool light-slate pill background for venue capability tags (`มี GM ประจำร้าน`, `ห้องส่วนตัว`).
+- **Slate Obsidian** (`#13171D`): Deepest slate chrome and dark button ink—used for the 64px header bar, dark ink on brass-amber and warm-ivory buttons/tabs/selected pin captions, mobile segmented toggle outer track, fallback logo badge background, and translucent (`92%–94%`) map guidance/pin caption chips.
+- **Slate Map Canvas** (`#151A22`): Dark ground behind CSS-darkened OpenStreetMap tiles inside the Leaflet viewport.
+- **Slate Input** (`#161B23`): Recessed field surface for the search input, province/system selects, unselected filter chips, freshness stamps, mobile map filter toggle button, and `VenueLogo` image outer frame.
+- **Slate Rail** (`#171C24`): Base workspace canvas for `body`, the left directory rail, and the pinned result summary bar.
+- **Slate Well** (`#181D26`): Recessed interior panel fill for the detail drawer header band, `<dl>` logistics box, RPG system chips, sample venue notes, skeleton loading blocks, empty-state icon well, and secondary outlined action buttons.
+- **Slate Band** (`#1C222C`): Control band fill for the filter bar, mobile segmented toggle wrapper, mobile map filter strip, floating map utility buttons, Leaflet zoom buttons, and neutral `เช่าโต๊ะ/ห้องอย่างเดียว` service tag.
+- **Slate Card** (`#212834`): Elevated card surface for venue ledger cards, the detail drawer body, empty-state and skeleton cards, and `48×48px` venue logo map pin frames and pointers.
+- **Slate Surface Hover** (`#262F3D`): Subtle hover fill for Leaflet zoom buttons and floating map utility buttons.
+- **Slate Chip** (`#2A3342`): Raised slate surface for positive service tags (`มี GM ประจำร้าน`, `ห้องส่วนตัว`), secondary button hovers, drawer close-button hover, and primary skeleton bars.
+- **Slate Border** (`#2D3646`): Primary 1px structural hairline separating the rail/map split, framing venue cards at rest, dividing header subtitle and card logistics rows, edging freshness stamps and RPG system tags, and filling closed-venue status badges.
+- **Slate Border Strong** (`#394457`): Firmer 1px interactive border for search input, selects, unselected filter chips, secondary buttons, floating map buttons, Leaflet zoom controls, logo frames, pin captions, and thin scrollbar thumbs.
+- **Slate Border Hover** (`#4A566B`): Hovered border state on venue cards at rest.
+- **Ivory Ink** (`#EFECE6`): Primary warm off-white ink for headings, body text, input values, active pin captions, and the user geolocation dot rim.
+- **Ivory Action** (`#EAE5DA`): High-contrast warm parchment-ivory fill for primary card/drawer `เปิดใน Google Maps` handoffs and empty-state `ล้างตัวกรองทั้งหมด` reset buttons (paired with `#13171D` ink).
+- **Ivory Action Hover** (`#F5F2EB`): Brighter warm-ivory hover fill for primary action buttons and text-selection foreground.
+- **Slate Ink Secondary** (`#C6CDD8`): Secondary cool-light ink for unselected filter chips, transit/parking directions, RPG system tags, detail drawer links, inactive mobile tabs, and map attribution links.
+- **Slate Ink Muted** (`#97A3B5`): Muted metadata ink for district/province lines, freshness stamps, venue counts, icons, logistics labels, inaccuracy report links, footer prompts, and map attribution.
+- **Pin Rim Stone** (`#C8C1B4`): Warm-stone 2px border framing custom venue logo map pins and their rotated bottom pointers at rest so logos separate cleanly from dark map roads.
 
 ### Named Rules
-**The Brass Trim Rule.** Brand brass-amber (`#D98A1C`) is reserved for command chrome and active focus—the header horizon line, D20 emblem, primary community CTA, selected card ring, booking button border, and keyboard focus outlines. It never floods card backgrounds or body surfaces.
+**The Nocturnal Brass & Ivory Rule.** Brass-amber (`#D98A1C`) owns command chrome, active toggles, and focus states, while warm ivory (`#EAE5DA`) owns primary venue handoffs (`เปิดใน Google Maps`). Neither accent floods large card or rail backgrounds, preserving eye comfort across long dark-slate sessions.
 
-**The Two-Signal Policy Rule.** Walk-in emerald (`#0F8A5F` / `#E3F6EE` / `#095C3F`) and appointment amber (`#C97A10` / `#FEF3DC` / `#8C5105`) are exclusive to venue access status across badges, filter chips, map pins, and the floating map legend. Never reuse those hues for decorative tags or unrelated services.
+**The Sky-Only Proximity Rule.** Location sky (`#38BDF8` / `#7DD3FC` / `#182736`) is reserved exclusively for live user geolocation and `ห่าง X กม.` distance pills. Never reuse blue/cyan hues for RPG systems, booking status, or decorative chips.
 
 ## Typography
 
 **Display Font:** Anuphan (with Noto Sans Thai, system-ui, sans-serif fallback)
 **Body Font:** Noto Sans Thai (with system-ui, -apple-system, sans-serif fallback)
 
-**Character:** Compact, geometric Thai-first legibility. `Anuphan` gives venue names and the `Dndth` wordmark sturdy, club-signage weight at tight tracking, while `Noto Sans Thai` keeps multi-line addresses, transit notes, and dense badge rows balanced and clear without decorative flourishes.
+**Character:** Architectural, low-glare Thai-first legibility on dark surfaces. `Anuphan` lends the `DND-TH` wordmark, venue headings, fallback monograms, and map pin captions clean geometric solidity at tight tracking, while `Noto Sans Thai` keeps dense Thai transit lines, notes, and tags effortless to scan.
 
 ### Hierarchy
-- **Display** (`700`, `20px` / `22px` at `sm+`, line-height `1`, tracking `-0.02em`): `Dndth` brand wordmark inside the 64px dark header.
+- **Display** (`700`, `20px` / `22px` at `sm+`, line-height `1`, tracking `-0.02em`): `DND-TH` brand wordmark inside the 64px dark command header.
 - **Headline** (`700`, `18px`, line-height `1.375`, tracking `-0.01em`): Venue name heading inside the detail drawer header band.
-- **Title** (`700`, `16px` / `17px` at `sm+`, line-height `1.375`, tracking `-0.01em`): Venue card titles and empty-state heading.
-- **Body** (`400`–`600`, `14px`, line-height `1.5`): Search input text, mobile segmented view tabs, primary drawer CTA, and general body copy.
-- **Label** (`500`–`600`, `12px`, line-height `1.33`): Filter chips, policy/service/system badges, logistics lines, action handoff buttons, map legend, and standard map pin labels (`Anuphan` `700` on map pins).
-- **Micro** (`500`–`600`, `11px`, line-height `1.2`, tabular numerals): `อัปเดตล่าสุด` verification stamps, `[Sample]` badges, inaccuracy report links, data source tag, compact zoomed-out map pins, and map attribution.
+- **Title** (`700`, `16px` / `17px` at `sm+`, line-height `1.375`, tracking `-0.01em`): Venue card headings and empty-state heading.
+- **Body** (`400`–`600`, `14px`, line-height `1.5`): Search input text, mobile segmented view tabs, full-width drawer primary CTA, and fallback `md` logo monograms (`Anuphan` `700`).
+- **Label** (`500`–`600`, `12px`, line-height `1.33`): Filter selects and toggle chips, capability/system/booking badges, operational notes, logistics lines, card/drawer handoff buttons, floating map bar/buttons, and desktop header subtitle (`md+`).
+- **Micro** (`500`–`600`, `11px`, line-height `1.2`, tabular numerals): `อัปเดตล่าสุด` verification stamps, `ห่าง X กม.` distance pills, `ข้อมูลตัวอย่าง` badges, data source indicator, card report links, geolocation notices, map attribution, and floating map pin captions (`Anuphan` `600`, line-height `1.25`).
 
 ### Named Rules
-**The Tabular Ledger Rule.** Every price range, venue count, and verification date (`อัปเดตล่าสุด`) uses `font-variant-numeric: tabular-nums` so numbers align cleanly across stacked cards and map counters.
+**The Tabular Ledger Rule.** Every price range, proximity distance (`ห่าง X กม.`), venue count, and verification date (`อัปเดตล่าสุด`) uses `font-variant-numeric: tabular-nums` so numeric readouts align crisply across stacked dark cards and counters.
 
-**The Title-First Ledger Rule.** Venue cards and the detail drawer open directly with the venue's `Anuphan` heading—never preceded by an uppercase eyebrow, kicker, or decorative category strip.
+**The Title-First Ledger Rule.** Venue cards and the detail drawer open directly with the store logo and `Anuphan` venue heading—never preceded by an uppercase eyebrow, kicker, or colored category strip.
 
 ## Layout
 
-Dndth runs as a viewport-locked (`100dvh`, `overflow-hidden`) split-workspace application with zero page-level scrollbars; only the venue card stream and detail drawer scroll internally using thin warm-stone scrollbars (`7px`).
+DND-TH runs as a viewport-locked (`100dvh`, `overflow-hidden`) split-workspace application with zero page-level scrollbars; only the venue card stream and detail drawer scroll internally using thin dark-slate scrollbars (`7px`, `#394457` thumb on transparent track).
 
-- **Command Header (`64px`):** Fixed full-width top bar (`px-4` mobile, `px-6` at `640px+`) anchoring the emblem, title, desktop Thai subtitle (visible at `768px+`), and community submit CTA.
-- **Desktop Split Workspace (`1024px+`):** Two-column CSS grid (`468px` fixed left directory rail + `1fr` live Leaflet map right), separated by a single 1px vertical warm-stone hairline (`#DDD6C7`). Inside the rail, the filter bar and result summary stay pinned above the scrolling card feed (`px-5 py-3`, `12px` vertical card gap).
-- **Mobile Single-Pane Mode (`<1024px`):** A full-width two-sided segmented toggle (`รายการร้าน / แผนที่`) sits directly beneath the header. Switching to Map reveals a compact collapsible filter bar above the full-bleed map; tapping any card or map pin opens the detail drawer as a bottom sheet (`12px` edge inset, `max-h: 84vh`) over a 50% slate scrim.
-- **Responsive Touch Density:** Every interactive control enforces a `44px` minimum height on mobile (`<1024px`)—including buttons, filter chips, selects, search clear buttons, card footer links, and `44×44px` Leaflet zoom controls—compacting to `30px–40px` desktop heights at `lg` (`1024px+`).
+- **Command Header (`64px`):** Fixed full-width `#13171D` top bar (`px-4` mobile, `px-6` at `640px+`) anchoring the `36×36px` brass-amber D20 emblem, `DND-TH` wordmark, desktop Thai subtitle with active venue count and advance-booking note (visible at `768px+`), and community submit CTA.
+- **Desktop Split Workspace (`1024px+`):** Two-column CSS grid (`468px` fixed left directory rail + `1fr` dark interactive Leaflet map right), separated by a single 1px vertical slate border (`#2D3646`). Inside the rail, the filter bar and result summary stay pinned above the scrolling card feed (`px-5 py-3`, `12px` vertical card gap).
+- **Mobile Single-Pane Mode (`<1024px`):** A full-width two-sided segmented toggle (`รายการร้าน (N)` / `แผนที่`) sits directly beneath the header. Switching to Map reveals a compact collapsible filter bar above the full-bleed dark map; tapping any card or logo map pin opens the detail drawer as a bottom sheet (`12px` edge inset, `max-h: 84vh`) over a 70% `#0B0E14` scrim.
+- **Responsive Touch Density:** Every interactive control enforces a `44px` minimum height on mobile (`<1024px`)—including buttons, filter chips, selects, search clear buttons, card footer links, and `44×44px` Leaflet zoom controls—compacting to `30px–40px` desktop heights (`36×36px` zoom controls) at `lg` (`1024px+`).
 
 ## Elevation & Depth
 
-Dndth uses a **hybrid flat-rail, lifted-map** elevation model. Within the left directory rail, depth comes strictly from warm-stone tonal layering (`#EFECE3` filter band → `#F5F2EB` alabaster rail → `#FFFFFF` venue cards) and crisp 1px borders (`#DDD6C7`). Cards never cast drop shadows; selection is communicated via a brass-amber border (`#D98A1C`) and subtle 2px 25%-opacity ring instead of lift.
+DND-TH uses a **grounded dark-rail, lifted dark-map** elevation model. Within the left directory rail, hierarchy comes purely from controlled dark-slate luminance steps (`#161B23` recessed inputs → `#171C24` rail → `#1C222C` filter band → `#212834` venue cards) and crisp 1px structural borders (`#2D3646` / `#394457`). Cards never cast drop shadows; selection is signaled with a `#D98A1C` border and 2px 30%-opacity amber ring.
 
-Only elements floating over the desaturated OpenStreetMap canvas (`saturate(0.84) contrast(1.02)`) use dark-slate ambient shadows (`rgba(28, 33, 40, ...)`), with motion governed by an exponential ease-out curve (`cubic-bezier(0.16, 1, 0.3, 1)` at `180ms` for pins and `200ms` for the detail drawer, disabled under `prefers-reduced-motion: reduce`).
+Only elements floating over the CSS-darkened OpenStreetMap canvas (`invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(55%)` on `#151A22`) carry deep nocturnal ambient shadows (`rgba(7, 10, 15, ...)` / `rgba(5, 8, 14, 0.68)`). Motion uses an exponential ease-out curve (`cubic-bezier(0.16, 1, 0.3, 1)` at `180ms` for logo pins and `200ms` for the detail drawer, plus a `2.6s` ease-in-out pulse on the geolocation dot—all disabled under `prefers-reduced-motion: reduce`).
 
 ### Shadow Vocabulary
-- **Map Control Float** (`box-shadow: 0 4px 12px rgba(28, 33, 40, 0.14)`): Leaflet zoom control container at top-right of the map.
-- **Map Button Float** (`box-shadow: 0 4px 12px rgba(28, 33, 40, 0.16)`): Floating white `ดูทั้งหมด` fit-bounds action beside the map legend.
-- **Legend Float** (`box-shadow: 0 6px 18px rgba(28, 33, 40, 0.22)`): Dark-slate status legend overlay at top-left of the map.
-- **Pin Rest** (`box-shadow: 0 4px 12px rgba(28, 33, 40, 0.26)`): Status-coded custom venue map pins at rest.
-- **Pin Hover** (`box-shadow: 0 8px 18px rgba(28, 33, 40, 0.32)`): Hovered or list-linked map pins, paired with `scale(1.06)` and a 2px `#1C2128` outline.
-- **Pin Selected** (`box-shadow: 0 10px 22px rgba(28, 33, 40, 0.36)`): Active selected map pin, paired with `scale(1.08)` and a 3px `#1C2128` outline.
-- **Detail Drawer Overlay** (`box-shadow: 0 20px 48px rgba(28, 33, 40, 0.28)`): Floating `380px` desktop detail drawer (`20px` bottom/right offset) and mobile bottom sheet.
+- **Map Button Float** (`box-shadow: 0 6px 16px rgba(7, 10, 15, 0.4)`): Floating map utility buttons (`พื้นที่ของฉัน`, `ดูทั้งประเทศ`) and geolocation notice banners (`0.45` alpha).
+- **Map Control Float** (`box-shadow: 0 6px 18px rgba(7, 10, 15, 0.45)`): Top-right Leaflet zoom controls and the top-left advance-booking guidance pill.
+- **Pin Caption Float** (`box-shadow: 0 4px 14px rgba(7, 10, 15, 0.48)`): Floating store-name caption pill anchored beneath each logo map pin.
+- **Pin Rest** (`box-shadow: 0 8px 20px rgba(7, 10, 15, 0.55)`): Framed `48×48px` venue logo map pins at rest over dark streets.
+- **Pin Hover** (`box-shadow: 0 12px 26px rgba(7, 10, 15, 0.65)`): Hovered or list-linked venue logo pins, paired with `scale(1.07)` and a brass-amber border.
+- **Pin Selected** (`box-shadow: 0 0 0 4px rgba(217, 138, 28, 0.32), 0 12px 28px rgba(7, 10, 15, 0.7)`): Active selected logo map pin, paired with `scale(1.1)`, amber frame, and solid amber caption.
+- **User Dot Pulse** (`box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22), 0 2px 10px rgba(7, 10, 15, 0.5)`): Geolocation beacon pulsing softly outward to a 12px `0.08`-opacity sky halo.
+- **Detail Drawer Overlay** (`box-shadow: 0 24px 56px rgba(5, 8, 14, 0.68)`): Floating `380px` desktop detail drawer (`20px` bottom/right offset) and mobile bottom sheet.
 
 ### Named Rules
-**The Grounded Rail, Lifted Map Rule.** All rail surfaces (filter bar, venue cards, inputs) stay flat at rest and communicate hierarchy through warm-stone tonal steps (`#EFECE3` → `#F5F2EB` → `#FFFFFF`) and 1px hairlines (`#DDD6C7`). Drop shadows are reserved exclusively for floating map overlays—custom pins, Leaflet zoom controls, the floating legend, and the detail drawer.
+**The Grounded Rail, Lifted Map Rule.** All rail surfaces (filter bar, inputs, venue cards) stay flat at rest and convey structure via dark-slate tonal steps (`#161B23` → `#171C24` → `#1C222C` → `#212834`) and 1px borders (`#2D3646`). Drop shadows are reserved exclusively for floating map overlays—logo pins, pin captions, zoom controls, map utility buttons, the geolocation beacon, and the detail drawer.
 
 ## Shapes
 
-Every surface follows a measured, squared-off radius progression that feels closer to printed club index cards and brass signage than bubbly consumer apps:
+Every surface follows a measured, squared-off radius scale suited to a modern tabletop club ledger rather than oversized pill capsules:
 
-- **Micro Stamps (`4px`):** `อัปเดตล่าสุด` verification date stamps on venue cards (`rounded`).
-- **Status Badges & Map Pins (`6px`):** Access policy badges, service/RPG system tags, sample venue notes, and squared-off custom Leaflet pins with rotated `9×9px` diamond bottom pointers (`rounded-md`).
-- **Interactive Controls (`8px`):** Header D20 emblem, all buttons, search input, select dropdowns, filter toggle chips, operational callout notes, map legend, Leaflet zoom controls, and active mobile toggle tabs (`rounded-lg`).
-- **Cards & Panels (`12px`):** Venue ledger cards, empty-state card, detail drawer logistics box, and the mobile segmented control outer track (`rounded-xl`).
-- **Overlay Sheets (`16px`):** Detail drawer and mobile bottom sheet (`rounded-2xl`).
-- **Circular Utility Wells (`9999px`):** Reserved strictly for the empty-state search icon well and custom thin scrollbar thumbs.
+- **Micro Stamps (`4px`):** `อัปเดตล่าสุด` verification stamps and `ห่าง X กม.` distance pills on venue cards (`rounded`).
+- **Badges & Captions (`6px`):** Service/system/booking/closed/sample badges, sample notes, inner `VenueLogo` images, and floating map pin captions (`rounded-md`).
+- **Controls & Logo Frames (`8px`):** Header D20 emblem, all action buttons, search input, select dropdowns, service filter chips, verified operational notes, `VenueLogo` outer frames (`40×40px` / `44×44px`), inner map pin logo images, floating map bar/buttons, Leaflet zoom container, and active mobile view tabs (`rounded-lg`).
+- **Cards, Panels & Logo Pins (`12px`):** Venue ledger cards, empty-state and skeleton cards, detail drawer `<dl>` logistics box, mobile segmented toggle outer track, and `48×48px` venue logo map pin frames (`rounded-xl`) with rotated `11×11px` diamond bottom pointers.
+- **Overlay Sheets (`16px`):** Floating detail drawer and mobile bottom sheet (`rounded-2xl`).
+- **Circular Utility Wells (`9999px`):** Reserved strictly for the `16×16px` user geolocation dot, empty-state search icon well, and custom thin scrollbar thumbs.
 
-All interactive borders remain 1px solid, except the 2px brass-amber header bottom trim (`#D98A1C`) and 2px crisp white pin border (`#FFFFFF`) that separates markers from map streets.
+Structural borders remain `1px solid`, with three purposeful `2px` exceptions: the brass-amber header horizon trim (`#D98A1C`), the `2px` warm-stone/amber rim framing venue logo map pins against dark map roads, and the `2.5px` ivory border outlining the live geolocation beacon.
 
 ### Named Rules
-**The Squared Ledger Geometry Rule.** Interactive controls, badges, map pins, and cards step through crisp, measured radii (4px stamps, 6px badges and map pins, 8px buttons/inputs/chips, 12px cards, 16px detail drawer) rather than pill capsules on chips or buttons, maintaining a structured ledger cadence.
+**The Squared Ledger Geometry Rule.** Interactive controls, badges, logo frames, and cards step cleanly through `4px`, `6px`, `8px`, `12px`, and `16px` radii rather than pill capsules on chips or buttons, preserving crisp visual alignment across cards and map pins.
 
 ## Components
 
 ### Buttons
-Crisp, tactile, single-row handoff controls tuned for fast tapping without shadows inside the rail.
+High-contrast, single-row handoff controls tuned for effortless mobile tapping with zero box-shadows inside the rail.
 - **Shape:** Measured square-soft corners (`8px` radius).
-- **Command Amber (Header Primary):** Brass-amber fill (`#D98A1C`), deep charcoal ink (`#14181E`), `44px` height, `14px–16px` horizontal padding; shifts to `#E59A2C` on hover and `#C27812` on press.
-- **Primary Slate (Map Handoff / Reset):** Slate command fill (`#1C2128`), pure white ink (`#FFFFFF`), `44px` mobile / `36px` desktop card height (`44px` full-width in detail drawer); shifts to `#2C3440` on hover.
-- **Secondary Outlined (Facebook / Suggest Venue):** Pure white fill (`#FFFFFF`), 1px stone control border (`#C9BFA9`), slate ink (`#1C2128`); shifts to `#F5F2EB` alabaster wash on hover.
-- **Booking Amber (Line / Discord):** Warm amber wash (`#FEF8EA`), 1px brass-amber border (`#D98A1C`), burnt-amber ink (`#8C5105`); shifts to `#FEF3DC` on hover.
+- **Command Amber (Header Primary):** Brass-amber fill (`#D98A1C`), slate-obsidian ink (`#13171D`), `44px` height, `14px–16px` horizontal padding; shifts to `#E59A2C` on hover and `#C27812` on press.
+- **Primary Ivory (Map Handoff / Reset):** Warm ivory fill (`#EAE5DA`), slate-obsidian ink (`#13171D`), `44px` mobile / `36px` desktop card height (`44px` full-width in detail drawer); lifts to `#F5F2EB` on hover.
+- **Secondary Dark Outlined (Facebook / Suggest Venue):** Recessed slate well (`#181D26`), 1px `#394457` border, ivory ink (`#EFECE6`); lifts to `#2A3342` on hover.
+- **Booking Amber (Line OA / Discord):** Dark-amber wash (`#2B2317`), 1px `#6B4D1D` border, amber-gold ink (`#F2C679`); lifts to `#3A2E1D` on hover.
+- **Map Floating Utility (`พื้นที่ของฉัน` / `ดูทั้งประเทศ`):** `#1C222C` fill, 1px `#394457` border, ambient map shadow; lifts to `#262F3D` on hover.
 - **Focus:** Global `2px solid #D98A1C` outline with `2px` offset on `:focus-visible`.
 
 ### Chips
-Compact, scannable toggle controls and metadata tags with strict color separation between policy signals and neutral services.
-- **Filter Toggle Chips:** `8px` radius, `44px` mobile (2-column grid) / `34px` desktop (`flex-wrap`) height, `12px` semibold text, 1px `#C9BFA9` border on `#FFFFFF` when unselected. Selecting switches fill and border to `#0F8A5F` (`Walk-in ได้`), `#C97A10` (`ต้องนัดล่วงหน้า`), or `#1C2128` (`มี GM`, `ห้องส่วนตัว`) with light ink.
-- **Status & Capability Badges:** `6px` radius, `2px` vertical padding. Access badges use Walk-in (`#E3F6EE` / `#095C3F`) or Appointment (`#FEF3DC` / `#8C5105`); GM & private room badges use cool service tint (`#EEF1F4` / `#28313D`); RPG systems use parchment tint (`#F9F7F2`) with 1px `#E5DFD3` border.
+Compact toggle filters and scannable capability/system metadata tags designed for instant dark-mode contrast.
+- **Service Filter Toggle Chips:** `8px` radius, `44px` mobile (2-column grid) / `34px` desktop (`flex-wrap`) height, `12px` semibold text. Unselected uses `#161B23` fill, `#C6CDD8` ink, and 1px `#394457` border; activating (`มี GM ประจำร้าน`, `มีห้องส่วนตัว`) flips to solid `#D98A1C` fill/border with `#13171D` dark ink.
+- **Capability, Policy & System Badges:** `6px` radius. Advance-booking badge uses `#2B2317` fill, 1px `#6B4D1D` border, `#F2C679` ink; positive GM & private-room tags use `#2A3342` fill with `#D98A1C` icons; neutral table-only tags use `#1C222C` / `#97A3B5`; RPG systems use `#181D26` with 1px `#2D3646` border; proximity distance uses `#182736` / `#254463` / `#7DD3FC`.
 
 ### Cards / Containers
-Structured club session slips designed to answer policy, transit, price, and freshness in one vertical sweep.
+Title-and-logo-first dark venue slips structured to surface identity, capabilities, transit, price, and freshness in one vertical sweep.
 - **Corner Style:** Softly squared (`12px` radius).
-- **Background:** Pure white (`#FFFFFF`) over `#F5F2EB` alabaster rail.
-- **Shadow Strategy:** Completely flat at rest and on hover; selection uses `#D98A1C` border with `ring-2` (`rgba(217, 138, 28, 0.25)`).
-- **Border:** 1px `#DDD6C7` at rest, shifting to `#B9AE96` on hover.
-- **Internal Padding:** `14px` mobile / `16px` at `640px+`, with `1px` `#EFECE3` horizontal dividers framing the transit + tabular price logistics row and `#F2EFE8` above the detail/report footer. Closed venues reduce opacity to `80%`.
+- **Background:** Slate card (`#212834`) over `#171C24` rail.
+- **Shadow Strategy:** Completely flat at rest and hover; selection applies `#D98A1C` border with `ring-2` (`rgba(217, 138, 28, 0.3)`).
+- **Border:** 1px `#2D3646` at rest, shifting to `#4A566B` on hover.
+- **Internal Padding:** `14px` mobile / `16px` at `640px+`, opening with `VenueLogo` (`40×40px`), `Anuphan` title, and anchored right-aligned freshness + distance stamps; `1px` `#2D3646` horizontal rules frame the transit + tabular price logistics row above handoff buttons and the detail/report footer. Closed venues drop to `75%` opacity.
 
 ### Inputs / Fields
-High-contrast white form controls seated inside the recessed `#EFECE3` stone filter band.
-- **Style:** Pure white (`#FFFFFF`) fill, 1px `#C9BFA9` border, `8px` radius. Search input includes a left search icon, suppresses native browser clear icons, and reveals a `44×44px` (mobile) / `40×40px` (desktop) custom clear button when populated. Province and system selects use `appearance-none` with a custom right-aligned chevron icon.
-- **Focus:** Border shifts from `#C9BFA9` to `#1C2128` alongside the global amber `:focus-visible` ring.
+Recessed dark controls seated inside the `#1C222C` filter band.
+- **Style:** Slate input (`#161B23`) fill, 1px `#394457` border, `8px` radius, `#EFECE6` text. Search input features a left search icon, suppresses native WebKit search clear buttons, and exposes a `44×44px` (mobile) / `40×40px` (desktop) custom clear button when non-empty. Province and RPG system selects use `appearance-none` with a custom right chevron.
+- **Focus:** Border transitions from `#394457` to `#D98A1C` alongside the global amber `:focus-visible` ring.
 
 ### Navigation
-Dual-mode chrome combining a persistent dark command bar with a mobile-only two-sided view switcher.
-- **Header Bar:** `64px` height, `#1C2128` background, `2px solid #D98A1C` bottom border, `36×36px` amber D20 badge, `Dndth` display heading, vertical `#374151` divider + Thai count subtitle at `md+`, and right-aligned brass-amber CTA.
-- **Mobile Segmented Toggle (`<1024px`):** Seated in a `#EFECE3` band with a `1px #DDD6C7` bottom border; a `12px`-radius `#E2DCCE` track holds two equal `44px`-tall tabs (`รายการร้าน (N)` and `แผนที่`), activating with `#1C2128` fill and `#F9F7F2` ink.
+Dual-mode nocturnal chrome combining a persistent command header with a mobile-only two-sided view switcher.
+- **Header Bar:** `64px` height, `#13171D` background, `2px solid #D98A1C` bottom border, `36×36px` brass-amber D20 emblem, `DND-TH` display wordmark, vertical `#2D3646` divider + Thai active count & advance-booking subtitle (`md+`), and right-aligned brass-amber submit CTA.
+- **Mobile Segmented Toggle (`<1024px`):** Seated in a `#1C222C` strip with 1px `#2D3646` bottom border; a `12px`-radius `#13171D` track holds two equal `44px`-tall tabs (`รายการร้าน (N)` and `แผนที่`), activating with `#D98A1C` fill and `#13171D` ink.
 
-### Squared Map Pins & Detail Drawer
-The signature spatial pair synchronizing list selection with OpenStreetMap geography.
-- **Squared Map Pins:** Custom Leaflet `divIcon` labels (`6px` radius, `2px` white border, `7×7px` inner `2px`-radius square dot, `Anuphan` `12px`/`700` label truncated at `172px`, and a rotated `9×9px` bottom pointer). Color-coded `#0F8A5F` (Walk-in), `#C97A10` (Appointment), or `#6B7280` (Closed), scaling to `1.06` on hover and `1.08` with a `3px #1C2128` outline when selected, with north-to-south vertical collision offsetting when zoomed out.
-- **Detail Drawer:** `16px`-radius floating white sheet (`380px` wide on desktop bottom-right, full-width bottom sheet with `50%` `#1C2128` mobile scrim) topped with a full `#F5F2EB` tonal header band, `44×44px` close button, `#F5F2EB` structured `<dl>` logistics block, RPG system chips, full-width Google Maps CTA, secondary social/booking buttons, and pre-filled issue report footer. Closes on `Escape` or mobile scrim click.
+### Venue Logo Map Pins & Detail Drawer
+The signature spatial pair binding real store brand marks across list cards, dark map geography, and full logistics inspection.
+- **Venue Logo (`VenueLogo`) & Map Pins:** `VenueLogo` renders a `40×40px` (`sm` in cards) or `44×44px` (`md` in drawer) `#161B23` rounded frame (`8px` radius, `1px #394457` border) with automatic graceful fallback to an `Anuphan` `#D98A1C` monogram on `#13171D`. On the dark Leaflet map, each venue renders as a `48×48px` (`12px` radius) `#212834` framed logo marker with a `2px #C8C1B4` stone rim, rotated `11×11px` diamond pointer, and floating `#13171D`/94% store-name caption (`max-width: 162px`, `6px` radius). Hovering shifts border to `#D98A1C` and scales to `1.07`; selecting scales to `1.1`, adds a 4px amber glow ring, and flips the caption to solid `#D98A1C` with `#13171D` ink. Closed venues desaturate (`grayscale(0.9)`, `opacity: 0.78`). Nearby pins automatically stagger (`+68px X / +74px Y`) to prevent overlap.
+- **Detail Drawer:** `16px`-radius floating `#212834` sheet (`380px` wide at desktop bottom-right, full-width bottom sheet over 70% `#0B0E14` mobile scrim) topped with a `#181D26` tonal header band, `md` venue logo, `44×44px` close button, advance-booking/distance/sample badges, `#181D26` structured `<dl>` logistics box, RPG system chips, full-width warm-ivory Google Maps CTA, secondary Facebook/booking handoffs, and pre-filled issue report link. Dismisses on `Escape` or mobile scrim click.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** preserve the warm-stone tonal ladder—filter band (`#EFECE3`), alabaster rail (`#F5F2EB`), and pure white venue cards (`#FFFFFF`) separated by 1px stone hairlines (`#DDD6C7`)—so venue entries stay high-contrast and scannable.
-- **Do** enforce a 44×44px minimum touch target on mobile across all buttons, tabs, filter chips, clear icons, and Leaflet zoom controls, tightening to compact desktop heights (30px–40px) only at `1024px` and above.
-- **Do** synchronize access status colors (`#0F8A5F` for Walk-in, `#C97A10` for Appointment-only) across venue cards, filter chips, map markers, and the map legend so list and map read as one system.
-- **Do** surface `อัปเดตล่าสุด` verification dates with tabular numerals on every card and detail sheet, and keep `[Sample]` listings visually distinct from verified venues with quiet stone notes (`#F5F2EB`) instead of warm amber operational callouts (`#FEF8EA`).
-- **Do** respect `prefers-reduced-motion: reduce` by disabling pin scale/lift transitions and drawer entrance animations.
+- **Do** maintain the nocturnal slate luminance ladder (`#13171D` header → `#161B23` inputs → `#171C24` rail → `#1C222C` control band → `#212834` venue cards) separated by 1px `#2D3646` / `#394457` borders so dark surfaces stay legible without glare.
+- **Do** display each venue's logo (with automatic `Anuphan` brass-amber monogram fallback) consistently across cards, the detail drawer, and `48×48px` map pins so players recognize venues immediately across list and map.
+- **Do** enforce a `44×44px` minimum touch target on mobile across all buttons, filter chips, tabs, clear icons, and Leaflet zoom controls, compacting to `30px–40px` desktop heights only at `1024px` and above.
+- **Do** surface `อัปเดตล่าสุด` verification dates and `ห่าง X กม.` distances with tabular numerals, and keep `[Sample]` listings visually quieter (`#181D26` note) than verified venue operational callouts (`#2B2317` / `#F2C679`).
+- **Do** respect `prefers-reduced-motion: reduce` by disabling logo pin transforms, drawer entrance keyframes, and geolocation dot pulsing.
 
 ### Don't:
-- **Don't** apply drop shadows to venue cards or filter controls inside the left rail; reserve box-shadows for map-floating overlays (pins, zoom control, legend, detail drawer).
-- **Don't** place eyebrows, kickers, or colored accent bars above venue titles in cards or the detail drawer; lead directly with the venue name in `Anuphan`.
-- **Don't** repurpose walk-in emerald (`#0F8A5F`) or appointment amber (`#C97A10`) for RPG system tags, service chips, or general UI decoration.
-- **Don't** introduce dark-mode fantasy parchment textures, neon glows, or full-pill filter chips that break the grounded slate-and-alabaster club ledger aesthetic.
-- **Don't** hide the map/list view switcher or filter access on mobile viewports below `1024px`.
+- **Don't** apply drop shadows to venue cards, inputs, or filter bands inside the left rail; reserve box-shadows strictly for floating map overlays (logo pins, captions, zoom controls, map utility buttons, geolocation dot, and detail drawer).
+- **Don't** reintroduce Walk-in filter chips or green/amber split access-policy badges—DND-TH treats advance booking as the default across Thailand's TRPG venues.
+- **Don't** place eyebrows, kickers, or colored accent strips above venue titles in cards or the detail drawer; lead directly with the store logo and `Anuphan` heading.
+- **Don't** reuse location sky (`#38BDF8` / `#7DD3FC`) outside user geolocation and proximity distance indicators.
+- **Don't** introduce light parchment card surfaces, neon gaming glows, or full-pill filter chips that break the grounded dark-slate ledger aesthetic.

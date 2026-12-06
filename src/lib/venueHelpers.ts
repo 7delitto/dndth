@@ -15,6 +15,11 @@ const THAI_MONTHS = [
   'ธ.ค.',
 ];
 
+export interface UserCoordinates {
+  lat: number;
+  lng: number;
+}
+
 /**
  * Formats YYYY-MM (e.g. "2026-12") into compact Thai month + year (e.g. "ธ.ค. 2026"),
  * keeping unknown formats intact.
@@ -57,6 +62,37 @@ export function getBookingChannelLabel(url: string): string {
     return 'จองผ่าน Discord';
   }
   return 'ช่องทางจอง (Line/Discord)';
+}
+
+/**
+ * Computes straight-line distance in kilometers between two lat/lng points (Haversine).
+ */
+export function calculateDistanceKm(
+  from: UserCoordinates,
+  to: UserCoordinates,
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const earthRadiusKm = 6371;
+  const dLat = toRad(to.lat - from.lat);
+  const dLng = toRad(to.lng - from.lng);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(from.lat)) *
+      Math.cos(toRad(to.lat)) *
+      Math.sin(dLng / 2) ** 2;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return earthRadiusKm * c;
+}
+
+export function formatDistanceKm(distanceKm: number): string {
+  if (distanceKm < 1) {
+    const meters = Math.max(50, Math.round((distanceKm * 1000) / 50) * 50);
+    return `${meters} ม.`;
+  }
+  if (distanceKm < 10) {
+    return `${distanceKm.toFixed(1)} กม.`;
+  }
+  return `${Math.round(distanceKm)} กม.`;
 }
 
 export function filterVenues(venues: Venue[], filters: VenueFilters): Venue[] {

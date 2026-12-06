@@ -14,11 +14,11 @@ export function MobileViewToggle({
   onChange,
 }: MobileViewToggleProps) {
   return (
-    <div className="lg:hidden shrink-0 bg-[#EFECE3] border-b border-[#DDD6C7] px-4 py-2">
+    <div className="lg:hidden shrink-0 bg-[#1C222C] border-b border-[#2D3646] px-4 py-2">
       <div
         role="tablist"
         aria-label="สลับมุมมองรายการร้านและแผนที่"
-        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#E2DCCE]"
+        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#13171D] border border-[#2D3646]"
       >
         <button
           type="button"
@@ -27,8 +27,8 @@ export function MobileViewToggle({
           onClick={() => onChange('list')}
           className={`min-h-[44px] rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             activeView === 'list'
-              ? 'bg-[#1C2128] text-[#F9F7F2]'
-              : 'text-[#364150] hover:text-[#1C2128]'
+              ? 'bg-[#D98A1C] text-[#13171D]'
+              : 'text-[#C6CDD8] hover:text-[#EFECE6]'
           }`}
         >
           <List className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -42,8 +42,8 @@ export function MobileViewToggle({
           onClick={() => onChange('map')}
           className={`min-h-[44px] rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             activeView === 'map'
-              ? 'bg-[#1C2128] text-[#F9F7F2]'
-              : 'text-[#364150] hover:text-[#1C2128]'
+              ? 'bg-[#D98A1C] text-[#13171D]'
+              : 'text-[#C6CDD8] hover:text-[#EFECE6]'
           }`}
         >
           <MapIcon className="w-4 h-4 shrink-0" aria-hidden="true" />

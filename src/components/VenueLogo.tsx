@@ -20,7 +20,7 @@ export function VenueLogo({
   if (logoUrl && !imgFailed) {
     return (
       <div
-        className={`${dimensionClass} shrink-0 rounded-lg border border-[#DDD6C7] bg-[#FFFFFF] p-0.5 overflow-hidden ${
+        className={`${dimensionClass} shrink-0 rounded-lg border border-[#394457] bg-[#161B23] p-0.5 overflow-hidden ${
           closed ? 'grayscale opacity-75' : ''
         }`}
       >
@@ -29,7 +29,7 @@ export function VenueLogo({
           alt={`โลโก้ ${name}`}
           loading="lazy"
           onError={() => setImgFailed(true)}
-          className="w-full h-full rounded-[6px] object-cover bg-[#1C2128]"
+          className="w-full h-full rounded-[6px] object-cover bg-[#13171D]"
         />
       </div>
     );
@@ -38,7 +38,7 @@ export function VenueLogo({
   return (
     <div
       aria-hidden="true"
-      className={`${dimensionClass} shrink-0 rounded-lg bg-[#1C2128] text-[#D98A1C] font-display font-bold flex items-center justify-center border border-[#DDD6C7] ${
+      className={`${dimensionClass} shrink-0 rounded-lg bg-[#13171D] text-[#D98A1C] font-display font-bold flex items-center justify-center border border-[#394457] ${
         closed ? 'grayscale opacity-75' : ''
       }`}
     >

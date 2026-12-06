@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T07:48:00.000Z",
-  "title": "Design System: Dndth",
+  "generatedAt": "2026-12-06T04:10:00.000Z",
+  "title": "Design System: DND-TH",
   "extensions": {
     "colorMeta": {
       "brass-amber": {
@@ -49,204 +49,339 @@
           "oklch(96.0% 0.0301 66.4)"
         ]
       },
-      "walkin-emerald": {
+      "amber-gold-ink": {
+        "role": "primary",
+        "displayName": "Amber Gold Ink",
+        "canonical": "oklch(84.9% 0.1077 80.5)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0485 80.5)",
+          "oklch(29.0% 0.0754 80.5)",
+          "oklch(40.0% 0.0970 80.5)",
+          "oklch(52.0% 0.1077 80.5)",
+          "oklch(64.0% 0.1077 80.5)",
+          "oklch(76.0% 0.0883 80.5)",
+          "oklch(87.0% 0.0560 80.5)",
+          "oklch(96.0% 0.0237 80.5)"
+        ]
+      },
+      "amber-wash-dark": {
+        "role": "primary",
+        "displayName": "Amber Wash Dark",
+        "canonical": "oklch(26.2% 0.0242 77.5)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0109 77.5)",
+          "oklch(29.0% 0.0169 77.5)",
+          "oklch(40.0% 0.0218 77.5)",
+          "oklch(52.0% 0.0242 77.5)",
+          "oklch(64.0% 0.0242 77.5)",
+          "oklch(76.0% 0.0198 77.5)",
+          "oklch(87.0% 0.0126 77.5)",
+          "oklch(96.0% 0.0053 77.5)"
+        ]
+      },
+      "amber-wash-hover": {
+        "role": "primary",
+        "displayName": "Amber Wash Hover",
+        "canonical": "oklch(31.0% 0.0330 75.7)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0149 75.7)",
+          "oklch(29.0% 0.0231 75.7)",
+          "oklch(40.0% 0.0297 75.7)",
+          "oklch(52.0% 0.0330 75.7)",
+          "oklch(64.0% 0.0330 75.7)",
+          "oklch(76.0% 0.0271 75.7)",
+          "oklch(87.0% 0.0172 75.7)",
+          "oklch(96.0% 0.0073 75.7)"
+        ]
+      },
+      "amber-border": {
+        "role": "primary",
+        "displayName": "Amber Border",
+        "canonical": "oklch(44.3% 0.0754 76.1)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0339 76.1)",
+          "oklch(29.0% 0.0528 76.1)",
+          "oklch(40.0% 0.0679 76.1)",
+          "oklch(52.0% 0.0754 76.1)",
+          "oklch(64.0% 0.0754 76.1)",
+          "oklch(76.0% 0.0619 76.1)",
+          "oklch(87.0% 0.0392 76.1)",
+          "oklch(96.0% 0.0166 76.1)"
+        ]
+      },
+      "location-sky": {
         "role": "secondary",
-        "displayName": "Walk-in Emerald",
-        "canonical": "oklch(56.1% 0.1194 162.1)",
+        "displayName": "Location Sky",
+        "canonical": "oklch(75.4% 0.1390 232.7)",
         "tonalRamp": [
-          "oklch(18.0% 0.0537 162.1)",
-          "oklch(29.0% 0.0836 162.1)",
-          "oklch(40.0% 0.1075 162.1)",
-          "oklch(52.0% 0.1194 162.1)",
-          "oklch(64.0% 0.1194 162.1)",
-          "oklch(76.0% 0.0979 162.1)",
-          "oklch(87.0% 0.0621 162.1)",
-          "oklch(96.0% 0.0263 162.1)"
+          "oklch(18.0% 0.0625 232.7)",
+          "oklch(29.0% 0.0973 232.7)",
+          "oklch(40.0% 0.1251 232.7)",
+          "oklch(52.0% 0.1390 232.7)",
+          "oklch(64.0% 0.1390 232.7)",
+          "oklch(76.0% 0.1140 232.7)",
+          "oklch(87.0% 0.0723 232.7)",
+          "oklch(96.0% 0.0306 232.7)"
         ]
       },
-      "walkin-tint": {
+      "distance-sky-ink": {
         "role": "secondary",
-        "displayName": "Walk-in Tint",
-        "canonical": "oklch(95.7% 0.0226 168.7)",
+        "displayName": "Distance Sky Ink",
+        "canonical": "oklch(82.8% 0.1013 230.3)",
         "tonalRamp": [
-          "oklch(18.0% 0.0102 168.7)",
-          "oklch(29.0% 0.0158 168.7)",
-          "oklch(40.0% 0.0203 168.7)",
-          "oklch(52.0% 0.0226 168.7)",
-          "oklch(64.0% 0.0226 168.7)",
-          "oklch(76.0% 0.0185 168.7)",
-          "oklch(87.0% 0.0118 168.7)",
-          "oklch(96.0% 0.0050 168.7)"
+          "oklch(18.0% 0.0456 230.3)",
+          "oklch(29.0% 0.0709 230.3)",
+          "oklch(40.0% 0.0911 230.3)",
+          "oklch(52.0% 0.1013 230.3)",
+          "oklch(64.0% 0.1013 230.3)",
+          "oklch(76.0% 0.0830 230.3)",
+          "oklch(87.0% 0.0527 230.3)",
+          "oklch(96.0% 0.0223 230.3)"
         ]
       },
-      "walkin-ink": {
+      "distance-sky-bg": {
         "role": "secondary",
-        "displayName": "Walk-in Ink",
-        "canonical": "oklch(42.1% 0.0880 162.7)",
+        "displayName": "Distance Sky Background",
+        "canonical": "oklch(26.7% 0.0348 249.2)",
         "tonalRamp": [
-          "oklch(18.0% 0.0396 162.7)",
-          "oklch(29.0% 0.0616 162.7)",
-          "oklch(40.0% 0.0792 162.7)",
-          "oklch(52.0% 0.0880 162.7)",
-          "oklch(64.0% 0.0880 162.7)",
-          "oklch(76.0% 0.0721 162.7)",
-          "oklch(87.0% 0.0458 162.7)",
-          "oklch(96.0% 0.0194 162.7)"
+          "oklch(18.0% 0.0157 249.2)",
+          "oklch(29.0% 0.0244 249.2)",
+          "oklch(40.0% 0.0313 249.2)",
+          "oklch(52.0% 0.0348 249.2)",
+          "oklch(64.0% 0.0348 249.2)",
+          "oklch(76.0% 0.0286 249.2)",
+          "oklch(87.0% 0.0181 249.2)",
+          "oklch(96.0% 0.0077 249.2)"
         ]
       },
-      "appointment-amber": {
-        "role": "tertiary",
-        "displayName": "Appointment Amber",
-        "canonical": "oklch(65.0% 0.1419 65.0)",
+      "distance-sky-border": {
+        "role": "secondary",
+        "displayName": "Distance Sky Border",
+        "canonical": "oklch(37.8% 0.0650 249.9)",
         "tonalRamp": [
-          "oklch(18.0% 0.0638 65.0)",
-          "oklch(29.0% 0.0993 65.0)",
-          "oklch(40.0% 0.1277 65.0)",
-          "oklch(52.0% 0.1419 65.0)",
-          "oklch(64.0% 0.1419 65.0)",
-          "oklch(76.0% 0.1163 65.0)",
-          "oklch(87.0% 0.0738 65.0)",
-          "oklch(96.0% 0.0312 65.0)"
+          "oklch(18.0% 0.0293 249.9)",
+          "oklch(29.0% 0.0455 249.9)",
+          "oklch(40.0% 0.0585 249.9)",
+          "oklch(52.0% 0.0650 249.9)",
+          "oklch(64.0% 0.0650 249.9)",
+          "oklch(76.0% 0.0533 249.9)",
+          "oklch(87.0% 0.0338 249.9)",
+          "oklch(96.0% 0.0143 249.9)"
         ]
       },
-      "appointment-tint": {
-        "role": "tertiary",
-        "displayName": "Appointment Tint",
-        "canonical": "oklch(96.7% 0.0324 85.5)",
-        "tonalRamp": [
-          "oklch(18.0% 0.0146 85.5)",
-          "oklch(29.0% 0.0227 85.5)",
-          "oklch(40.0% 0.0292 85.5)",
-          "oklch(52.0% 0.0324 85.5)",
-          "oklch(64.0% 0.0324 85.5)",
-          "oklch(76.0% 0.0266 85.5)",
-          "oklch(87.0% 0.0169 85.5)",
-          "oklch(96.0% 0.0071 85.5)"
-        ]
-      },
-      "appointment-wash": {
-        "role": "tertiary",
-        "displayName": "Appointment Wash",
-        "canonical": "oklch(98.0% 0.0195 87.5)",
-        "tonalRamp": [
-          "oklch(18.0% 0.0088 87.5)",
-          "oklch(29.0% 0.0137 87.5)",
-          "oklch(40.0% 0.0176 87.5)",
-          "oklch(52.0% 0.0195 87.5)",
-          "oklch(64.0% 0.0195 87.5)",
-          "oklch(76.0% 0.0160 87.5)",
-          "oklch(87.0% 0.0101 87.5)",
-          "oklch(96.0% 0.0043 87.5)"
-        ]
-      },
-      "appointment-ink": {
-        "role": "tertiary",
-        "displayName": "Appointment Ink",
-        "canonical": "oklch(49.3% 0.1102 63.3)",
-        "tonalRamp": [
-          "oklch(18.0% 0.0496 63.3)",
-          "oklch(29.0% 0.0771 63.3)",
-          "oklch(40.0% 0.0992 63.3)",
-          "oklch(52.0% 0.1102 63.3)",
-          "oklch(64.0% 0.1102 63.3)",
-          "oklch(76.0% 0.0904 63.3)",
-          "oklch(87.0% 0.0573 63.3)",
-          "oklch(96.0% 0.0242 63.3)"
-        ]
-      },
-      "slate-command": {
+      "slate-obsidian": {
         "role": "neutral",
-        "displayName": "Slate Command",
-        "canonical": "oklch(24.6% 0.0153 256.8)",
+        "displayName": "Slate Obsidian",
+        "canonical": "oklch(20.3% 0.0135 258.4)",
         "tonalRamp": [
-          "oklch(18.0% 0.0069 256.8)",
-          "oklch(29.0% 0.0107 256.8)",
-          "oklch(40.0% 0.0137 256.8)",
-          "oklch(52.0% 0.0153 256.8)",
-          "oklch(64.0% 0.0153 256.8)",
-          "oklch(76.0% 0.0125 256.8)",
-          "oklch(87.0% 0.0079 256.8)",
-          "oklch(96.0% 0.0034 256.8)"
+          "oklch(18.0% 0.0061 258.4)",
+          "oklch(29.0% 0.0095 258.4)",
+          "oklch(40.0% 0.0122 258.4)",
+          "oklch(52.0% 0.0135 258.4)",
+          "oklch(64.0% 0.0135 258.4)",
+          "oklch(76.0% 0.0111 258.4)",
+          "oklch(87.0% 0.0070 258.4)",
+          "oklch(96.0% 0.0030 258.4)"
         ]
       },
-      "slate-hover": {
+      "slate-map-canvas": {
         "role": "neutral",
-        "displayName": "Slate Hover",
-        "canonical": "oklch(32.3% 0.0241 258.4)",
+        "displayName": "Slate Map Canvas",
+        "canonical": "oklch(21.6% 0.0175 259.7)",
         "tonalRamp": [
-          "oklch(18.0% 0.0108 258.4)",
-          "oklch(29.0% 0.0169 258.4)",
-          "oklch(40.0% 0.0217 258.4)",
-          "oklch(52.0% 0.0241 258.4)",
-          "oklch(64.0% 0.0241 258.4)",
-          "oklch(76.0% 0.0198 258.4)",
-          "oklch(87.0% 0.0125 258.4)",
-          "oklch(96.0% 0.0053 258.4)"
+          "oklch(18.0% 0.0079 259.7)",
+          "oklch(29.0% 0.0123 259.7)",
+          "oklch(40.0% 0.0158 259.7)",
+          "oklch(52.0% 0.0175 259.7)",
+          "oklch(64.0% 0.0175 259.7)",
+          "oklch(76.0% 0.0144 259.7)",
+          "oklch(87.0% 0.0091 259.7)",
+          "oklch(96.0% 0.0039 259.7)"
         ]
       },
-      "slate-ink-secondary": {
+      "slate-input": {
         "role": "neutral",
-        "displayName": "Slate Ink Secondary",
-        "canonical": "oklch(37.2% 0.0297 256.2)",
+        "displayName": "Slate Input",
+        "canonical": "oklch(22.1% 0.0175 259.7)",
         "tonalRamp": [
-          "oklch(18.0% 0.0134 256.2)",
-          "oklch(29.0% 0.0208 256.2)",
-          "oklch(40.0% 0.0267 256.2)",
-          "oklch(52.0% 0.0297 256.2)",
-          "oklch(64.0% 0.0297 256.2)",
-          "oklch(76.0% 0.0244 256.2)",
-          "oklch(87.0% 0.0154 256.2)",
-          "oklch(96.0% 0.0065 256.2)"
+          "oklch(18.0% 0.0079 259.7)",
+          "oklch(29.0% 0.0122 259.7)",
+          "oklch(40.0% 0.0157 259.7)",
+          "oklch(52.0% 0.0175 259.7)",
+          "oklch(64.0% 0.0175 259.7)",
+          "oklch(76.0% 0.0143 259.7)",
+          "oklch(87.0% 0.0091 259.7)",
+          "oklch(96.0% 0.0038 259.7)"
         ]
       },
-      "slate-ink-muted": {
+      "slate-rail": {
         "role": "neutral",
-        "displayName": "Slate Ink Muted",
-        "canonical": "oklch(46.7% 0.0212 253.5)",
+        "displayName": "Slate Rail",
+        "canonical": "oklch(22.5% 0.0174 259.7)",
         "tonalRamp": [
-          "oklch(18.0% 0.0095 253.5)",
-          "oklch(29.0% 0.0148 253.5)",
-          "oklch(40.0% 0.0190 253.5)",
-          "oklch(52.0% 0.0212 253.5)",
-          "oklch(64.0% 0.0212 253.5)",
-          "oklch(76.0% 0.0173 253.5)",
-          "oklch(87.0% 0.0110 253.5)",
-          "oklch(96.0% 0.0047 253.5)"
+          "oklch(18.0% 0.0078 259.7)",
+          "oklch(29.0% 0.0122 259.7)",
+          "oklch(40.0% 0.0156 259.7)",
+          "oklch(52.0% 0.0174 259.7)",
+          "oklch(64.0% 0.0174 259.7)",
+          "oklch(76.0% 0.0142 259.7)",
+          "oklch(87.0% 0.0090 259.7)",
+          "oklch(96.0% 0.0038 259.7)"
         ]
       },
-      "slate-ink-subtle": {
+      "slate-well": {
         "role": "neutral",
-        "displayName": "Slate Ink Subtle",
-        "canonical": "oklch(52.7% 0.0205 253.5)",
+        "displayName": "Slate Well",
+        "canonical": "oklch(23.0% 0.0191 262.1)",
         "tonalRamp": [
-          "oklch(18.0% 0.0092 253.5)",
-          "oklch(29.0% 0.0144 253.5)",
-          "oklch(40.0% 0.0185 253.5)",
-          "oklch(52.0% 0.0205 253.5)",
-          "oklch(64.0% 0.0205 253.5)",
-          "oklch(76.0% 0.0168 253.5)",
-          "oklch(87.0% 0.0107 253.5)",
-          "oklch(96.0% 0.0045 253.5)"
+          "oklch(18.0% 0.0086 262.1)",
+          "oklch(29.0% 0.0133 262.1)",
+          "oklch(40.0% 0.0172 262.1)",
+          "oklch(52.0% 0.0191 262.1)",
+          "oklch(64.0% 0.0191 262.1)",
+          "oklch(76.0% 0.0156 262.1)",
+          "oklch(87.0% 0.0099 262.1)",
+          "oklch(96.0% 0.0042 262.1)"
         ]
       },
-      "header-subtitle": {
+      "slate-band": {
         "role": "neutral",
-        "displayName": "Header Subtitle",
-        "canonical": "oklch(84.8% 0.0206 257.5)",
+        "displayName": "Slate Band",
+        "canonical": "oklch(25.1% 0.0210 260.6)",
         "tonalRamp": [
-          "oklch(18.0% 0.0093 257.5)",
-          "oklch(29.0% 0.0144 257.5)",
-          "oklch(40.0% 0.0185 257.5)",
-          "oklch(52.0% 0.0206 257.5)",
-          "oklch(64.0% 0.0206 257.5)",
-          "oklch(76.0% 0.0169 257.5)",
-          "oklch(87.0% 0.0107 257.5)",
-          "oklch(96.0% 0.0045 257.5)"
+          "oklch(18.0% 0.0094 260.6)",
+          "oklch(29.0% 0.0147 260.6)",
+          "oklch(40.0% 0.0189 260.6)",
+          "oklch(52.0% 0.0210 260.6)",
+          "oklch(64.0% 0.0210 260.6)",
+          "oklch(76.0% 0.0172 260.6)",
+          "oklch(87.0% 0.0109 260.6)",
+          "oklch(96.0% 0.0046 260.6)"
         ]
       },
-      "alabaster-rail": {
+      "slate-card": {
         "role": "neutral",
-        "displayName": "Alabaster Rail",
+        "displayName": "Slate Card",
+        "canonical": "oklch(27.5% 0.0245 261.1)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0110 261.1)",
+          "oklch(29.0% 0.0171 261.1)",
+          "oklch(40.0% 0.0220 261.1)",
+          "oklch(52.0% 0.0245 261.1)",
+          "oklch(64.0% 0.0245 261.1)",
+          "oklch(76.0% 0.0201 261.1)",
+          "oklch(87.0% 0.0127 261.1)",
+          "oklch(96.0% 0.0054 261.1)"
+        ]
+      },
+      "slate-surface-hover": {
+        "role": "neutral",
+        "displayName": "Slate Surface Hover",
+        "canonical": "oklch(30.3% 0.0284 259.1)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0128 259.1)",
+          "oklch(29.0% 0.0199 259.1)",
+          "oklch(40.0% 0.0255 259.1)",
+          "oklch(52.0% 0.0284 259.1)",
+          "oklch(64.0% 0.0284 259.1)",
+          "oklch(76.0% 0.0233 259.1)",
+          "oklch(87.0% 0.0148 259.1)",
+          "oklch(96.0% 0.0062 259.1)"
+        ]
+      },
+      "slate-chip": {
+        "role": "neutral",
+        "displayName": "Slate Chip",
+        "canonical": "oklch(31.9% 0.0296 260.5)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0133 260.5)",
+          "oklch(29.0% 0.0207 260.5)",
+          "oklch(40.0% 0.0267 260.5)",
+          "oklch(52.0% 0.0296 260.5)",
+          "oklch(64.0% 0.0296 260.5)",
+          "oklch(76.0% 0.0243 260.5)",
+          "oklch(87.0% 0.0154 260.5)",
+          "oklch(96.0% 0.0065 260.5)"
+        ]
+      },
+      "slate-border": {
+        "role": "neutral",
+        "displayName": "Slate Border",
+        "canonical": "oklch(33.2% 0.0310 261.8)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0139 261.8)",
+          "oklch(29.0% 0.0217 261.8)",
+          "oklch(40.0% 0.0279 261.8)",
+          "oklch(52.0% 0.0310 261.8)",
+          "oklch(64.0% 0.0310 261.8)",
+          "oklch(76.0% 0.0254 261.8)",
+          "oklch(87.0% 0.0161 261.8)",
+          "oklch(96.0% 0.0068 261.8)"
+        ]
+      },
+      "slate-border-strong": {
+        "role": "neutral",
+        "displayName": "Slate Border Strong",
+        "canonical": "oklch(38.5% 0.0356 261.3)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0160 261.3)",
+          "oklch(29.0% 0.0249 261.3)",
+          "oklch(40.0% 0.0321 261.3)",
+          "oklch(52.0% 0.0356 261.3)",
+          "oklch(64.0% 0.0356 261.3)",
+          "oklch(76.0% 0.0292 261.3)",
+          "oklch(87.0% 0.0185 261.3)",
+          "oklch(96.0% 0.0078 261.3)"
+        ]
+      },
+      "slate-border-hover": {
+        "role": "neutral",
+        "displayName": "Slate Border Hover",
+        "canonical": "oklch(45.1% 0.0377 261.6)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0170 261.6)",
+          "oklch(29.0% 0.0264 261.6)",
+          "oklch(40.0% 0.0340 261.6)",
+          "oklch(52.0% 0.0377 261.6)",
+          "oklch(64.0% 0.0377 261.6)",
+          "oklch(76.0% 0.0309 261.6)",
+          "oklch(87.0% 0.0196 261.6)",
+          "oklch(96.0% 0.0083 261.6)"
+        ]
+      },
+      "ivory-ink": {
+        "role": "neutral",
+        "displayName": "Ivory Ink",
+        "canonical": "oklch(94.4% 0.0086 84.6)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0039 84.6)",
+          "oklch(29.0% 0.0060 84.6)",
+          "oklch(40.0% 0.0078 84.6)",
+          "oklch(52.0% 0.0086 84.6)",
+          "oklch(64.0% 0.0086 84.6)",
+          "oklch(76.0% 0.0071 84.6)",
+          "oklch(87.0% 0.0045 84.6)",
+          "oklch(96.0% 0.0019 84.6)"
+        ]
+      },
+      "ivory-action": {
+        "role": "neutral",
+        "displayName": "Ivory Action",
+        "canonical": "oklch(92.3% 0.0157 86.4)",
+        "tonalRamp": [
+          "oklch(18.0% 0.0071 86.4)",
+          "oklch(29.0% 0.0110 86.4)",
+          "oklch(40.0% 0.0141 86.4)",
+          "oklch(52.0% 0.0157 86.4)",
+          "oklch(64.0% 0.0157 86.4)",
+          "oklch(76.0% 0.0129 86.4)",
+          "oklch(87.0% 0.0082 86.4)",
+          "oklch(96.0% 0.0035 86.4)"
+        ]
+      },
+      "ivory-action-hover": {
+        "role": "neutral",
+        "displayName": "Ivory Action Hover",
         "canonical": "oklch(96.2% 0.0098 87.5)",
         "tonalRamp": [
           "oklch(18.0% 0.0044 87.5)",
@@ -259,116 +394,56 @@
           "oklch(96.0% 0.0022 87.5)"
         ]
       },
-      "stone-band": {
+      "slate-ink-secondary": {
         "role": "neutral",
-        "displayName": "Stone Band",
-        "canonical": "oklch(94.3% 0.0124 91.5)",
+        "displayName": "Slate Ink Secondary",
+        "canonical": "oklch(84.6% 0.0171 259.4)",
         "tonalRamp": [
-          "oklch(18.0% 0.0056 91.5)",
-          "oklch(29.0% 0.0087 91.5)",
-          "oklch(40.0% 0.0112 91.5)",
-          "oklch(52.0% 0.0124 91.5)",
-          "oklch(64.0% 0.0124 91.5)",
-          "oklch(76.0% 0.0102 91.5)",
-          "oklch(87.0% 0.0065 91.5)",
-          "oklch(96.0% 0.0027 91.5)"
+          "oklch(18.0% 0.0077 259.4)",
+          "oklch(29.0% 0.0120 259.4)",
+          "oklch(40.0% 0.0154 259.4)",
+          "oklch(52.0% 0.0171 259.4)",
+          "oklch(64.0% 0.0171 259.4)",
+          "oklch(76.0% 0.0140 259.4)",
+          "oklch(87.0% 0.0089 259.4)",
+          "oklch(96.0% 0.0038 259.4)"
         ]
       },
-      "ledger-white": {
+      "slate-ink-muted": {
         "role": "neutral",
-        "displayName": "Ledger White",
-        "canonical": "oklch(100.0% 0.0000 0.0)",
+        "displayName": "Slate Ink Muted",
+        "canonical": "oklch(71.2% 0.0296 258.4)",
         "tonalRamp": [
-          "oklch(18.0% 0.0000 0.0)",
-          "oklch(29.0% 0.0000 0.0)",
-          "oklch(40.0% 0.0000 0.0)",
-          "oklch(52.0% 0.0000 0.0)",
-          "oklch(64.0% 0.0000 0.0)",
-          "oklch(76.0% 0.0000 0.0)",
-          "oklch(87.0% 0.0000 0.0)",
-          "oklch(96.0% 0.0000 0.0)"
+          "oklch(18.0% 0.0133 258.4)",
+          "oklch(29.0% 0.0207 258.4)",
+          "oklch(40.0% 0.0266 258.4)",
+          "oklch(52.0% 0.0296 258.4)",
+          "oklch(64.0% 0.0296 258.4)",
+          "oklch(76.0% 0.0243 258.4)",
+          "oklch(87.0% 0.0154 258.4)",
+          "oklch(96.0% 0.0065 258.4)"
         ]
       },
-      "parchment-tint": {
+      "pin-rim-stone": {
         "role": "neutral",
-        "displayName": "Parchment Tint",
-        "canonical": "oklch(97.6% 0.0070 88.6)",
+        "displayName": "Pin Rim Stone",
+        "canonical": "oklch(81.3% 0.0196 83.1)",
         "tonalRamp": [
-          "oklch(18.0% 0.0031 88.6)",
-          "oklch(29.0% 0.0049 88.6)",
-          "oklch(40.0% 0.0063 88.6)",
-          "oklch(52.0% 0.0070 88.6)",
-          "oklch(64.0% 0.0070 88.6)",
-          "oklch(76.0% 0.0057 88.6)",
-          "oklch(87.0% 0.0036 88.6)",
-          "oklch(96.0% 0.0015 88.6)"
-        ]
-      },
-      "stone-hairline": {
-        "role": "neutral",
-        "displayName": "Stone Hairline",
-        "canonical": "oklch(87.8% 0.0217 85.9)",
-        "tonalRamp": [
-          "oklch(18.0% 0.0098 85.9)",
-          "oklch(29.0% 0.0152 85.9)",
-          "oklch(40.0% 0.0195 85.9)",
-          "oklch(52.0% 0.0217 85.9)",
-          "oklch(64.0% 0.0217 85.9)",
-          "oklch(76.0% 0.0178 85.9)",
-          "oklch(87.0% 0.0113 85.9)",
-          "oklch(96.0% 0.0048 85.9)"
-        ]
-      },
-      "stone-control-border": {
-        "role": "neutral",
-        "displayName": "Stone Control Border",
-        "canonical": "oklch(80.7% 0.0321 86.5)",
-        "tonalRamp": [
-          "oklch(18.0% 0.0145 86.5)",
-          "oklch(29.0% 0.0225 86.5)",
-          "oklch(40.0% 0.0289 86.5)",
-          "oklch(52.0% 0.0321 86.5)",
-          "oklch(64.0% 0.0321 86.5)",
-          "oklch(76.0% 0.0263 86.5)",
-          "oklch(87.0% 0.0167 86.5)",
-          "oklch(96.0% 0.0071 86.5)"
-        ]
-      },
-      "stone-divider-soft": {
-        "role": "neutral",
-        "displayName": "Stone Divider Soft",
-        "canonical": "oklch(90.5% 0.0174 84.6)",
-        "tonalRamp": [
-          "oklch(18.0% 0.0078 84.6)",
-          "oklch(29.0% 0.0122 84.6)",
-          "oklch(40.0% 0.0157 84.6)",
-          "oklch(52.0% 0.0174 84.6)",
-          "oklch(64.0% 0.0174 84.6)",
-          "oklch(76.0% 0.0143 84.6)",
-          "oklch(87.0% 0.0090 84.6)",
-          "oklch(96.0% 0.0038 84.6)"
-        ]
-      },
-      "service-chip-bg": {
-        "role": "neutral",
-        "displayName": "Service Chip Background",
-        "canonical": "oklch(95.7% 0.0052 247.9)",
-        "tonalRamp": [
-          "oklch(18.0% 0.0023 247.9)",
-          "oklch(29.0% 0.0036 247.9)",
-          "oklch(40.0% 0.0046 247.9)",
-          "oklch(52.0% 0.0052 247.9)",
-          "oklch(64.0% 0.0052 247.9)",
-          "oklch(76.0% 0.0042 247.9)",
-          "oklch(87.0% 0.0027 247.9)",
-          "oklch(96.0% 0.0011 247.9)"
+          "oklch(18.0% 0.0088 83.1)",
+          "oklch(29.0% 0.0137 83.1)",
+          "oklch(40.0% 0.0176 83.1)",
+          "oklch(52.0% 0.0196 83.1)",
+          "oklch(64.0% 0.0196 83.1)",
+          "oklch(76.0% 0.0160 83.1)",
+          "oklch(87.0% 0.0102 83.1)",
+          "oklch(96.0% 0.0043 83.1)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Dndth brand wordmark inside the 64px dark header bar."
+        "purpose": "DND-TH brand wordmark inside the 64px dark command header."
       },
       "headline": {
         "displayName": "Headline",
@@ -376,73 +451,83 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Venue ledger card headings and empty-state heading."
+        "purpose": "Venue card headings and empty-state heading."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Search input copy, mobile segmented tabs, drawer primary CTA, and general body copy."
+        "purpose": "Search input text, mobile segmented view tabs, full-width drawer primary CTA, and fallback md logo monograms."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Filter chips, access/service/system badges, logistics lines, action buttons, map legend, and standard map pin labels."
+        "purpose": "Filter selects and toggle chips, capability/system/booking badges, operational notes, logistics lines, action buttons, floating map bar, and header subtitle."
       },
       "micro": {
         "displayName": "Micro",
-        "purpose": "Verification date stamps, sample badges, report links, data source tag, compact pins, and attribution."
+        "purpose": "Verification date stamps, proximity distance pills, sample badges, data source indicator, report links, geolocation notices, map attribution, and floating map pin captions."
       }
     },
     "shadows": [
       {
-        "name": "map-control-float",
-        "value": "0 4px 12px rgba(28, 33, 40, 0.14)",
-        "purpose": "Leaflet zoom control container floating at top-right of the map."
-      },
-      {
         "name": "map-button-float",
-        "value": "0 4px 12px rgba(28, 33, 40, 0.16)",
-        "purpose": "Floating white fit-all-pins button next to the map legend."
+        "value": "0 6px 16px rgba(7, 10, 15, 0.4)",
+        "purpose": "Floating map utility buttons (พื้นที่ของฉัน, ดูทั้งประเทศ) and geolocation status notices."
       },
       {
-        "name": "legend-float",
-        "value": "0 6px 18px rgba(28, 33, 40, 0.22)",
-        "purpose": "Floating dark-slate access policy legend over OpenStreetMap tiles."
+        "name": "map-control-float",
+        "value": "0 6px 18px rgba(7, 10, 15, 0.45)",
+        "purpose": "Top-right Leaflet zoom controls and top-left advance-booking guidance pill."
+      },
+      {
+        "name": "pin-caption-float",
+        "value": "0 4px 14px rgba(7, 10, 15, 0.48)",
+        "purpose": "Floating store-name caption pill anchored beneath each logo map pin."
       },
       {
         "name": "pin-rest",
-        "value": "0 4px 12px rgba(28, 33, 40, 0.26)",
-        "purpose": "Custom squared venue map pins at rest."
+        "value": "0 8px 20px rgba(7, 10, 15, 0.55)",
+        "purpose": "Framed 48×48px venue logo map pins at rest over dark streets."
       },
       {
         "name": "pin-hover",
-        "value": "0 8px 18px rgba(28, 33, 40, 0.32)",
-        "purpose": "Hovered or card-linked map pins paired with 1.06 scale lift."
+        "value": "0 12px 26px rgba(7, 10, 15, 0.65)",
+        "purpose": "Hovered or card-linked venue logo pins paired with 1.07 scale lift and brass-amber border."
       },
       {
         "name": "pin-selected",
-        "value": "0 10px 22px rgba(28, 33, 40, 0.36)",
-        "purpose": "Selected venue map pin paired with 1.08 scale lift and 3px slate outline."
+        "value": "0 0 0 4px rgba(217, 138, 28, 0.32), 0 12px 28px rgba(7, 10, 15, 0.7)",
+        "purpose": "Selected venue logo map pin paired with 1.1 scale lift, amber ring, and solid amber caption."
+      },
+      {
+        "name": "user-dot-pulse",
+        "value": "0 0 0 6px rgba(56, 189, 248, 0.22), 0 2px 10px rgba(7, 10, 15, 0.5)",
+        "purpose": "Live sky-blue geolocation beacon pulsing outward over the dark map."
       },
       {
         "name": "drawer-overlay",
-        "value": "0 20px 48px rgba(28, 33, 40, 0.28)",
-        "purpose": "Floating desktop detail drawer and mobile bottom sheet."
+        "value": "0 24px 56px rgba(5, 8, 14, 0.68)",
+        "purpose": "Floating 380px desktop detail drawer and mobile bottom sheet."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Crisp deceleration for map pin scale/lift and detail drawer entrance."
+        "purpose": "Crisp deceleration for logo map pin scale/lift and detail drawer entrance."
       },
       {
         "name": "duration-fast",
         "value": "150ms",
-        "purpose": "Color and border transitions on buttons, chips, cards, and links."
+        "purpose": "Color and border transitions on buttons, chips, cards, inputs, and links."
+      },
+      {
+        "name": "duration-pin-border",
+        "value": "160ms",
+        "purpose": "Border-color and ambient shadow shift on venue logo pin frames."
       },
       {
         "name": "duration-pin",
         "value": "180ms",
-        "purpose": "Map pin transform and elevation shift on hover or selection."
+        "purpose": "Map pin hover and selected transform (translate + scale)."
       },
       {
         "name": "duration-drawer",
@@ -452,7 +537,12 @@
       {
         "name": "duration-map-fly",
         "value": "450ms",
-        "purpose": "Leaflet flyTo pan/zoom duration when selecting a venue pin or card."
+        "purpose": "Leaflet flyTo pan/zoom duration on venue selection (500–600ms for province/locate)."
+      },
+      {
+        "name": "duration-user-pulse",
+        "value": "2600ms",
+        "purpose": "Continuous ease-in-out pulse cycle on the sky-blue user geolocation beacon."
       }
     ],
     "breakpoints": [
@@ -472,125 +562,125 @@
   },
   "components": [
     {
-      "name": "Command Amber Button",
+      "name": "Command Amber Header & CTA",
       "kind": "button",
       "refersTo": "button-amber",
-      "description": "Header community submission CTA seated on dark slate chrome.",
-      "html": "<div class=\"ds-hdr-bar\"><div class=\"ds-hdr-brand\"><span class=\"ds-hdr-emblem\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" width=\"24\" height=\"24\" fill=\"none\"><polygon points=\"16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5\" stroke=\"#1C2128\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M16 4L25.5 21H6.5L16 4Z\" stroke=\"#1C2128\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"16.5\" r=\"2\" fill=\"#1C2128\"/></svg></span><span class=\"ds-hdr-title\">Dndth</span></div><button type=\"button\" class=\"ds-btn-amber\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg><span>เพิ่มร้าน / อัปเดตข้อมูล</span></button></div>",
-      "css": ".ds-hdr-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 20px; background: var(--dnd-header, #1C2128); border-bottom: 2px solid var(--dnd-accent, #D98A1C); border-radius: 8px; } .ds-hdr-brand { display: inline-flex; align-items: center; gap: 12px; } .ds-hdr-emblem { width: 36px; height: 36px; border-radius: 8px; background: var(--dnd-accent, #D98A1C); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; } .ds-hdr-title { font-family: 'Anuphan', 'Noto Sans Thai', system-ui, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: #F9F7F2; } .ds-btn-amber { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border: none; border-radius: 8px; background: var(--dnd-accent, #D98A1C); color: #14181E; font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-amber:hover { background: #E59A2C; } .ds-btn-amber:active { background: var(--dnd-accent-hover, #C27812); } .ds-btn-amber:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; }"
+      "description": "Obsidian-slate command bar trimmed with 2px brass-amber, D20 emblem, and community submit CTA.",
+      "html": "<div class=\"ds-hdr-bar\"><div class=\"ds-hdr-brand\"><span class=\"ds-hdr-emblem\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" width=\"24\" height=\"24\" fill=\"none\"><polygon points=\"16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5\" stroke=\"#13171D\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M16 4L25.5 21H6.5L16 4Z\" stroke=\"#13171D\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"16.5\" r=\"2\" fill=\"#13171D\"/></svg></span><span class=\"ds-hdr-title\">DND-TH</span></div><button type=\"button\" class=\"ds-btn-amber\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg><span>เพิ่มร้าน / อัปเดตข้อมูล</span></button></div>",
+      "css": ".ds-hdr-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 20px; background: var(--dnd-header, #13171D); border-bottom: 2px solid var(--dnd-accent, #D98A1C); border-radius: 8px; } .ds-hdr-brand { display: inline-flex; align-items: center; gap: 12px; } .ds-hdr-emblem { width: 36px; height: 36px; border-radius: 8px; background: var(--dnd-accent, #D98A1C); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; } .ds-hdr-title { font-family: 'Anuphan', 'Noto Sans Thai', system-ui, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--dnd-ink, #EFECE6); } .ds-btn-amber { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border: none; border-radius: 8px; background: var(--dnd-accent, #D98A1C); color: var(--dnd-header, #13171D); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-amber:hover { background: var(--dnd-accent-hover, #E59A2C); } .ds-btn-amber:active { background: var(--dnd-accent-active, #C27812); } .ds-btn-amber:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; }"
     },
     {
-      "name": "Primary Slate Button",
+      "name": "Primary Ivory Map Handoff Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "High-contrast dark slate action for Google Maps handoff and filter reset.",
+      "description": "High-contrast warm ivory primary action for Google Maps handoffs and empty-state filter reset on dark cards.",
       "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg><span>เปิดใน Google Maps</span></button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: var(--dnd-ink, #1C2128); color: var(--dnd-card, #FFFFFF); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #2C3440; } .ds-btn-primary:active { background: #14181E; } .ds-btn-primary:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: #EAE5DA; color: var(--dnd-header, #13171D); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #F5F2EB; } .ds-btn-primary:active { background: #DDD6C7; } .ds-btn-primary:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; }"
     },
     {
-      "name": "Booking Amber Button",
+      "name": "Secondary & Booking Amber Buttons",
       "kind": "button",
       "refersTo": "button-booking",
-      "description": "Warm amber-bordered handoff button for venue Line OA or Discord booking.",
+      "description": "Dark-slate outlined Facebook handoff paired with warm dark-amber Line OA / Discord booking action.",
       "html": "<div class=\"ds-btn-pair\"><button type=\"button\" class=\"ds-btn-secondary\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg><span>เพจร้าน (Facebook)</span></button><button type=\"button\" class=\"ds-btn-booking\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg><span>จองผ่าน Line OA</span></button></div>",
-      "css": ".ds-btn-pair { display: inline-flex; flex-wrap: wrap; gap: 8px; } .ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid #C9BFA9; border-radius: 8px; background: var(--dnd-card, #FFFFFF); color: var(--dnd-ink, #1C2128); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-secondary:hover { background: var(--dnd-rail, #F5F2EB); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-btn-booking { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--dnd-accent, #D98A1C); border-radius: 8px; background: #FEF8EA; color: var(--dnd-appt-ink, #8C5105); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-booking:hover { background: var(--dnd-appt-bg, #FEF3DC); } .ds-btn-booking:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; }"
+      "css": ".ds-btn-pair { display: inline-flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 10px; background: var(--dnd-card, #212834); } .ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--dnd-border-strong, #394457); border-radius: 8px; background: #181D26; color: var(--dnd-ink, #EFECE6); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-secondary:hover { background: #2A3342; } .ds-btn-secondary:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-btn-booking { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid #6B4D1D; border-radius: 8px; background: #2B2317; color: #F2C679; font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-booking:hover { background: #3A2E1D; } .ds-btn-booking:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; }"
     },
     {
-      "name": "Search & Filter Controls",
+      "name": "Dark Search & Filter Controls",
       "kind": "input",
       "refersTo": "input-search",
-      "description": "Search field and custom-chevron select seated on the recessed stone filter band.",
-      "html": "<div class=\"ds-filter-band\"><div class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" class=\"ds-input-search\" placeholder=\"ค้นหาชื่อร้าน ย่าน BTS/MRT หรือจังหวัด...\" aria-label=\"ค้นหาชื่อร้าน ย่าน หรือจังหวัด\" /></div><div class=\"ds-select-wrap\"><select class=\"ds-select\" aria-label=\"จังหวัด\"><option>จังหวัด: ทั้งหมด</option><option>กรุงเทพมหานคร</option><option>เชียงใหม่</option></select><svg class=\"ds-select-chevron\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div>",
-      "css": ".ds-filter-band { display: grid; gap: 8px; padding: 12px 16px; background: var(--dnd-band, #EFECE3); border: 1px solid var(--dnd-border, #DDD6C7); border-radius: 10px; max-width: 420px; } .ds-search-wrap, .ds-select-wrap { position: relative; } .ds-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--dnd-ink-muted, #525B66); pointer-events: none; } .ds-input-search { width: 100%; height: 40px; padding: 0 16px 0 40px; border: 1px solid #C9BFA9; border-radius: 8px; background: var(--dnd-card, #FFFFFF); color: var(--dnd-ink, #1C2128); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 14px; transition: border-color 150ms ease; } .ds-input-search::placeholder { color: #5E6773; } .ds-input-search:focus { border-color: var(--dnd-ink, #1C2128); outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-select { width: 100%; height: 36px; padding: 0 32px 0 12px; border: 1px solid #C9BFA9; border-radius: 8px; background: var(--dnd-card, #FFFFFF); color: var(--dnd-ink, #1C2128); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 13px; font-weight: 500; appearance: none; cursor: pointer; } .ds-select:focus { border-color: var(--dnd-ink, #1C2128); outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-select-chevron { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--dnd-ink-muted, #525B66); pointer-events: none; }"
+      "description": "Recessed dark-slate search field and custom-chevron selects seated on the elevated slate control band.",
+      "html": "<div class=\"ds-filter-band\"><div class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" class=\"ds-input-search\" placeholder=\"ค้นหาชื่อร้าน ย่าน BTS/MRT หรือจังหวัด...\" aria-label=\"ค้นหาชื่อร้าน ย่าน หรือจังหวัด\" /></div><div class=\"ds-select-grid\"><div class=\"ds-select-wrap\"><select class=\"ds-select\" aria-label=\"จังหวัด\"><option>จังหวัด: ทั้งหมด</option><option>กรุงเทพมหานคร</option><option>เชียงใหม่</option></select><svg class=\"ds-select-chevron\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></div><div class=\"ds-select-wrap\"><select class=\"ds-select\" aria-label=\"ระบบเกม\"><option>ระบบเกม: ทั้งหมด</option><option>D&amp;D 5e</option><option>Call of Cthulhu</option></select><svg class=\"ds-select-chevron\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div></div>",
+      "css": ".ds-filter-band { display: grid; gap: 8px; padding: 12px 16px; background: var(--dnd-band, #1C222C); border: 1px solid var(--dnd-border, #2D3646); border-radius: 10px; max-width: 430px; } .ds-search-wrap, .ds-select-wrap { position: relative; } .ds-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ds-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--dnd-ink-muted, #97A3B5); pointer-events: none; } .ds-input-search { width: 100%; height: 40px; padding: 0 16px 0 40px; border: 1px solid var(--dnd-border-strong, #394457); border-radius: 8px; background: var(--dnd-input, #161B23); color: var(--dnd-ink, #EFECE6); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 14px; transition: border-color 150ms ease; } .ds-input-search::placeholder { color: #8A96A8; } .ds-input-search:focus { border-color: var(--dnd-accent, #D98A1C); outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-select { width: 100%; height: 36px; padding: 0 32px 0 12px; border: 1px solid var(--dnd-border-strong, #394457); border-radius: 8px; background: var(--dnd-input, #161B23); color: var(--dnd-ink, #EFECE6); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 500; appearance: none; cursor: pointer; } .ds-select:focus { border-color: var(--dnd-accent, #D98A1C); outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-select-chevron { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--dnd-ink-muted, #97A3B5); pointer-events: none; }"
     },
     {
-      "name": "Access & Service Filter Chips",
+      "name": "Service Filter Chips",
       "kind": "chip",
       "refersTo": "chip-filter",
-      "description": "Squared-off 8px filter toggles with status-coded active fills for Walk-in, Appointment, and GM/Room filters.",
-      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-chip ds-chip--walkin\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span>Walk-in ได้</span></button><button type=\"button\" class=\"ds-chip ds-chip--appt\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h5\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/><path d=\"M16 14v2.2l1.6 1\"/></svg><span>ต้องนัดล่วงหน้า</span></button><button type=\"button\" class=\"ds-chip ds-chip--service\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/></svg><span>มี GM</span></button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\"/><path d=\"M2 20h20\"/><path d=\"M14 12v.01\"/></svg><span>ห้องส่วนตัว</span></button></div>",
-      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .ds-chip { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid #C9BFA9; background: var(--dnd-card, #FFFFFF); color: var(--dnd-ink, #1C2128); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; } .ds-chip:hover { border-color: var(--dnd-ink, #1C2128); } .ds-chip:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-chip--walkin { background: var(--dnd-walkin, #0F8A5F); border-color: var(--dnd-walkin, #0F8A5F); color: #FFFFFF; } .ds-chip--appt { background: var(--dnd-appt, #C97A10); border-color: var(--dnd-appt, #C97A10); color: #FFFFFF; } .ds-chip--service { background: var(--dnd-ink, #1C2128); border-color: var(--dnd-ink, #1C2128); color: #F9F7F2; }"
+      "description": "Squared-off 8px service filter toggles for GM and Private Room filters with brass-amber active state and warm-gold reset.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-chip ds-chip--active\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/></svg><span>มี GM ประจำร้าน</span></button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\"/><path d=\"M2 20h20\"/><path d=\"M14 12v.01\"/></svg><span>มีห้องส่วนตัว</span></button><button type=\"button\" class=\"ds-chip-reset\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg><span>ล้าง (1)</span></button></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--dnd-band, #1C222C); } .ds-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--dnd-border-strong, #394457); background: var(--dnd-input, #161B23); color: var(--dnd-ink-secondary, #C6CDD8); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; } .ds-chip:hover { border-color: #64748B; color: var(--dnd-ink, #EFECE6); } .ds-chip:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-chip--active { background: var(--dnd-accent, #D98A1C); border-color: var(--dnd-accent, #D98A1C); color: var(--dnd-header, #13171D); } .ds-chip--active:hover { background: var(--dnd-accent-hover, #E59A2C); border-color: var(--dnd-accent-hover, #E59A2C); color: var(--dnd-header, #13171D); } .ds-chip-reset { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 0 10px; border: none; border-radius: 8px; background: transparent; color: #F2C679; font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-chip-reset:hover { background: #2B2317; } .ds-chip-reset:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; }"
     },
     {
       "name": "Mobile View Segmented Toggle",
       "kind": "nav",
-      "refersTo": "button-primary",
-      "description": "Two-sided mobile List/Map segmented control with 44px touch targets.",
-      "html": "<div class=\"ds-seg-wrap\" role=\"tablist\" aria-label=\"สลับมุมมองรายการร้านและแผนที่\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-seg-tab ds-seg-tab--active\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h.01\"/><path d=\"M3 18h.01\"/><path d=\"M3 6h.01\"/><path d=\"M8 12h13\"/><path d=\"M8 18h13\"/><path d=\"M8 6h13\"/></svg><span>รายการร้าน (3)</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-seg-tab\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/></svg><span>แผนที่</span></button></div>",
-      "css": ".ds-seg-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #E2DCCE; max-width: 360px; } .ds-seg-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: #364150; font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-seg-tab:hover { color: var(--dnd-ink, #1C2128); } .ds-seg-tab:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-seg-tab--active { background: var(--dnd-ink, #1C2128); color: #F9F7F2; } .ds-seg-tab--active:hover { color: #F9F7F2; }"
+      "refersTo": "button-amber",
+      "description": "Two-sided dark-slate mobile List/Map segmented switcher with brass-amber active tab and 44px touch targets.",
+      "html": "<div class=\"ds-seg-band\"><div class=\"ds-seg-wrap\" role=\"tablist\" aria-label=\"สลับมุมมองรายการร้านและแผนที่\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-seg-tab ds-seg-tab--active\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h.01\"/><path d=\"M3 18h.01\"/><path d=\"M3 6h.01\"/><path d=\"M8 12h13\"/><path d=\"M8 18h13\"/><path d=\"M8 6h13\"/></svg><span>รายการร้าน (3)</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-seg-tab\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/></svg><span>แผนที่</span></button></div></div>",
+      "css": ".ds-seg-band { padding: 8px 16px; background: var(--dnd-band, #1C222C); border-radius: 10px; max-width: 392px; } .ds-seg-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--dnd-header, #13171D); border: 1px solid var(--dnd-border, #2D3646); } .ds-seg-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: var(--dnd-ink-secondary, #C6CDD8); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-seg-tab:hover { color: var(--dnd-ink, #EFECE6); } .ds-seg-tab:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-seg-tab--active { background: var(--dnd-accent, #D98A1C); color: var(--dnd-header, #13171D); } .ds-seg-tab--active:hover { color: var(--dnd-header, #13171D); }"
     },
     {
-      "name": "Venue Ledger Card",
+      "name": "Dark Venue Ledger Card",
       "kind": "card",
       "refersTo": "card-venue",
-      "description": "Flat 1px-bordered club venue slip with title-first header, freshness stamp, policy badges, amber note, and tabular logistics.",
-      "html": "<article class=\"ds-card\"><div class=\"ds-card-top\"><div><h2 class=\"ds-card-title\">the haven club by Tabletop Society</h2><p class=\"ds-card-loc\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>บางนา · กรุงเทพมหานคร</span></p></div><span class=\"ds-stamp\">อัปเดตล่าสุด 25 มี.ค. 69</span></div><div class=\"ds-badges\"><span class=\"ds-badge-appt\">ต้องนัดล่วงหน้า</span><span class=\"ds-badge-svc\">มี GM ประจำร้าน</span><span class=\"ds-badge-svc\">ห้องส่วนตัว</span><span class=\"ds-badge-sys\">D&amp;D 5e</span></div><div class=\"ds-note\">ต้องนัดหมายล่วงหน้า ไม่มี walk-in</div><div class=\"ds-logistics\"><span>BTS ปุณณวิถี · มีที่จอดรถ</span><span class=\"ds-price\">350–500 บ./คน</span></div><div class=\"ds-card-actions\"><button type=\"button\" class=\"ds-card-btn-dark\">เปิดใน Google Maps</button><button type=\"button\" class=\"ds-card-btn-out\">เพจร้าน (Facebook)</button></div></article>",
-      "css": ".ds-card { max-width: 428px; padding: 16px; border-radius: 12px; background: var(--dnd-card, #FFFFFF); border: 1px solid var(--dnd-border, #DDD6C7); color: var(--dnd-ink, #1C2128); font-family: 'Noto Sans Thai', system-ui, sans-serif; transition: border-color 150ms ease; cursor: pointer; } .ds-card:hover { border-color: #B9AE96; } .ds-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; } .ds-card-title { margin: 0; font-family: 'Anuphan', 'Noto Sans Thai', system-ui, sans-serif; font-size: 17px; font-weight: 700; line-height: 1.375; letter-spacing: -0.01em; color: var(--dnd-ink, #1C2128); } .ds-card-loc { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dnd-ink-muted, #525B66); } .ds-stamp { flex-shrink: 0; padding: 2px 8px; border-radius: 4px; background: var(--dnd-rail, #F5F2EB); border: 1px solid var(--dnd-border, #DDD6C7); font-size: 11px; font-weight: 500; color: var(--dnd-ink-muted, #525B66); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-badges { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; } .ds-badge-appt { padding: 2px 10px; border-radius: 6px; background: var(--dnd-appt-bg, #FEF3DC); color: var(--dnd-appt-ink, #8C5105); font-size: 12px; font-weight: 600; } .ds-badge-svc { padding: 2px 8px; border-radius: 6px; background: #EEF1F4; color: #28313D; font-size: 12px; font-weight: 500; } .ds-badge-sys { padding: 2px 8px; border-radius: 6px; background: #F9F7F2; border: 1px solid #E5DFD3; color: #364150; font-size: 12px; font-weight: 500; } .ds-note { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #FEF8EA; border: 1px solid #F2D79B; font-size: 12px; font-weight: 500; color: #7C4A07; } .ds-logistics { margin-top: 10px; padding: 8px 0; border-top: 1px solid var(--dnd-band, #EFECE3); border-bottom: 1px solid var(--dnd-band, #EFECE3); display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #364150; } .ds-price { font-weight: 600; color: var(--dnd-ink, #1C2128); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-card-actions { margin-top: 10px; display: flex; gap: 8px; } .ds-card-btn-dark { min-height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: var(--dnd-ink, #1C2128); color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer; } .ds-card-btn-dark:hover { background: #2C3440; } .ds-card-btn-out { min-height: 36px; padding: 0 12px; border: 1px solid #C9BFA9; border-radius: 8px; background: #FFFFFF; color: var(--dnd-ink, #1C2128); font-size: 12px; font-weight: 600; cursor: pointer; } .ds-card-btn-out:hover { background: var(--dnd-rail, #F5F2EB); }"
+      "description": "Flat 1px-bordered dark-slate venue card with framed logo, freshness and sky-blue distance stamps, capability tags, amber note, and ivory handoff.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-top\"><div class=\"ds-card-ident\"><div class=\"ds-logo-sm\" aria-hidden=\"true\">TH</div><div><h2 class=\"ds-card-title\">the haven club by Tabletop Society</h2><p class=\"ds-card-loc\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>บางนา · กรุงเทพมหานคร</span></p></div></div><div class=\"ds-stamps\"><span class=\"ds-stamp\">อัปเดตล่าสุด 25 มี.ค. 69</span><span class=\"ds-dist\">ห่าง 2.4 กม.</span></div></div><div class=\"ds-badges\"><span class=\"ds-badge-svc\"><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#D98A1C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/></svg>มี GM ประจำร้าน</span><span class=\"ds-badge-svc\">ห้องส่วนตัว</span><span class=\"ds-badge-sys\">D&amp;D 5e</span></div><div class=\"ds-note\">ต้องนัดหมายล่วงหน้า ไม่มี walk-in</div><div class=\"ds-logistics\"><span>BTS ปุณณวิถี · มีที่จอดรถ</span><span class=\"ds-price\">350–500 บ./คน</span></div><div class=\"ds-card-actions\"><button type=\"button\" class=\"ds-card-btn-ivory\">เปิดใน Google Maps</button><button type=\"button\" class=\"ds-card-btn-dark\">เพจร้าน (Facebook)</button></div></article>",
+      "css": ".ds-card { max-width: 432px; padding: 16px; border-radius: 12px; background: var(--dnd-card, #212834); border: 1px solid var(--dnd-border, #2D3646); color: var(--dnd-ink, #EFECE6); font-family: 'Noto Sans Thai', system-ui, sans-serif; transition: border-color 150ms ease; cursor: pointer; } .ds-card:hover { border-color: #4A566B; } .ds-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; } .ds-card-ident { display: flex; align-items: flex-start; gap: 10px; min-width: 0; } .ds-logo-sm { width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px; background: var(--dnd-header, #13171D); border: 1px solid var(--dnd-border-strong, #394457); color: var(--dnd-accent, #D98A1C); font-family: 'Anuphan', 'Noto Sans Thai', sans-serif; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; } .ds-card-title { margin: 0; font-family: 'Anuphan', 'Noto Sans Thai', system-ui, sans-serif; font-size: 17px; font-weight: 700; line-height: 1.375; letter-spacing: -0.01em; color: var(--dnd-ink, #EFECE6); } .ds-card-loc { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dnd-ink-muted, #97A3B5); } .ds-stamps { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .ds-stamp { padding: 2px 8px; border-radius: 4px; background: var(--dnd-input, #161B23); border: 1px solid var(--dnd-border, #2D3646); font-size: 11px; font-weight: 500; color: var(--dnd-ink-muted, #97A3B5); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-dist { padding: 2px 8px; border-radius: 4px; background: #182736; border: 1px solid #254463; font-size: 11px; font-weight: 600; color: #7DD3FC; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-badges { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; } .ds-badge-svc { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; background: #2A3342; color: #DCE2EC; font-size: 12px; font-weight: 500; } .ds-badge-sys { padding: 2px 8px; border-radius: 6px; background: #181D26; border: 1px solid var(--dnd-border, #2D3646); color: var(--dnd-ink-secondary, #C6CDD8); font-size: 12px; font-weight: 500; } .ds-note { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #2B2317; border: 1px solid #6B4D1D; font-size: 12px; font-weight: 500; color: #F2C679; } .ds-logistics { margin-top: 10px; padding: 8px 0; border-top: 1px solid var(--dnd-border, #2D3646); border-bottom: 1px solid var(--dnd-border, #2D3646); display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--dnd-ink-secondary, #C6CDD8); } .ds-price { font-weight: 600; color: var(--dnd-ink, #EFECE6); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-card-actions { margin-top: 10px; display: flex; gap: 8px; } .ds-card-btn-ivory { min-height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: #EAE5DA; color: var(--dnd-header, #13171D); font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-card-btn-ivory:hover { background: #F5F2EB; } .ds-card-btn-dark { min-height: 36px; padding: 0 12px; border: 1px solid var(--dnd-border-strong, #394457); border-radius: 8px; background: #181D26; color: var(--dnd-ink, #EFECE6); font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-card-btn-dark:hover { background: #2A3342; }"
     },
     {
-      "name": "Squared Map Pins & Floating Legend",
+      "name": "Venue Logo Map Pins & Floating Controls",
       "kind": "custom",
-      "refersTo": "badge-walkin",
-      "description": "Status-coded squared-off 6px Leaflet map pins paired with the dark-slate floating map legend.",
-      "html": "<div class=\"ds-map-stage\"><div class=\"ds-legend\"><span class=\"ds-legend-item\"><span class=\"ds-legend-sq ds-legend-sq--walkin\"></span>Walk-in ได้</span><span class=\"ds-legend-item\"><span class=\"ds-legend-sq ds-legend-sq--appt\"></span>ต้องนัดล่วงหน้า</span></div><div class=\"ds-pin-row\"><button type=\"button\" class=\"ds-pin ds-pin--walkin\"><span class=\"ds-pin-dot\"></span><span>Roll &amp; Brew [Sample]</span></button><button type=\"button\" class=\"ds-pin ds-pin--appt ds-pin--selected\"><span class=\"ds-pin-dot\"></span><span>the haven club</span></button></div></div>",
-      "css": ".ds-map-stage { display: flex; flex-direction: column; gap: 18px; padding: 16px; border-radius: 12px; background: #E7E4DC; } .ds-legend { display: inline-flex; align-items: center; gap: 14px; align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 8px; background: rgba(28, 33, 40, 0.95); color: #F9F7F2; font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 500; box-shadow: 0 6px 18px rgba(28, 33, 40, 0.22); } .ds-legend-item { display: inline-flex; align-items: center; gap: 6px; } .ds-legend-sq { width: 10px; height: 10px; border-radius: 3px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); } .ds-legend-sq--walkin { background: var(--dnd-walkin, #0F8A5F); } .ds-legend-sq--appt { background: var(--dnd-appt, #C97A10); } .ds-pin-row { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 8px; } .ds-pin { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; border: 2px solid #FFFFFF; color: #FFFFFF; font-family: 'Anuphan', 'Noto Sans Thai', sans-serif; font-size: 12px; font-weight: 700; line-height: 1.1; box-shadow: 0 4px 12px rgba(28, 33, 40, 0.26); cursor: pointer; transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pin::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 9px; height: 9px; transform: translateX(-50%) rotate(45deg); border-right: 2px solid #FFFFFF; border-bottom: 2px solid #FFFFFF; } .ds-pin--walkin, .ds-pin--walkin::after { background: var(--dnd-walkin, #0F8A5F); } .ds-pin--appt, .ds-pin--appt::after { background: var(--dnd-appt, #C97A10); } .ds-pin:hover { transform: translateY(-2px) scale(1.06); outline: 2px solid var(--dnd-header, #1C2128); box-shadow: 0 8px 18px rgba(28, 33, 40, 0.32); } .ds-pin--selected { transform: translateY(-3px) scale(1.08); outline: 3px solid var(--dnd-header, #1C2128); box-shadow: 0 10px 22px rgba(28, 33, 40, 0.36); } .ds-pin:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-pin-dot { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.94); flex-shrink: 0; }"
+      "refersTo": "pin-logo",
+      "description": "48×48px framed store-logo pins with stone/amber rims, floating captions, dark-map geolocation button, and pulsing user beacon.",
+      "html": "<div class=\"ds-map-stage\"><div class=\"ds-map-bar\"><span class=\"ds-map-pill\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#D98A1C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h5\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/><path d=\"M16 14v2.2l1.6 1\"/></svg><span>ทุกร้านแนะนำจองล่วงหน้า</span></span><button type=\"button\" class=\"ds-map-btn\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\"/><line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\"/><line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\"/></svg><span>พื้นที่ของฉัน</span></button></div><div class=\"ds-pin-stage\"><button type=\"button\" class=\"ds-lpin\"><span class=\"ds-lpin-frame\"><span class=\"ds-lpin-mono\">RB</span></span><span class=\"ds-lpin-cap\">Roll &amp; Brew</span></button><button type=\"button\" class=\"ds-lpin ds-lpin--selected\"><span class=\"ds-lpin-frame\"><span class=\"ds-lpin-mono\">TH</span></span><span class=\"ds-lpin-cap\">the haven club</span></button><span class=\"ds-user-beacon\" title=\"ตำแหน่งของคุณ\" aria-label=\"ตำแหน่งของคุณ\"></span></div></div>",
+      "css": ".ds-map-stage { display: flex; flex-direction: column; gap: 22px; padding: 16px; border-radius: 12px; background: #151A22; border: 1px solid var(--dnd-border, #2D3646); } .ds-map-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ds-map-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 8px; background: rgba(19, 23, 29, 0.92); border: 1px solid var(--dnd-border, #2D3646); color: var(--dnd-ink, #EFECE6); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 500; box-shadow: 0 6px 18px rgba(7, 10, 15, 0.45); } .ds-map-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 8px; background: var(--dnd-band, #1C222C); border: 1px solid var(--dnd-border-strong, #394457); color: var(--dnd-ink, #EFECE6); font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 12px; font-weight: 600; box-shadow: 0 6px 16px rgba(7, 10, 15, 0.4); cursor: pointer; transition: background-color 150ms ease; } .ds-map-btn:hover { background: #262F3D; } .ds-map-btn:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 2px; } .ds-pin-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 8px 6px 4px; } .ds-lpin { display: inline-flex; flex-direction: column; align-items: center; background: transparent; border: none; padding: 0; cursor: pointer; transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-lpin-frame { position: relative; width: 48px; height: 48px; padding: 3px; border-radius: 12px; background: var(--dnd-card, #212834); border: 2px solid #C8C1B4; box-shadow: 0 8px 20px rgba(7, 10, 15, 0.55); display: flex; align-items: center; justify-content: center; transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-lpin-frame::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 11px; height: 11px; background: var(--dnd-card, #212834); border-right: 2px solid #C8C1B4; border-bottom: 2px solid #C8C1B4; transform: translateX(-50%) rotate(45deg); transition: border-color 160ms ease; } .ds-lpin-mono { width: 100%; height: 100%; border-radius: 8px; background: var(--dnd-header, #13171D); color: var(--dnd-accent, #D98A1C); font-family: 'Anuphan', 'Noto Sans Thai', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; letter-spacing: 0.02em; } .ds-lpin-cap { margin-top: 8px; padding: 3px 8px; border-radius: 6px; background: rgba(19, 23, 29, 0.94); border: 1px solid var(--dnd-border-strong, #394457); color: var(--dnd-ink, #EFECE6); font-family: 'Anuphan', 'Noto Sans Thai', sans-serif; font-size: 11px; font-weight: 600; line-height: 1.25; white-space: nowrap; box-shadow: 0 4px 14px rgba(7, 10, 15, 0.48); } .ds-lpin:hover { transform: translateY(-3px) scale(1.07); } .ds-lpin:hover .ds-lpin-frame, .ds-lpin:hover .ds-lpin-frame::after { border-color: var(--dnd-accent, #D98A1C); } .ds-lpin:hover .ds-lpin-frame { box-shadow: 0 12px 26px rgba(7, 10, 15, 0.65); } .ds-lpin--selected { transform: translateY(-4px) scale(1.1); } .ds-lpin--selected .ds-lpin-frame { border-color: var(--dnd-accent, #D98A1C); box-shadow: 0 0 0 4px rgba(217, 138, 28, 0.32), 0 12px 28px rgba(7, 10, 15, 0.7); } .ds-lpin--selected .ds-lpin-frame::after { border-color: var(--dnd-accent, #D98A1C); } .ds-lpin--selected .ds-lpin-cap { background: var(--dnd-accent, #D98A1C); border-color: var(--dnd-accent, #D98A1C); color: var(--dnd-header, #13171D); } .ds-lpin:focus-visible { outline: 2px solid var(--dnd-accent, #D98A1C); outline-offset: 4px; border-radius: 12px; } .ds-user-beacon { width: 16px; height: 16px; border-radius: 9999px; background: #38BDF8; border: 2.5px solid var(--dnd-ink, #EFECE6); box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22), 0 2px 10px rgba(7, 10, 15, 0.5); display: inline-block; }"
     }
   ],
   "narrative": {
-    "northStar": "Tabletop Club Ledger",
-    "overview": "Dndth is designed as a crisp, utilitarian club directory built for Thai tabletop RPG players and Game Masters deciding where to run a session. Every venue reads like a high-contrast physical club slip—leading with the venue name, verified date stamp, access policy, logistics, and direct map or booking handoffs—paired with a live OpenStreetMap workspace rather than decorative fantasy chrome or dark-neon gaming tropes.\n\nThe visual structure relies on stark tonal separation between command chrome and working paper. A deep slate-charcoal header (`#1C2128`) trimmed with a 2px brass-amber rule (`#D98A1C`) anchors the application above a warm alabaster-stone rail (`#F5F2EB`) and slightly deeper stone control bands (`#EFECE3`). Pure white venue cards (`#FFFFFF`) sit flat on the rail, separated by 1px warm-stone hairlines (`#DDD6C7`), while only map-floating elements—custom squared markers, zoom controls, legend, and detail drawer—lift with ambient shadow.\n\nInformation density is tuned for fast operational scanning in natural Thai. `Anuphan` headings anchor titles with tight tracking, `Noto Sans Thai` keeps dense transit and badge rows legible, and tabular numerals align prices, venue totals, and `อัปเดตล่าสุด` timestamps across every card and counter.",
+    "northStar": "Nocturnal Tabletop Ledger",
+    "overview": "DND-TH is a low-glare, dark-slate club directory and live map crafted for Thai tabletop RPG players and Game Masters coordinating evening and weekend sessions. Rather than decorative fantasy parchment or neon esports chrome, every surface reads like an eye-comfortable obsidian-slate ledger trimmed in warm brass-amber and legible warm-ivory typography—letting real store logos stand out clearly across both venue cards and the inverted dark OpenStreetMap workspace.\n\nThe entire application assumes advance booking by default (`จองล่วงหน้า`), eliminating walk-in policy clutter so players can scan each store's identity, proximity distance, resident GM availability, private rooms, supported RPG systems, BTS/MRT transit, price range, and verification date in seconds. Surfaces step quietly from deepest slate obsidian (`#13171D`) in the header to slate rail (`#171C24`), elevated control bands (`#1C222C`), and flat bordered venue cards (`#212834`), while map-floating overlays—48×48px store-logo pins, zoom controls, geolocation bar, and the detail drawer—lift with deep nocturnal shadows.\n\nTypography is tuned for fast Thai operational scanning on dark ground. `Anuphan` gives the `DND-TH` wordmark, venue names, and map pin captions crisp architectural clarity at tight tracking, `Noto Sans Thai` keeps multi-line transit directions and dense badge rows balanced, and tabular numerals align prices, distances, venue totals, and `อัปเดตล่าสุด` dates across every stacked slip.",
     "keyCharacteristics": [
-      "Dark slate-charcoal header anchored by a 2px brass-amber horizon trim and geometric D20 emblem",
-      "Warm alabaster-stone directory rail with flat, 1px-bordered pure white venue ledger cards",
-      "Two-signal access coding—emerald for Walk-in venues and warm amber for Appointment-only venues—synchronized across cards, filter chips, map pins, and legend",
-      "Title-first venue hierarchy with stamped verification dates and right-aligned tabular price readouts",
-      "Strict 44×44px mobile touch target floor that compacts cleanly at desktop (`1024px+`) split-view widths"
+      "Eye-comfortable dark-slate tonal ladder (`#13171D` → `#171C24` → `#1C222C` → `#212834`) anchored by a 2px brass-amber header horizon and geometric D20 emblem",
+      "Advance-booking-by-default directory flow with Walk-in filtering removed, pairing warm amber booking accents with warm ivory primary map-handoff buttons",
+      "Framed venue logo markers (`48×48px`) with stone rims and floating store-name captions over CSS-darkened OpenStreetMap tiles, synced with card hover and selection",
+      "Dedicated sky-blue proximity signal (`#38BDF8` / `#7DD3FC`) reserved strictly for user geolocation and `ห่าง X กม.` distance pills",
+      "Strict `44×44px` mobile touch target floor across controls, tabs, and Leaflet zoom buttons that compacts cleanly at desktop (`1024px+`) split-view widths"
     ],
     "rules": [
       {
-        "name": "The Brass Trim Rule",
-        "body": "Brand brass-amber (`#D98A1C`) is reserved for command chrome and active focus—the header horizon line, D20 emblem, primary community CTA, selected card ring, booking button border, and keyboard focus outlines. It never floods card backgrounds or body surfaces.",
+        "name": "The Nocturnal Brass & Ivory Rule",
+        "body": "Brass-amber (`#D98A1C`) owns command chrome, active toggles, and focus states, while warm ivory (`#EAE5DA`) owns primary venue handoffs (`เปิดใน Google Maps`). Neither accent floods large card or rail backgrounds, preserving eye comfort across long dark-slate sessions.",
         "section": "colors"
       },
       {
-        "name": "The Two-Signal Policy Rule",
-        "body": "Walk-in emerald (`#0F8A5F` / `#E3F6EE` / `#095C3F`) and appointment amber (`#C97A10` / `#FEF3DC` / `#8C5105`) are exclusive to venue access status across badges, filter chips, map pins, and the floating map legend. Never reuse those hues for decorative tags or unrelated services.",
+        "name": "The Sky-Only Proximity Rule",
+        "body": "Location sky (`#38BDF8` / `#7DD3FC` / `#182736`) is reserved exclusively for live user geolocation and `ห่าง X กม.` distance pills. Never reuse blue/cyan hues for RPG systems, booking status, or decorative chips.",
         "section": "colors"
       },
       {
         "name": "The Tabular Ledger Rule",
-        "body": "Every price range, venue count, and verification date (`อัปเดตล่าสุด`) uses `font-variant-numeric: tabular-nums` so numbers align cleanly across stacked cards and map counters.",
+        "body": "Every price range, proximity distance (`ห่าง X กม.`), venue count, and verification date (`อัปเดตล่าสุด`) uses `font-variant-numeric: tabular-nums` so numeric readouts align crisply across stacked dark cards and counters.",
         "section": "typography"
       },
       {
         "name": "The Title-First Ledger Rule",
-        "body": "Venue cards and the detail drawer open directly with the venue's `Anuphan` heading—never preceded by an uppercase eyebrow, kicker, or decorative category strip.",
+        "body": "Venue cards and the detail drawer open directly with the store logo and `Anuphan` venue heading—never preceded by an uppercase eyebrow, kicker, or colored category strip.",
         "section": "typography"
       },
       {
         "name": "The Grounded Rail, Lifted Map Rule",
-        "body": "All rail surfaces (filter bar, venue cards, inputs) stay flat at rest and communicate hierarchy through warm-stone tonal steps (`#EFECE3` → `#F5F2EB` → `#FFFFFF`) and 1px hairlines (`#DDD6C7`). Drop shadows are reserved exclusively for floating map overlays—custom pins, Leaflet zoom controls, the floating legend, and the detail drawer.",
+        "body": "All rail surfaces (filter bar, inputs, venue cards) stay flat at rest and convey structure via dark-slate tonal steps (`#161B23` → `#171C24` → `#1C222C` → `#212834`) and 1px borders (`#2D3646`). Drop shadows are reserved exclusively for floating map overlays—logo pins, pin captions, zoom controls, map utility buttons, the geolocation beacon, and the detail drawer.",
         "section": "elevation"
       },
       {
         "name": "The Squared Ledger Geometry Rule",
-        "body": "Interactive controls, badges, map pins, and cards step through crisp, measured radii (4px stamps, 6px badges and map pins, 8px buttons/inputs/chips, 12px cards, 16px detail drawer) rather than pill capsules on chips or buttons, maintaining a structured ledger cadence.",
+        "body": "Interactive controls, badges, logo frames, and cards step cleanly through `4px`, `6px`, `8px`, `12px`, and `16px` radii rather than pill capsules on chips or buttons, preserving crisp visual alignment across cards and map pins.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do preserve the warm-stone tonal ladder—filter band (`#EFECE3`), alabaster rail (`#F5F2EB`), and pure white venue cards (`#FFFFFF`) separated by 1px stone hairlines (`#DDD6C7`)—so venue entries stay high-contrast and scannable.",
-      "Do enforce a 44×44px minimum touch target on mobile across all buttons, tabs, filter chips, clear icons, and Leaflet zoom controls, tightening to compact desktop heights (30px–40px) only at `1024px` and above.",
-      "Do synchronize access status colors (`#0F8A5F` for Walk-in, `#C97A10` for Appointment-only) across venue cards, filter chips, map markers, and the map legend so list and map read as one system.",
-      "Do surface `อัปเดตล่าสุด` verification dates with tabular numerals on every card and detail sheet, and keep `[Sample]` listings visually distinct from verified venues with quiet stone notes (`#F5F2EB`) instead of warm amber operational callouts (`#FEF8EA`).",
-      "Do respect `prefers-reduced-motion: reduce` by disabling pin scale/lift transitions and drawer entrance animations."
+      "Do maintain the nocturnal slate luminance ladder (`#13171D` header → `#161B23` inputs → `#171C24` rail → `#1C222C` control band → `#212834` venue cards) separated by 1px `#2D3646` / `#394457` borders so dark surfaces stay legible without glare.",
+      "Do display each venue's logo (with automatic `Anuphan` brass-amber monogram fallback) consistently across cards, the detail drawer, and `48×48px` map pins so players recognize venues immediately across list and map.",
+      "Do enforce a `44×44px` minimum touch target on mobile across all buttons, filter chips, tabs, clear icons, and Leaflet zoom controls, compacting to `30px–40px` desktop heights only at `1024px` and above.",
+      "Do surface `อัปเดตล่าสุด` verification dates and `ห่าง X กม.` distances with tabular numerals, and keep `[Sample]` listings visually quieter (`#181D26` note) than verified venue operational callouts (`#2B2317` / `#F2C679`).",
+      "Do respect `prefers-reduced-motion: reduce` by disabling logo pin transforms, drawer entrance keyframes, and geolocation dot pulsing."
     ],
     "donts": [
-      "Don't apply drop shadows to venue cards or filter controls inside the left rail; reserve box-shadows for map-floating overlays (pins, zoom control, legend, detail drawer).",
-      "Don't place eyebrows, kickers, or colored accent bars above venue titles in cards or the detail drawer; lead directly with the venue name in `Anuphan`.",
-      "Don't repurpose walk-in emerald (`#0F8A5F`) or appointment amber (`#C97A10`) for RPG system tags, service chips, or general UI decoration.",
-      "Don't introduce dark-mode fantasy parchment textures, neon glows, or full-pill filter chips that break the grounded slate-and-alabaster club ledger aesthetic.",
-      "Don't hide the map/list view switcher or filter access on mobile viewports below `1024px`."
+      "Don't apply drop shadows to venue cards, inputs, or filter bands inside the left rail; reserve box-shadows strictly for floating map overlays (logo pins, captions, zoom controls, map utility buttons, geolocation dot, and detail drawer).",
+      "Don't reintroduce Walk-in filter chips or green/amber split access-policy badges—DND-TH treats advance booking as the default across Thailand's TRPG venues.",
+      "Don't place eyebrows, kickers, or colored accent strips above venue titles in cards or the detail drawer; lead directly with the store logo and `Anuphan` heading.",
+      "Don't reuse location sky (`#38BDF8` / `#7DD3FC`) outside user geolocation and proximity distance indicators.",
+      "Don't introduce light parchment card surfaces, neon gaming glows, or full-pill filter chips that break the grounded dark-slate ledger aesthetic."
     ]
   }
 }

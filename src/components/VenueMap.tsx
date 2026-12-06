@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { CalendarClock, LocateFixed } from 'lucide-react';
+import { CalendarClock, Crosshair, Globe, Loader2 } from 'lucide-react';
 import { APP_CONFIG } from '../config';
-import { getVenueInitials } from '../lib/venueHelpers';
+import { getVenueInitials, type UserCoordinates } from '../lib/venueHelpers';
 import type { Venue } from '../types/venue';
 
 interface VenueMapProps {
   venues: Venue[];
   selectedVenueId: string | null;
   hoveredVenueId: string | null;
+  activeProvince: string;
+  userLocation: UserCoordinates | null;
+  isLocating: boolean;
+  locationNotice?: string;
   isVisible: boolean;
   onSelectVenue: (venue: Venue) => void;
+  onRequestLocation: () => void;
 }
 
 function escapeHtml(text: string): string {
@@ -58,16 +63,32 @@ function createLogoPinIcon(
   });
 }
 
+function createUserLocationIcon(): L.DivIcon {
+  return L.divIcon({
+    className: 'dndth-user-marker',
+    html: '<div class="dndth-user-dot"></div>',
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+  });
+}
+
 export function VenueMap({
   venues,
   selectedVenueId,
   hoveredVenueId,
+  activeProvince,
+  userLocation,
+  isLocating,
+  locationNotice,
   isVisible,
   onSelectVenue,
+  onRequestLocation,
 }: VenueMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const userMarkerRef = useRef<L.Marker | null>(null);
+  const hasAutoFocusedUserRef = useRef(false);
   const onSelectRef = useRef(onSelectVenue);
   const [currentZoom, setCurrentZoom] = useState<number>(APP_CONFIG.DEFAULT_MAP_ZOOM);
 
@@ -75,7 +96,7 @@ export function VenueMap({
     onSelectRef.current = onSelectVenue;
   }, [onSelectVenue]);
 
-  // Initialize Leaflet map once
+  // Initialize Leaflet map once with free OpenStreetMap tiles (dark-styled via CSS)
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -113,10 +134,11 @@ export function VenueMap({
       map.remove();
       mapRef.current = null;
       markersLayerRef.current = null;
+      userMarkerRef.current = null;
     };
   }, []);
 
-  // Revalidate map dimensions and fit bounds when becoming visible on mobile
+  // Revalidate map size when switching to Map tab on mobile
   useEffect(() => {
     const map = mapRef.current;
     if (!isVisible || !map) return;
@@ -124,7 +146,7 @@ export function VenueMap({
     const timer = window.setTimeout(() => {
       map.invalidateSize();
       const size = map.getSize();
-      if (size.x < 120 || size.y < 120 || venues.length === 0) return;
+      if (size.x < 120 || size.y < 120) return;
 
       if (selectedVenueId) {
         const selected = venues.find((v) => v.id === selectedVenueId);
@@ -134,18 +156,47 @@ export function VenueMap({
         }
       }
 
-      if (venues.length === 1) {
-        map.setView([venues[0].lat, venues[0].lng], 14, { animate: false });
-      } else {
-        const bounds = L.latLngBounds(
-          venues.map((v) => [v.lat, v.lng] as [number, number]),
-        );
-        map.fitBounds(bounds, { padding: [76, 76], maxZoom: 13, animate: false });
+      if (userLocation) {
+        map.setView([userLocation.lat, userLocation.lng], 12, { animate: false });
+        return;
+      }
+
+      if (activeProvince !== 'all' && venues.length > 0) {
+        if (venues.length === 1) {
+          map.setView([venues[0].lat, venues[0].lng], 13, { animate: false });
+        } else {
+          const bounds = L.latLngBounds(
+            venues.map((v) => [v.lat, v.lng] as [number, number]),
+          );
+          map.fitBounds(bounds, { padding: [76, 76], maxZoom: 13, animate: false });
+        }
       }
     }, 80);
 
     return () => window.clearTimeout(timer);
-  }, [isVisible, venues, selectedVenueId]);
+  }, [isVisible, venues, selectedVenueId, userLocation, activeProvince]);
+
+  // Render & auto-zoom to user's current area on first geolocation success
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !userLocation) return;
+
+    if (userMarkerRef.current) {
+      userMarkerRef.current.setLatLng([userLocation.lat, userLocation.lng]);
+    } else {
+      userMarkerRef.current = L.marker([userLocation.lat, userLocation.lng], {
+        icon: createUserLocationIcon(),
+        zIndexOffset: 500,
+        title: 'ตำแหน่งของคุณ',
+      }).addTo(map);
+    }
+
+    const size = map.getSize();
+    if (size.x >= 120 && size.y >= 120 && !hasAutoFocusedUserRef.current && !selectedVenueId) {
+      hasAutoFocusedUserRef.current = true;
+      map.flyTo([userLocation.lat, userLocation.lng], 12, { duration: 0.6 });
+    }
+  }, [userLocation, selectedVenueId]);
 
   // Sync logo pins whenever filtered venues, selection, hover, or zoom change
   useEffect(() => {
@@ -155,7 +206,6 @@ export function VenueMap({
 
     layer.clearLayers();
 
-    // Gently separate overlapping logo pins at country-level zoom
     const placedPoints: Array<{ x: number; y: number }> = [];
     const ordered = [...venues].sort((a, b) => b.lat - a.lat);
 
@@ -189,45 +239,30 @@ export function VenueMap({
     }
   }, [venues, selectedVenueId, hoveredVenueId, currentZoom]);
 
-  // Fit bounds whenever the filtered venue set changes
-  const venueIdsKey = venues.map((v) => v.id).join('|');
+  // Fit map when user actively picks a specific province filter
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || venues.length === 0) return;
+    if (!map || activeProvince === 'all' || venues.length === 0) return;
 
-    map.invalidateSize();
     const size = map.getSize();
     if (size.x < 120 || size.y < 120) return;
 
     if (venues.length === 1) {
-      map.setView([venues[0].lat, venues[0].lng], 14, { animate: true });
+      map.flyTo([venues[0].lat, venues[0].lng], 13, { duration: 0.5 });
       return;
     }
 
     const bounds = L.latLngBounds(venues.map((v) => [v.lat, v.lng] as [number, number]));
     map.fitBounds(bounds, { padding: [80, 80], maxZoom: 13 });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [venueIdsKey]);
+  }, [activeProvince, venues]);
 
-  // Smoothly pan to selected venue or refit all when cleared
+  // Smoothly pan to selected venue
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || venues.length === 0) return;
+    if (!map || !selectedVenueId) return;
 
     const size = map.getSize();
     if (size.x < 120 || size.y < 120) return;
-
-    if (!selectedVenueId) {
-      if (venues.length === 1) {
-        map.flyTo([venues[0].lat, venues[0].lng], 14, { duration: 0.4 });
-      } else {
-        const bounds = L.latLngBounds(
-          venues.map((v) => [v.lat, v.lng] as [number, number]),
-        );
-        map.fitBounds(bounds, { padding: [80, 80], maxZoom: 13 });
-      }
-      return;
-    }
 
     const venue = venues.find((v) => v.id === selectedVenueId);
     if (!venue) return;
@@ -237,6 +272,14 @@ export function VenueMap({
       duration: 0.45,
     });
   }, [selectedVenueId, venues]);
+
+  const handleLocateMe = () => {
+    const map = mapRef.current;
+    if (userLocation && map) {
+      map.flyTo([userLocation.lat, userLocation.lng], 12, { duration: 0.5 });
+    }
+    onRequestLocation();
+  };
 
   const handleFitAll = () => {
     const map = mapRef.current;
@@ -256,7 +299,7 @@ export function VenueMap({
   };
 
   return (
-    <div className="relative isolate w-full h-full">
+    <div className="relative isolate w-full h-full bg-[#151A22]">
       <div
         ref={containerRef}
         className="w-full h-full"
@@ -264,23 +307,49 @@ export function VenueMap({
         aria-label="แผนที่ตำแหน่งร้าน D&D และ TRPG ในประเทศไทย"
       />
 
-      {/* Floating dark-slate map bar */}
-      <div className="pointer-events-none absolute top-3.5 left-3.5 z-[500] flex flex-wrap items-center gap-2 pr-14">
-        <div className="pointer-events-auto inline-flex items-center gap-2 min-h-[44px] lg:min-h-[36px] px-3.5 rounded-lg bg-[#1C2128]/95 text-[#F9F7F2] text-xs font-medium shadow-[0_6px_18px_rgba(28,33,40,0.22)]">
-          <CalendarClock className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
-          <span>ทุกร้านแนะนำจองล่วงหน้า · แตะโลโก้เพื่อดูรายละเอียด</span>
-        </div>
+      {/* Floating dark-slate map controls */}
+      <div className="pointer-events-none absolute top-3.5 left-3.5 z-[500] flex flex-col items-start gap-2 pr-14">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="pointer-events-auto inline-flex items-center gap-2 min-h-[44px] lg:min-h-[36px] px-3.5 rounded-lg bg-[#13171D]/92 border border-[#2D3646] text-[#EFECE6] text-xs font-medium shadow-[0_6px_18px_rgba(7,10,15,0.45)]">
+            <CalendarClock className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
+            <span>ทุกร้านแนะนำจองล่วงหน้า · แตะโลโก้เพื่อดูรายละเอียด</span>
+          </div>
 
-        {venues.length > 0 && (
           <button
             type="button"
-            onClick={handleFitAll}
-            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#FFFFFF] hover:bg-[#F5F2EB] text-[#1C2128] text-xs font-semibold shadow-[0_4px_12px_rgba(28,33,40,0.16)] cursor-pointer transition-colors"
-            title="แสดงหมุดร้านทั้งหมดในมุมมองเดียว"
+            onClick={handleLocateMe}
+            disabled={isLocating}
+            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.4)] cursor-pointer transition-colors disabled:opacity-70"
+            title="ซูมไปยังพื้นที่ที่คุณอยู่ตอนนี้"
           >
-            <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>ดูทั้งหมด</span>
+            {isLocating ? (
+              <Loader2 className="w-3.5 h-3.5 text-[#38BDF8] animate-spin" aria-hidden="true" />
+            ) : (
+              <Crosshair className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+            )}
+            <span>{isLocating ? 'กำลังหาพิกัด...' : 'พื้นที่ของฉัน'}</span>
           </button>
+
+          {venues.length > 0 && (
+            <button
+              type="button"
+              onClick={handleFitAll}
+              className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#C6CDD8] hover:text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.4)] cursor-pointer transition-colors"
+              title="ดูภาพรวมร้านทั้งหมดทั่วประเทศ"
+            >
+              <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>ดูทั้งประเทศ</span>
+            </button>
+          )}
+        </div>
+
+        {locationNotice && (
+          <div
+            role="status"
+            className="pointer-events-auto px-3 py-1.5 rounded-lg bg-[#2B2317]/95 border border-[#6B4D1D] text-[11px] font-medium text-[#F2C679] shadow-[0_6px_16px_rgba(7,10,15,0.45)]"
+          >
+            {locationNotice}
+          </div>
         )}
       </div>
     </div>
