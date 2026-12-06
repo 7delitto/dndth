@@ -34,6 +34,7 @@ export interface VenueFilters {
   province: string;
   hasGmOnly: boolean;
   privateRoomOnly: boolean;
+  hasParkingOnly: boolean;
   system: string;
   showClosed: boolean;
 }

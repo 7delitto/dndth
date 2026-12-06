@@ -19,6 +19,7 @@ import {
   formatPricePerSession,
   formatVerifiedDate,
   getBookingChannelLabel,
+  hasVenueParking,
   isSampleVenue,
   resolveVenueTransit,
 } from '../lib/venueHelpers';
@@ -105,7 +106,7 @@ export function VenueCard({
           </div>
         </div>
 
-        {/* Capabilities & RPG systems */}
+        {/* Row 1: Store Facilities (GM, Private Room, Parking) */}
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {closed && (
             <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[#2D3646] text-[#97A3B5]">
@@ -138,15 +139,30 @@ export function VenueCard({
             </span>
           )}
 
-          {venue.systems.map((system) => (
-            <span
-              key={system}
-              className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#181D26] border border-[#2D3646] text-[#C6CDD8]"
-            >
-              {system}
+          {hasVenueParking(venue) && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2A3342] text-[#EFECE6]">
+              <Car className="w-3 h-3 shrink-0 text-[#D98A1C]" aria-hidden="true" />
+              มีที่จอดรถ
             </span>
-          ))}
+          )}
         </div>
+
+        {/* Row 2: Supported Game Systems (separated cleanly from facilities) */}
+        {venue.systems.length > 0 && (
+          <div className="mt-2 pt-2 border-t border-[#293140] flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-medium text-[#97A3B5] mr-0.5">
+              ระบบเกม:
+            </span>
+            {venue.systems.map((system) => (
+              <span
+                key={system}
+                className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#181D26] border border-[#2D3646] text-[#C6CDD8]"
+              >
+                {system}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Store atmosphere thumbnail preview */}
         {photos.length > 0 && (
@@ -269,10 +285,10 @@ export function VenueCard({
               href={venue.google_maps_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-3 rounded-lg bg-[#EAE5DA] hover:bg-[#F5F2EB] text-[#13171D] text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-2.5 rounded-lg bg-[#EAE5DA] hover:bg-[#F5F2EB] text-[#13171D] text-xs font-semibold transition-colors"
             >
               <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">เปิดใน Google Maps</span>
+              <span>Google Maps</span>
             </a>
 
             {venue.facebook_url && (
@@ -280,10 +296,10 @@ export function VenueCard({
                 href={venue.facebook_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-3 rounded-lg bg-[#1A202B] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-2.5 rounded-lg bg-[#1A202B] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">เพจร้าน (Facebook)</span>
+                <span>เพจ Facebook</span>
               </a>
             )}
           </div>

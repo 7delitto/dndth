@@ -16,6 +16,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { TOP_15_TRPG_SYSTEMS } from '../data/trpgSystems';
 import {
   compressImageFile,
   extractCoordsFromGoogleMapsUrl,
@@ -27,14 +28,7 @@ import {
 } from '../lib/venueHelpers';
 import type { Venue, VenueStatus } from '../types/venue';
 
-const PRESET_SYSTEMS = [
-  'D&D 5e',
-  'Daggerheart',
-  'Call of Cthulhu',
-  'Pathfinder',
-  'Vampire: The Masquerade',
-  'Cyberpunk RED',
-];
+const PRESET_SYSTEMS: readonly string[] = TOP_15_TRPG_SYSTEMS;
 
 const MAX_PHOTOS = 6;
 

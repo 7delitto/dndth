@@ -56,6 +56,7 @@ const INITIAL_FILTERS: VenueFilters = {
   province: 'all',
   hasGmOnly: false,
   privateRoomOnly: false,
+  hasParkingOnly: false,
   system: 'all',
   showClosed: false,
 };

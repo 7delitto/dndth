@@ -1,4 +1,5 @@
 import {
+  Car,
   ChevronDown,
   DoorClosed,
   RotateCcw,
@@ -102,8 +103,8 @@ export function FilterBar({
         </label>
       </div>
 
-      {/* Service filter chips */}
-      <div className="grid grid-cols-2 lg:flex lg:flex-wrap items-center gap-1.5">
+      {/* Service & facility filter chips */}
+      <div className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
           onClick={() => onChange({ ...filters, hasGmOnly: !filters.hasGmOnly })}
@@ -131,14 +132,30 @@ export function FilterBar({
           }`}
         >
           <DoorClosed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          <span>มีห้องส่วนตัว</span>
+          <span>Private Room</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            onChange({ ...filters, hasParkingOnly: !filters.hasParkingOnly })
+          }
+          aria-pressed={filters.hasParkingOnly}
+          className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[34px] px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+            filters.hasParkingOnly
+              ? 'bg-[#D98A1C] text-[#13171D] border-[#D98A1C]'
+              : 'bg-[#161B23] text-[#C6CDD8] border-[#394457] hover:border-[#64748B] hover:text-[#EFECE6]'
+          }`}
+        >
+          <Car className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>มีที่จอดรถ</span>
         </button>
 
         {activeCount > 0 && (
           <button
             type="button"
             onClick={onReset}
-            className="col-span-2 lg:col-span-1 inline-flex items-center justify-center gap-1 min-h-[44px] lg:min-h-[34px] px-2.5 rounded-lg text-xs font-semibold text-[#F2C679] hover:bg-[#2B2317] transition-colors cursor-pointer lg:ml-auto"
+            className="inline-flex items-center justify-center gap-1 min-h-[44px] lg:min-h-[34px] px-2.5 rounded-lg text-xs font-semibold text-[#F2C679] hover:bg-[#2B2317] transition-colors cursor-pointer ml-auto"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>ล้าง ({activeCount})</span>

@@ -186,6 +186,13 @@ export function resolveVenueTransit(venue: Venue): NearestTransitInfo | null {
   return null;
 }
 
+export function hasVenueParking(venue: Venue): boolean {
+  const raw = (venue.parking ?? '').trim();
+  if (!raw) return false;
+  if (/^ไม่มี|^no\b/i.test(raw)) return false;
+  return true;
+}
+
 export function filterVenues(venues: Venue[], filters: VenueFilters): Venue[] {
   const q = filters.query.trim().toLowerCase();
 
@@ -203,6 +210,10 @@ export function filterVenues(venues: Venue[], filters: VenueFilters): Venue[] {
     }
 
     if (filters.privateRoomOnly && !venue.private_room) {
+      return false;
+    }
+
+    if (filters.hasParkingOnly && !hasVenueParking(venue)) {
       return false;
     }
 
@@ -258,6 +269,7 @@ export function countActiveFilters(filters: VenueFilters): number {
   if (filters.province !== 'all') count += 1;
   if (filters.hasGmOnly) count += 1;
   if (filters.privateRoomOnly) count += 1;
+  if (filters.hasParkingOnly) count += 1;
   if (filters.system !== 'all') count += 1;
   return count;
 }
