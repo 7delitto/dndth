@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { CalendarClock, Crosshair, Globe, Loader2 } from 'lucide-react';
+import { CalendarClock, Crosshair, Globe, Loader2, Moon, Sun } from 'lucide-react';
 import { APP_CONFIG } from '../config';
 import { getVenueInitials, type UserCoordinates } from '../lib/venueHelpers';
 import type { Venue } from '../types/venue';
+
+const MAP_THEME_STORAGE_KEY = 'dndth_map_theme_v1';
+type MapTheme = 'light' | 'dark';
 
 interface VenueMapProps {
   venues: Venue[];
@@ -91,6 +94,23 @@ export function VenueMap({
   const hasAutoFocusedUserRef = useRef(false);
   const onSelectRef = useRef(onSelectVenue);
   const [currentZoom, setCurrentZoom] = useState<number>(APP_CONFIG.DEFAULT_MAP_ZOOM);
+  const [mapTheme, setMapTheme] = useState<MapTheme>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = window.localStorage.getItem(MAP_THEME_STORAGE_KEY);
+    return saved === 'dark' ? 'dark' : 'light';
+  });
+
+  const handleToggleMapTheme = () => {
+    setMapTheme((prev) => {
+      const next: MapTheme = prev === 'light' ? 'dark' : 'light';
+      try {
+        window.localStorage.setItem(MAP_THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     onSelectRef.current = onSelectVenue;
@@ -206,6 +226,8 @@ export function VenueMap({
 
     layer.clearLayers();
 
+    // Only separate overlapping pins when zoomed way out (< 11); at city/street zoom keep exact coordinates
+    const shouldSeparate = currentZoom < 11;
     const placedPoints: Array<{ x: number; y: number }> = [];
     const ordered = [...venues].sort((a, b) => b.lat - a.lat);
 
@@ -215,15 +237,17 @@ export function VenueMap({
 
       let offsetX = 0;
       let offsetY = 0;
-      const pt = map.latLngToLayerPoint([venue.lat, venue.lng]);
 
-      for (const prev of placedPoints) {
-        if (Math.abs(pt.x + offsetX - prev.x) < 130 && Math.abs(pt.y + offsetY - prev.y) < 88) {
-          offsetX += 68;
-          offsetY += 74;
+      if (shouldSeparate) {
+        const pt = map.latLngToLayerPoint([venue.lat, venue.lng]);
+        for (const prev of placedPoints) {
+          if (Math.abs(pt.x + offsetX - prev.x) < 130 && Math.abs(pt.y + offsetY - prev.y) < 88) {
+            offsetX += 68;
+            offsetY += 74;
+          }
         }
+        placedPoints.push({ x: pt.x + offsetX, y: pt.y + offsetY });
       }
-      placedPoints.push({ x: pt.x + offsetX, y: pt.y + offsetY });
 
       const marker = L.marker([venue.lat, venue.lng], {
         icon: createLogoPinIcon(venue, isSelected, isHovered, offsetX, offsetY),
@@ -299,7 +323,11 @@ export function VenueMap({
   };
 
   return (
-    <div className="relative isolate w-full h-full bg-[#151A22]">
+    <div
+      className={`relative isolate w-full h-full ${
+        mapTheme === 'dark' ? 'dndth-map--dark bg-[#1A2029]' : 'dndth-map--light bg-[#DCD9D0]'
+      }`}
+    >
       <div
         ref={containerRef}
         className="w-full h-full"
@@ -310,7 +338,7 @@ export function VenueMap({
       {/* Floating dark-slate map controls */}
       <div className="pointer-events-none absolute top-3.5 left-3.5 z-[500] flex flex-col items-start gap-2 pr-14">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="pointer-events-auto inline-flex items-center gap-2 min-h-[44px] lg:min-h-[36px] px-3.5 rounded-lg bg-[#13171D]/92 border border-[#2D3646] text-[#EFECE6] text-xs font-medium shadow-[0_6px_18px_rgba(7,10,15,0.45)]">
+          <div className="pointer-events-auto inline-flex items-center gap-2 min-h-[44px] lg:min-h-[36px] px-3.5 rounded-lg bg-[#13171D]/92 border border-[#2D3646] text-[#EFECE6] text-xs font-medium shadow-[0_6px_18px_rgba(7,10,15,0.35)]">
             <CalendarClock className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
             <span>ทุกร้านแนะนำจองล่วงหน้า · แตะโลโก้เพื่อดูรายละเอียด</span>
           </div>
@@ -319,7 +347,7 @@ export function VenueMap({
             type="button"
             onClick={handleLocateMe}
             disabled={isLocating}
-            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.4)] cursor-pointer transition-colors disabled:opacity-70"
+            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.32)] cursor-pointer transition-colors disabled:opacity-70"
             title="ซูมไปยังพื้นที่ที่คุณอยู่ตอนนี้"
           >
             {isLocating ? (
@@ -334,13 +362,32 @@ export function VenueMap({
             <button
               type="button"
               onClick={handleFitAll}
-              className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#C6CDD8] hover:text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.4)] cursor-pointer transition-colors"
+              className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#C6CDD8] hover:text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.32)] cursor-pointer transition-colors"
               title="ดูภาพรวมร้านทั้งหมดทั่วประเทศ"
             >
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
               <span>ดูทั้งประเทศ</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={handleToggleMapTheme}
+            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1C222C] hover:bg-[#262F3D] border border-[#394457] text-[#EFECE6] text-xs font-semibold shadow-[0_6px_16px_rgba(7,10,15,0.32)] cursor-pointer transition-colors"
+            title="สลับโทนสีแผนที่ระหว่างสว่างนุ่มตากับโทนเข้ม"
+          >
+            {mapTheme === 'light' ? (
+              <>
+                <Moon className="w-3.5 h-3.5 text-[#D98A1C]" aria-hidden="true" />
+                <span>แผนที่เข้ม</span>
+              </>
+            ) : (
+              <>
+                <Sun className="w-3.5 h-3.5 text-[#D98A1C]" aria-hidden="true" />
+                <span>แผนที่สว่าง</span>
+              </>
+            )}
+          </button>
         </div>
 
         {locationNotice && (

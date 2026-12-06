@@ -286,10 +286,28 @@ export function VenueEditorModal({
         lat: extracted.lat.toFixed(6),
         lng: extracted.lng.toFixed(6),
       }));
-      setCoordsNotice('ดึงพิกัด Lat / Lng จากลิงก์ Google Maps ให้อัตโนมัติแล้ว');
+      setCoordsNotice(
+        extracted.source === 'viewport'
+          ? 'ดึงพิกัดกลางหน้าจอจากลิงก์แล้ว (หากต้องการตรงตึกเป๊ะ ให้คลิกขวาบนหมุดใน Google Maps แล้วคัดลอกตัวเลขพิกัดมาวางในช่อง Latitude ได้เลย)'
+          : 'ดึงพิกัดปักหมุดร้านจริง (Lat / Lng) จาก Google Maps ให้อัตโนมัติแล้ว',
+      );
     } else {
       setForm((prev) => ({ ...prev, google_maps_url: value }));
     }
+  };
+
+  const handleLatInputChange = (value: string) => {
+    const extracted = extractCoordsFromGoogleMapsUrl(value);
+    if (extracted) {
+      setForm((prev) => ({
+        ...prev,
+        lat: extracted.lat.toFixed(6),
+        lng: extracted.lng.toFixed(6),
+      }));
+      setCoordsNotice('แยกค่า Latitude และ Longitude ให้อัตโนมัติแล้ว');
+      return;
+    }
+    setForm((prev) => ({ ...prev, lat: value }));
   };
 
   const handleUseMyLocation = () => {
@@ -853,7 +871,8 @@ export function VenueEditorModal({
                   type="text"
                   required
                   value={form.lat}
-                  onChange={(e) => setForm({ ...form, lat: e.target.value })}
+                  onChange={(e) => handleLatInputChange(e.target.value)}
+                  placeholder="วาง 13.5998, 100.6194 ได้เลย"
                   className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] tabular-nums focus:border-[#D98A1C] focus:outline-none"
                 />
               </div>

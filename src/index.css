@@ -88,14 +88,22 @@
   border-radius: 9999px;
 }
 
-/* Dark Leaflet map refinements */
+/* Leaflet map refinements */
 .leaflet-container {
   font-family: 'Noto Sans Thai', system-ui, sans-serif;
-  background-color: #151A22;
+  background-color: #DCD9D0;
 }
 
-.leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(55%);
+.dndth-map--light .leaflet-tile-pane {
+  filter: brightness(0.93) contrast(1.03) saturate(0.84);
+}
+
+.dndth-map--dark .leaflet-container {
+  background-color: #1A2029;
+}
+
+.dndth-map--dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(96%) contrast(88%) saturate(58%);
 }
 
 /* Prevent faint 1px subpixel tile seams on high-DPI displays */
@@ -146,7 +154,7 @@
   color: var(--dnd-ink-secondary) !important;
 }
 
-/* Custom Venue Logo Map Pins (Dark Slate Mode) */
+/* Custom Venue Logo Map Pins — pointer tip anchored pixel-exact on lat/lng */
 .dndth-marker-wrapper {
   background: transparent;
   border: none;
@@ -157,7 +165,7 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  transform: translate(-50%, -100%);
+  transform: translate(-50%, calc(-100% - 7px));
   cursor: pointer;
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -168,9 +176,9 @@
   height: 48px;
   padding: 3px;
   border-radius: 12px;
-  background-color: #212834;
-  border: 2px solid #C8C1B4;
-  box-shadow: 0 8px 20px rgba(7, 10, 15, 0.55);
+  background-color: #FFFFFF;
+  border: 2.5px solid #13171D;
+  box-shadow: 0 6px 18px rgba(7, 10, 15, 0.38);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -184,9 +192,9 @@
   bottom: -7px;
   width: 11px;
   height: 11px;
-  background-color: #212834;
-  border-right: 2px solid #C8C1B4;
-  border-bottom: 2px solid #C8C1B4;
+  background-color: #FFFFFF;
+  border-right: 2.5px solid #13171D;
+  border-bottom: 2.5px solid #13171D;
   transform: translateX(-50%) rotate(45deg);
   transition: border-color 160ms ease;
 }
@@ -216,7 +224,10 @@
 }
 
 .dndth-logo-pin__caption {
-  margin-top: 8px;
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
   padding: 3px 8px;
   border-radius: 6px;
   background-color: rgba(19, 23, 29, 0.94);
@@ -230,7 +241,8 @@
   max-width: 162px;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 4px 14px rgba(7, 10, 15, 0.48);
+  box-shadow: 0 4px 12px rgba(7, 10, 15, 0.36);
+  pointer-events: none;
 }
 
 .dndth-logo-pin--closed .dndth-logo-pin__frame {
@@ -245,13 +257,13 @@
 
 .dndth-logo-pin:hover,
 .dndth-logo-pin--hovered {
-  transform: translate(-50%, -106%) scale(1.07);
+  transform: translate(-50%, calc(-100% - 10px)) scale(1.07);
 }
 
 .dndth-logo-pin:hover .dndth-logo-pin__frame,
 .dndth-logo-pin--hovered .dndth-logo-pin__frame {
   border-color: var(--dnd-accent);
-  box-shadow: 0 12px 26px rgba(7, 10, 15, 0.65);
+  box-shadow: 0 10px 24px rgba(7, 10, 15, 0.48);
 }
 
 .dndth-logo-pin:hover .dndth-logo-pin__frame::after,
@@ -260,7 +272,7 @@
 }
 
 .dndth-logo-pin--selected {
-  transform: translate(-50%, -108%) scale(1.1);
+  transform: translate(-50%, calc(-100% - 11px)) scale(1.1);
 }
 
 .dndth-logo-pin--selected .dndth-logo-pin__frame {

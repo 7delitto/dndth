@@ -1,5 +1,5 @@
 /**
- * Resizes and compresses an uploaded image file to a compact WebP/JPEG data URL
+ * Resizes and compresses an uploaded image file to a compact JPEG data URL
  * so store logos and atmosphere photos load fast and stay within localStorage limits.
  */
 export function compressImageFile(
@@ -40,31 +40,40 @@ export function compressImageFile(
 }
 
 /**
- * Attempts to extract latitude & longitude from a Google Maps URL
- * (supports @lat,lng, ?q=lat,lng, and !3dLAT!4dLNG formats).
+ * Extracts exact latitude & longitude from a Google Maps URL or raw "lat, lng" text.
+ * Prioritizes exact place pin (!3dLAT!4dLNG) over camera viewport center (@lat,lng)
+ * so pins land on the exact building instead of the offset map center.
  */
 export function extractCoordsFromGoogleMapsUrl(
-  url: string,
-): { lat: number; lng: number } | null {
-  const trimmed = url.trim();
+  input: string,
+): { lat: number; lng: number; source: 'pin' | 'query' | 'viewport' } | null {
+  const trimmed = input.trim();
   if (!trimmed) return null;
 
-  const atMatch = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(trimmed);
-  if (atMatch) {
+  // 1. Direct "lat, lng" pasted from Google Maps right-click copy
+  const plainCoords = /^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/.exec(trimmed);
+  if (plainCoords) {
     return {
-      lat: Number.parseFloat(atMatch[1]),
-      lng: Number.parseFloat(atMatch[2]),
+      lat: Number.parseFloat(plainCoords[1]),
+      lng: Number.parseFloat(plainCoords[2]),
+      source: 'pin',
     };
   }
 
-  const bangMatch = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/.exec(trimmed);
-  if (bangMatch) {
+  // 2. Exact Google Maps place pin (!3dLAT!4dLNG) — take the last match in data=
+  const bangMatches = Array.from(
+    trimmed.matchAll(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/g),
+  );
+  if (bangMatches.length > 0) {
+    const last = bangMatches[bangMatches.length - 1];
     return {
-      lat: Number.parseFloat(bangMatch[1]),
-      lng: Number.parseFloat(bangMatch[2]),
+      lat: Number.parseFloat(last[1]),
+      lng: Number.parseFloat(last[2]),
+      source: 'pin',
     };
   }
 
+  // 3. Explicit query pin (?q=lat,lng or ll=lat,lng)
   const queryMatch = /[?&](?:q|ll|query)=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(
     trimmed,
   );
@@ -72,6 +81,17 @@ export function extractCoordsFromGoogleMapsUrl(
     return {
       lat: Number.parseFloat(queryMatch[1]),
       lng: Number.parseFloat(queryMatch[2]),
+      source: 'query',
+    };
+  }
+
+  // 4. Fallback: map camera center (@lat,lng)
+  const atMatch = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(trimmed);
+  if (atMatch) {
+    return {
+      lat: Number.parseFloat(atMatch[1]),
+      lng: Number.parseFloat(atMatch[2]),
+      source: 'viewport',
     };
   }
 
