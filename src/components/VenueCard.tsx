@@ -362,7 +362,7 @@ export function VenueCard({
               href={venue.google_maps_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-2.5 rounded-lg bg-[#EAE5DA] hover:bg-[#F5F2EB] text-[#13171D] text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-2.5 rounded-lg bg-[#EAE5DA] hover:bg-[#F5F2EB] text-[#13171D] text-xs font-semibold whitespace-nowrap transition-colors"
             >
               <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Google Maps</span>
@@ -373,7 +373,7 @@ export function VenueCard({
                 href={venue.facebook_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-2.5 rounded-lg bg-[#1A202B] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-2.5 rounded-lg bg-[#1A202B] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold whitespace-nowrap transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>เพจ Facebook</span>
@@ -386,7 +386,7 @@ export function VenueCard({
               href={venue.booking_contact_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#2B2317] hover:bg-[#3A2E1D] border border-[#6B4D1D] text-[#F2C679] text-xs font-semibold transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#2B2317] hover:bg-[#3A2E1D] border border-[#6B4D1D] text-[#F2C679] text-xs font-semibold whitespace-nowrap transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{getBookingChannelLabel(venue.booking_contact_url)}</span>

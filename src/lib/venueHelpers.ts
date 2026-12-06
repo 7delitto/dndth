@@ -63,15 +63,8 @@ export function getVenueInitials(name: string): string {
   return cleaned.slice(0, 2).toUpperCase() || 'TR';
 }
 
-export function getBookingChannelLabel(url: string): string {
-  const lower = url.toLowerCase();
-  if (lower.includes('line.me') || lower.includes('lin.ee')) {
-    return 'จองผ่าน Line OA';
-  }
-  if (lower.includes('discord.gg') || lower.includes('discord.com')) {
-    return 'จองผ่าน Discord';
-  }
-  return 'ช่องทางจอง (Line/Discord)';
+export function getBookingChannelLabel(_url: string): string {
+  return 'Community ร้าน';
 }
 
 /**

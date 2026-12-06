@@ -1034,7 +1034,7 @@ export function VenueEditorModal({
               </div>
               <div>
                 <label className="block text-xs font-medium text-[#C6CDD8] mb-1">
-                  ช่องทางจอง (Line OA / Discord URL)
+                  Community ร้าน (Line OA / Discord / กลุ่ม URL)
                 </label>
                 <input
                   type="url"
