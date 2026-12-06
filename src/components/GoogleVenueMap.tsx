@@ -169,9 +169,11 @@ export function GoogleVenueMap({
       userOverlayRef.current = null;
     }
 
+    const currentUserLoc = userLocation;
+
     class UserDotOverlay extends gmaps.OverlayView {
       private div: HTMLDivElement | null = null;
-      private pos = new gmaps.LatLng(userLocation.lat, userLocation.lng);
+      private pos = new gmaps.LatLng(currentUserLoc.lat, currentUserLoc.lng);
 
       onAdd() {
         const el = document.createElement('div');
