@@ -8,12 +8,14 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { FilterBar } from './components/FilterBar';
+import { GoogleVenueMap } from './components/GoogleVenueMap';
 import { Header } from './components/Header';
 import { MobileViewToggle, type MobileView } from './components/MobileViewToggle';
 import { VenueCard } from './components/VenueCard';
 import { VenueDetailDrawer } from './components/VenueDetailDrawer';
 import { VenueEditorModal } from './components/VenueEditorModal';
 import { VenueMap } from './components/VenueMap';
+import { APP_CONFIG } from './config';
 import { loadVenues } from './lib/csvLoader';
 import {
   calculateDistanceKm,
@@ -457,18 +459,33 @@ export function App() {
           </div>
 
           <div className="relative flex-1 min-h-0">
-            <VenueMap
-              venues={filteredVenues}
-              selectedVenueId={selectedVenueId}
-              hoveredVenueId={hoveredVenueId}
-              activeProvince={filters.province}
-              userLocation={userLocation}
-              isLocating={isLocating}
-              locationNotice={locationNotice}
-              isVisible={mobileView === 'map'}
-              onSelectVenue={handleSelectMapPin}
-              onRequestLocation={() => requestUserLocation(false)}
-            />
+            {APP_CONFIG.GOOGLE_MAPS_API_KEY.trim() ? (
+              <GoogleVenueMap
+                apiKey={APP_CONFIG.GOOGLE_MAPS_API_KEY.trim()}
+                venues={filteredVenues}
+                selectedVenueId={selectedVenueId}
+                hoveredVenueId={hoveredVenueId}
+                activeProvince={filters.province}
+                userLocation={userLocation}
+                isLocating={isLocating}
+                locationNotice={locationNotice}
+                onSelectVenue={handleSelectMapPin}
+                onRequestLocation={() => requestUserLocation(false)}
+              />
+            ) : (
+              <VenueMap
+                venues={filteredVenues}
+                selectedVenueId={selectedVenueId}
+                hoveredVenueId={hoveredVenueId}
+                activeProvince={filters.province}
+                userLocation={userLocation}
+                isLocating={isLocating}
+                locationNotice={locationNotice}
+                isVisible={mobileView === 'map'}
+                onSelectVenue={handleSelectMapPin}
+                onRequestLocation={() => requestUserLocation(false)}
+              />
+            )}
           </div>
         </section>
 

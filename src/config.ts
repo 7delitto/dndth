@@ -10,6 +10,12 @@
  *    to your Google Form's pre-fill entry parameter (e.g. "entry.1234567890").
  */
 export const APP_CONFIG = {
+  /**
+   * Google Maps JavaScript API Key.
+   * Leave empty ("") to use OpenStreetMap; paste your AIza... key to use real Google Maps.
+   */
+  GOOGLE_MAPS_API_KEY: '',
+
   /** Published Google Sheets CSV URL. Empty string falls back to src/data/venues.json. */
   GOOGLE_SHEETS_CSV_URL: '',
 
