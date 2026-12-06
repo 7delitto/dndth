@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CalendarClock,
   Car,
@@ -40,11 +40,12 @@ const MAX_PHOTOS = 6;
 
 interface VenueEditorModalProps {
   isOpen: boolean;
+  isAdmin: boolean;
   initialVenue: Venue | null;
   allVenues: Venue[];
   userLocation: UserCoordinates | null;
   onClose: () => void;
-  onSave: (venue: Venue) => void;
+  onSave: (venue: Venue, action: 'create' | 'edit', submittedBy?: string) => void;
   onDelete: (venueId: string) => void;
   onExportJson: () => void;
 }
@@ -137,6 +138,7 @@ function venueToFormState(venue: Venue | null, userLocation: UserCoordinates | n
 
 export function VenueEditorModal({
   isOpen,
+  isAdmin,
   initialVenue,
   allVenues,
   userLocation,
@@ -150,9 +152,11 @@ export function VenueEditorModal({
   const [form, setForm] = useState<FormState>(() =>
     venueToFormState(initialVenue, userLocation),
   );
+  const [submittedBy, setSubmittedBy] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [coordsNotice, setCoordsNotice] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const backdropMouseDownRef = useRef(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -401,7 +405,8 @@ export function VenueEditorModal({
     };
 
     try {
-      onSave(venuePayload);
+      onSave(venuePayload, mode, submittedBy);
+      setSubmittedBy('');
     } catch {
       setErrorMsg('พื้นที่บันทึกในเบราว์เซอร์เต็ม ลองลดจำนวนหรือขนาดรูปภาพลง');
     }
@@ -417,13 +422,20 @@ export function VenueEditorModal({
   return (
     <div
       className="fixed inset-0 z-[1300] flex items-end sm:items-center justify-center bg-[#0B0E14]/75 p-0 sm:p-4"
-      onClick={onClose}
+      onMouseDown={(e) => {
+        backdropMouseDownRef.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (backdropMouseDownRef.current && e.target === e.currentTarget) {
+          onClose();
+        }
+        backdropMouseDownRef.current = false;
+      }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={mode === 'create' ? 'เพิ่มร้านใหม่' : 'แก้ไขข้อมูลร้าน'}
-        onClick={(e) => e.stopPropagation()}
         className="drawer-enter w-full sm:max-w-2xl max-h-[92dvh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[#212834] border border-[#2D3646] shadow-[0_24px_64px_rgba(5,8,14,0.75)] overflow-hidden"
       >
         {/* Modal Header */}
@@ -433,7 +445,9 @@ export function VenueEditorModal({
               {mode === 'create' ? 'เพิ่มร้านเล่น TRPG ใหม่' : 'แก้ไขข้อมูลร้าน'}
             </h2>
             <p className="text-xs text-[#97A3B5] mt-0.5">
-              บันทึกแล้วจะแสดงบนแผนที่ทันที และสามารถดาวน์โหลดเป็น venues.json เพื่ออัปขึ้นเว็บจริงได้
+              {isAdmin
+                ? 'โหมดแอดมิน: บันทึกแล้วจะอัปเดตบนแผนที่ทันที'
+                : 'ข้อมูลที่คุณส่งจะเข้าคิวรอแอดมินตรวจสอบและอนุมัติก่อนแสดงบนหน้าเว็บ'}
             </p>
           </div>
           <button
@@ -981,13 +995,27 @@ export function VenueEditorModal({
                 </select>
               </div>
             </div>
+            {!isAdmin && (
+              <div>
+                <label className="block text-xs font-medium text-[#C6CDD8] mb-1">
+                  ชื่อผู้ส่ง / ช่องทางติดต่อกลับ (ไม่บังคับ — สำหรับให้แอดมินตรวจสอบ)
+                </label>
+                <input
+                  type="text"
+                  value={submittedBy}
+                  onChange={(e) => setSubmittedBy(e.target.value)}
+                  placeholder="เช่น ชื่อเล่น / Line ID / ชื่อเพจร้าน"
+                  className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
+                />
+              </div>
+            )}
           </fieldset>
         </form>
 
         {/* Modal Footer */}
         <div className="shrink-0 bg-[#181D26] border-t border-[#2D3646] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            {mode === 'edit' && form.id && (
+            {isAdmin && mode === 'edit' && form.id && (
               <button
                 type="button"
                 onClick={handleDeleteCurrent}
@@ -998,16 +1026,18 @@ export function VenueEditorModal({
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={onExportJson}
-              title="ดาวน์โหลดไฟล์ venues.json ทั้งหมดเพื่อนำไปวางแทนที่ในโปรเจกต์"
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-[#212834] hover:bg-[#2A3342] border border-[#394457] text-xs font-semibold text-[#C6CDD8] cursor-pointer transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">ส่งออก venues.json</span>
-              <span className="sm:hidden">Export JSON</span>
-            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={onExportJson}
+                title="ดาวน์โหลดไฟล์ venues.json ทั้งหมดเพื่อนำไปวางแทนที่ในโปรเจกต์"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-[#212834] hover:bg-[#2A3342] border border-[#394457] text-xs font-semibold text-[#C6CDD8] cursor-pointer transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">ส่งออก venues.json</span>
+                <span className="sm:hidden">Export JSON</span>
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
@@ -1024,7 +1054,11 @@ export function VenueEditorModal({
               disabled={uploading}
               className="min-h-[44px] px-5 rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] active:bg-[#C27812] text-[#13171D] text-sm font-bold cursor-pointer transition-colors disabled:opacity-60"
             >
-              {mode === 'create' ? 'บันทึกร้านใหม่' : 'บันทึกการแก้ไข'}
+              {isAdmin
+                ? mode === 'create'
+                  ? 'บันทึกร้านใหม่'
+                  : 'บันทึกการแก้ไข'
+                : 'ส่งคำขอเพื่อรออนุมัติ'}
             </button>
           </div>
         </div>

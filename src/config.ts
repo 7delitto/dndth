@@ -33,6 +33,18 @@ export const APP_CONFIG = {
    */
   REPORT_ISSUE_VENUE_FIELD_PARAM: 'entry.123456789',
 
+  /**
+   * Admin PIN to unlock the in-app Approval Queue ("แอดมิน").
+   * Change this to your own private code before deploying publicly.
+   */
+  ADMIN_PIN: '1234',
+
+  /**
+   * Optional webhook URL (e.g. Discord Webhook or Google Apps Script) to receive
+   * notifications whenever a visitor submits a new venue or edit request.
+   */
+  SUBMISSION_WEBHOOK_URL: '',
+
   /** Default map viewport centered across Thailand / Bangkok. */
   DEFAULT_MAP_CENTER: [13.7367, 100.5631] as [number, number],
   DEFAULT_MAP_ZOOM: 11,

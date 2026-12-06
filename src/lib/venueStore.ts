@@ -1,9 +1,19 @@
+import { APP_CONFIG } from '../config';
 import type { Venue } from '../types/venue';
 
 const STORAGE_KEY = 'dndth_custom_venues_v1';
+const PENDING_STORAGE_KEY = 'dndth_pending_submissions_v1';
+
+export interface PendingSubmission {
+  submissionId: string;
+  action: 'create' | 'edit';
+  submittedAt: string;
+  submittedBy?: string;
+  venue: Venue;
+}
 
 interface StoredOverrides {
-  /** Venues added or edited locally in the browser, keyed by venue.id */
+  /** Approved venues added or edited locally in the browser, keyed by venue.id */
   upserted: Record<string, Venue>;
   /** Venue IDs hidden/deleted locally */
   deletedIds: string[];
@@ -31,8 +41,80 @@ function writeOverrides(next: StoredOverrides): void {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
 }
 
+export function readPendingSubmissions(): PendingSubmission[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(PENDING_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as PendingSubmission[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writePendingSubmissions(items: PendingSubmission[]): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(items));
+}
+
 /**
- * Merges base venues (from Google Sheets or venues.json) with locally saved edits & additions.
+ * Adds a visitor submission to the pending approval queue (does NOT update the live map yet).
+ * Optionally forwards a summary to SUBMISSION_WEBHOOK_URL if configured.
+ */
+export function enqueuePendingSubmission(
+  venue: Venue,
+  action: 'create' | 'edit',
+  submittedBy?: string,
+): PendingSubmission {
+  const item: PendingSubmission = {
+    submissionId: `sub-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    action,
+    submittedAt: new Date().toISOString(),
+    submittedBy: submittedBy?.trim() || undefined,
+    venue,
+  };
+
+  const existing = readPendingSubmissions();
+  writePendingSubmissions([item, ...existing]);
+
+  const webhookUrl = APP_CONFIG.SUBMISSION_WEBHOOK_URL.trim();
+  if (webhookUrl) {
+    const actionLabel = action === 'create' ? 'เพิ่มร้านใหม่' : 'ขอแก้ไขข้อมูลร้าน';
+    void fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        content: `[DND-TH] มีคำขอ${actionLabel}: **${venue.name}** (${venue.province})${
+          item.submittedBy ? ` โดย ${item.submittedBy}` : ''
+        }`,
+        submission: item,
+      }),
+    }).catch(() => {
+      // Non-blocking notification
+    });
+  }
+
+  return item;
+}
+
+export function approvePendingSubmission(submissionId: string): Venue | null {
+  const items = readPendingSubmissions();
+  const target = items.find((item) => item.submissionId === submissionId);
+  if (!target) return null;
+
+  saveVenueOverride(target.venue);
+  writePendingSubmissions(items.filter((item) => item.submissionId !== submissionId));
+  return target.venue;
+}
+
+export function rejectPendingSubmission(submissionId: string): void {
+  const items = readPendingSubmissions();
+  writePendingSubmissions(items.filter((item) => item.submissionId !== submissionId));
+}
+
+/**
+ * Merges base venues (from Google Sheets or venues.json) with approved local edits & additions.
  */
 export function mergeVenuesWithLocalEdits(baseVenues: Venue[]): Venue[] {
   const { upserted, deletedIds } = readOverrides();

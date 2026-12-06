@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  CheckCircle2,
   Database,
   Plus,
   RotateCcw,
   SearchX,
   SlidersHorizontal,
 } from 'lucide-react';
+import { AdminApprovalModal } from './components/AdminApprovalModal';
 import { FilterBar } from './components/FilterBar';
 import { GoogleVenueMap } from './components/GoogleVenueMap';
 import { Header } from './components/Header';
@@ -26,11 +28,16 @@ import {
   type UserCoordinates,
 } from './lib/venueHelpers';
 import {
+  approvePendingSubmission,
   countLocalEdits,
   deleteVenueOverride,
+  enqueuePendingSubmission,
   exportVenuesJsonDownload,
   mergeVenuesWithLocalEdits,
+  readPendingSubmissions,
+  rejectPendingSubmission,
   saveVenueOverride,
+  type PendingSubmission,
 } from './lib/venueStore';
 import type { Venue, VenueFilters } from './types/venue';
 
@@ -82,9 +89,15 @@ export function App() {
   const [mobileView, setMobileView] = useState<MobileView>('list');
   const [mobileMapFiltersOpen, setMobileMapFiltersOpen] = useState(false);
 
-  // Built-in Add / Edit Venue Modal state
+  // Built-in Add / Edit Venue Modal & Admin Approval Queue state
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingVenue, setEditingVenue] = useState<Venue | null>(null);
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [pendingSubmissions, setPendingSubmissions] = useState<PendingSubmission[]>(() =>
+    readPendingSubmissions(),
+  );
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Geolocation state
   const [userLocation, setUserLocation] = useState<UserCoordinates | null>(null);
@@ -239,17 +252,59 @@ export function App() {
     setEditorOpen(true);
   }, []);
 
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    window.setTimeout(() => {
+      setToastMessage((prev) => (prev === message ? null : prev));
+    }, 4500);
+  }, []);
+
   const handleSaveVenue = useCallback(
-    (savedVenue: Venue) => {
-      saveVenueOverride(savedVenue);
-      const nextVenues = mergeVenuesWithLocalEdits(baseVenues);
-      setVenues(nextVenues);
-      setLocalEditCount(countLocalEdits());
-      setSelectedVenueId(savedVenue.id);
-      setDrawerVenueId(savedVenue.id);
+    (savedVenue: Venue, action: 'create' | 'edit', submittedBy?: string) => {
+      if (isAdmin) {
+        saveVenueOverride(savedVenue);
+        const nextVenues = mergeVenuesWithLocalEdits(baseVenues);
+        setVenues(nextVenues);
+        setLocalEditCount(countLocalEdits());
+        setSelectedVenueId(savedVenue.id);
+        setDrawerVenueId(savedVenue.id);
+        setEditorOpen(false);
+        showToast(`บันทึก "${savedVenue.name}" ขึ้นหน้าเว็บเรียบร้อยแล้ว`);
+        return;
+      }
+
+      enqueuePendingSubmission(savedVenue, action, submittedBy);
+      setPendingSubmissions(readPendingSubmissions());
       setEditorOpen(false);
+      showToast(
+        `ส่งคำขอ "${savedVenue.name}" เรียบร้อยแล้ว — รอแอดมินตรวจสอบและอนุมัติก่อนแสดงบนหน้าเว็บ`,
+      );
     },
-    [baseVenues],
+    [baseVenues, isAdmin, showToast],
+  );
+
+  const handleApproveSubmission = useCallback(
+    (submissionId: string) => {
+      const approved = approvePendingSubmission(submissionId);
+      setPendingSubmissions(readPendingSubmissions());
+      if (approved) {
+        setVenues(mergeVenuesWithLocalEdits(baseVenues));
+        setLocalEditCount(countLocalEdits());
+        setSelectedVenueId(approved.id);
+        setDrawerVenueId(approved.id);
+        showToast(`อนุมัติ "${approved.name}" ขึ้นหน้าเว็บเรียบร้อยแล้ว`);
+      }
+    },
+    [baseVenues, showToast],
+  );
+
+  const handleRejectSubmission = useCallback(
+    (submissionId: string) => {
+      rejectPendingSubmission(submissionId);
+      setPendingSubmissions(readPendingSubmissions());
+      showToast('ลบคำขอออกจากคิวรออนุมัติแล้ว');
+    },
+    [showToast],
   );
 
   const handleDeleteVenue = useCallback(
@@ -273,8 +328,21 @@ export function App() {
     <div className="h-dvh flex flex-col bg-[#171C24] text-[#EFECE6] overflow-hidden">
       <Header
         totalActiveCount={activeVenueTotal}
+        pendingCount={pendingSubmissions.length}
+        isAdmin={isAdmin}
         onOpenEditor={handleOpenAddModal}
+        onOpenAdmin={() => setAdminModalOpen(true)}
       />
+
+      {toastMessage && (
+        <div
+          role="status"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[1450] max-w-[92vw] px-4 py-3 rounded-xl bg-[#181D26] border border-[#D98A1C] text-[#EFECE6] text-xs sm:text-sm font-medium shadow-[0_14px_36px_rgba(5,8,14,0.72)] flex items-center gap-2"
+        >
+          <CheckCircle2 className="w-4 h-4 text-[#D98A1C] shrink-0" aria-hidden="true" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
 
       <MobileViewToggle
         activeView={mobileView}
@@ -501,12 +569,29 @@ export function App() {
       {/* Built-in Add / Edit Venue Modal */}
       <VenueEditorModal
         isOpen={editorOpen}
+        isAdmin={isAdmin}
         initialVenue={editingVenue}
         allVenues={venues}
         userLocation={userLocation}
         onClose={() => setEditorOpen(false)}
         onSave={handleSaveVenue}
         onDelete={handleDeleteVenue}
+        onExportJson={handleExportJson}
+      />
+
+      {/* Admin PIN & Approval Queue Modal */}
+      <AdminApprovalModal
+        isOpen={adminModalOpen}
+        isAdmin={isAdmin}
+        pendingItems={pendingSubmissions}
+        onClose={() => setAdminModalOpen(false)}
+        onUnlock={() => setIsAdmin(true)}
+        onLogout={() => {
+          setIsAdmin(false);
+          setAdminModalOpen(false);
+        }}
+        onApprove={handleApproveSubmission}
+        onReject={handleRejectSubmission}
         onExportJson={handleExportJson}
       />
     </div>
