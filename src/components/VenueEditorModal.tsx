@@ -20,7 +20,11 @@ import {
   compressImageFile,
   extractCoordsFromGoogleMapsUrl,
 } from '../lib/imageUtils';
-import type { UserCoordinates } from '../lib/venueHelpers';
+import {
+  findNearestTransitStation,
+  formatDistanceKm,
+  type UserCoordinates,
+} from '../lib/venueHelpers';
 import type { Venue, VenueStatus } from '../types/venue';
 
 const PRESET_SYSTEMS = [
@@ -384,7 +388,7 @@ export function VenueEditorModal({
       price_range: form.price_range.trim() || 'สอบถามทางร้าน',
       advance_booking_days: form.advance_booking_days.trim() || undefined,
       parking: form.parking.trim() || undefined,
-      transit_parking: form.transit_parking.trim() || 'ดูเส้นทางใน Google Maps',
+      transit_parking: form.transit_parking.trim(),
       photos: form.photos,
       google_maps_url:
         form.google_maps_url.trim() ||
@@ -715,17 +719,34 @@ export function VenueEditorModal({
 
               <div>
                 <label className="block text-xs font-medium text-[#C6CDD8] mb-1">
-                  การเดินทาง (BTS / MRT)
+                  รถไฟฟ้าใกล้สุด (BTS / MRT — ปล่อยว่างให้ระบบหาให้อัตโนมัติ)
                 </label>
                 <input
                   type="text"
-                  value={form.transit_parking}
+                  value={
+                    form.transit_parking === 'ดูเส้นทางใน Google Maps'
+                      ? ''
+                      : form.transit_parking
+                  }
                   onChange={(e) =>
                     setForm({ ...form, transit_parking: e.target.value })
                   }
-                  placeholder="เช่น BTS ปุณณวิถี ทางออก 6"
+                  placeholder="ปล่อยว่างได้ ระบบจะเชื่อม BTS/MRT ใกล้สุดให้เอง"
                   className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
                 />
+                {(() => {
+                  const latVal = Number.parseFloat(form.lat);
+                  const lngVal = Number.parseFloat(form.lng);
+                  if (Number.isNaN(latVal) || Number.isNaN(lngVal)) return null;
+                  const nearest = findNearestTransitStation(latVal, lngVal, 2.5);
+                  return (
+                    <p className="mt-1 text-[11px] text-[#97A3B5]">
+                      {nearest
+                        ? `พบสถานีใกล้สุดอัตโนมัติ: ${nearest.station.name} (~${formatDistanceKm(nearest.distanceKm)})`
+                        : 'ไม่พบ BTS/MRT ในระยะ 2.5 กม. — ระบบจะซ่อนแถวรถไฟฟ้าให้'}
+                    </p>
+                  );
+                })()}
               </div>
             </div>
 

@@ -140,7 +140,7 @@ export function parseVenuesFromCsv(csvText: string): Venue[] {
       price_range: get('price_range') || 'สอบถามทางร้าน',
       advance_booking_days: advanceBooking || undefined,
       parking: parking || undefined,
-      transit_parking: get('transit_parking') || 'ดูเส้นทางใน Google Maps',
+      transit_parking: get('transit_parking'),
       photos,
       google_maps_url:
         get('google_maps_url') || `https://www.google.com/maps?q=${lat},${lng}`,

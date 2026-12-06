@@ -12,12 +12,15 @@ import {
   Sparkles,
   TrainFront,
   Users,
+  Wallet,
 } from 'lucide-react';
 import {
   formatDistanceKm,
+  formatPricePerSession,
   formatVerifiedDate,
   getBookingChannelLabel,
   isSampleVenue,
+  resolveVenueTransit,
 } from '../lib/venueHelpers';
 import type { Venue } from '../types/venue';
 import { VenueLogo } from './VenueLogo';
@@ -44,6 +47,8 @@ export function VenueCard({
   const sample = isSampleVenue(venue);
   const closed = venue.status === 'closed';
   const photos = venue.photos ?? [];
+  const formattedPrice = formatPricePerSession(venue.price_range);
+  const transitInfo = resolveVenueTransit(venue);
 
   return (
     <article
@@ -57,8 +62,8 @@ export function VenueCard({
           : 'border-[#2D3646] hover:border-[#4A566B]'
       } ${closed ? 'opacity-75' : ''}`}
     >
-      <div className="p-3.5 sm:p-4">
-        {/* Title-first ledger header with store logo & anchored freshness stamp */}
+      <div className="p-4">
+        {/* Header: Logo + Venue Name + Location + Freshness/Distance */}
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-2.5 min-w-0">
             <VenueLogo
@@ -71,7 +76,7 @@ export function VenueCard({
               <h2 className="font-display text-base sm:text-[17px] font-bold text-[#EFECE6] leading-snug tracking-[-0.01em]">
                 {venue.name}
               </h2>
-              <p className="mt-0.5 flex items-start gap-1.5 text-xs text-[#97A3B5]">
+              <p className="mt-0.5 flex items-start gap-1 text-xs text-[#97A3B5]">
                 <MapPin
                   className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#7E8B9E]"
                   aria-hidden="true"
@@ -100,10 +105,10 @@ export function VenueCard({
           </div>
         </div>
 
-        {/* Service, booking & RPG system badges */}
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        {/* Capabilities & RPG systems */}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {closed && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#2D3646] text-[#97A3B5]">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[#2D3646] text-[#97A3B5]">
               ปิดให้บริการแล้ว
             </span>
           )}
@@ -115,28 +120,21 @@ export function VenueCard({
           )}
 
           {venue.has_gm ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2A3342] text-[#DCE2EC]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2A3342] text-[#EFECE6]">
               <Sparkles className="w-3 h-3 shrink-0 text-[#D98A1C]" aria-hidden="true" />
               GM ประจำร้าน
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#1C222C] text-[#97A3B5]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#181D26] text-[#97A3B5]">
               <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
               เช่าโต๊ะ/ห้องอย่างเดียว
             </span>
           )}
 
           {venue.private_room && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2A3342] text-[#DCE2EC]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2A3342] text-[#EFECE6]">
               <DoorClosed className="w-3 h-3 shrink-0 text-[#D98A1C]" aria-hidden="true" />
               Private Room
-            </span>
-          )}
-
-          {venue.advance_booking_days && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2B2317] border border-[#5C441E] text-[#F2C679]">
-              <CalendarClock className="w-3 h-3 shrink-0" aria-hidden="true" />
-              {venue.advance_booking_days}
             </span>
           )}
 
@@ -150,7 +148,7 @@ export function VenueCard({
           ))}
         </div>
 
-        {/* Store atmosphere thumbnail preview if photos exist */}
+        {/* Store atmosphere thumbnail preview */}
         {photos.length > 0 && (
           <div className="mt-2.5 flex items-center gap-1.5 overflow-hidden">
             {photos.slice(0, 3).map((src, idx) => (
@@ -175,10 +173,79 @@ export function VenueCard({
           </div>
         )}
 
+        {/* Structured Labeled Ledger Info Box (Price, Advance Booking, Parking, Nearest BTS/MRT) */}
+        <dl className="mt-3 rounded-lg bg-[#181D26] border border-[#2D3646] p-3 space-y-2.5 text-xs">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="min-w-0">
+              <dt className="flex items-center gap-1 text-[11px] text-[#97A3B5]">
+                <Wallet className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>ราคา / คน / Session</span>
+              </dt>
+              <dd className="mt-0.5 font-semibold text-[#EFECE6] tabular-nums leading-snug">
+                {formattedPrice}
+              </dd>
+            </div>
+
+            <div className="min-w-0">
+              <dt className="flex items-center gap-1 text-[11px] text-[#97A3B5]">
+                <CalendarClock className="w-3 h-3 shrink-0 text-[#D98A1C]" aria-hidden="true" />
+                <span>นัดล่วงหน้า</span>
+              </dt>
+              <dd className="mt-0.5 font-semibold text-[#F2C679] leading-snug">
+                {venue.advance_booking_days || 'จองล่วงหน้ากับทางร้าน'}
+              </dd>
+            </div>
+          </div>
+
+          {(venue.parking || transitInfo) && (
+            <div className="pt-2 border-t border-[#262E3C] space-y-1.5">
+              {transitInfo && (
+                <div className="flex items-start gap-1.5">
+                  <TrainFront
+                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#7DD3FC]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
+                    <dt className="text-[11px] text-[#97A3B5]">รถไฟฟ้าใกล้สุด:</dt>
+                    <dd className="font-medium text-[#EFECE6]" onClick={(e) => e.stopPropagation()}>
+                      {transitInfo.directionsUrl ? (
+                        <a
+                          href={transitInfo.directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#7DD3FC] hover:text-[#EFECE6] underline"
+                          title="เปิดเส้นทางจากสถานีรถไฟฟ้าที่ใกล้ที่สุดใน Google Maps"
+                        >
+                          {transitInfo.label}
+                        </a>
+                      ) : (
+                        transitInfo.label
+                      )}
+                    </dd>
+                  </div>
+                </div>
+              )}
+
+              {venue.parking && (
+                <div className="flex items-start gap-1.5">
+                  <Car
+                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#97A3B5]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
+                    <dt className="text-[11px] text-[#97A3B5]">ที่จอดรถ:</dt>
+                    <dd className="text-[#C6CDD8]">{venue.parking}</dd>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </dl>
+
         {/* Optional venue note */}
         {venue.notes &&
           (sample ? (
-            <p className="mt-2 px-2.5 py-1.5 rounded-md bg-[#181D26] text-[11px] text-[#97A3B5]">
+            <p className="mt-2.5 px-2.5 py-1.5 rounded-md bg-[#181D26] text-[11px] text-[#97A3B5]">
               {venue.notes}
             </p>
           ) : (
@@ -188,59 +255,45 @@ export function VenueCard({
             </div>
           ))}
 
-        {/* Structured logistics block: Transit, Parking & Price/Session */}
-        <div className="mt-2.5 py-2 border-y border-[#2D3646] space-y-1.5 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[#C6CDD8] min-w-0">
-              <TrainFront className="w-3.5 h-3.5 shrink-0 text-[#97A3B5]" aria-hidden="true" />
-              <span className="truncate">{venue.transit_parking}</span>
-            </div>
-            <span className="font-semibold text-[#EFECE6] tabular-nums whitespace-nowrap">
-              {venue.price_range}
-            </span>
-          </div>
-
-          {venue.parking && (
-            <div className="flex items-center gap-1.5 text-[#97A3B5]">
-              <Car className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">{venue.parking}</span>
-            </div>
-          )}
-        </div>
-
-        {/* Action handoffs */}
+        {/* Even-width action buttons */}
         <div
-          className="mt-2.5 flex flex-wrap items-center gap-2"
+          className="mt-3 space-y-2"
           onClick={(e) => e.stopPropagation()}
         >
-          <a
-            href={venue.google_maps_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#EAE5DA] hover:bg-[#F5F2EB] text-[#13171D] text-xs font-semibold transition-colors"
+          <div
+            className={`grid gap-2 ${
+              venue.facebook_url ? 'grid-cols-2' : 'grid-cols-1'
+            }`}
           >
-            <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>เปิดใน Google Maps</span>
-          </a>
-
-          {venue.facebook_url && (
             <a
-              href={venue.facebook_url}
+              href={venue.google_maps_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#1A202B] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-3 rounded-lg bg-[#EAE5DA] hover:bg-[#F5F2EB] text-[#13171D] text-xs font-semibold transition-colors"
             >
-              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>เพจร้าน (Facebook)</span>
+              <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">เปิดใน Google Maps</span>
             </a>
-          )}
+
+            {venue.facebook_url && (
+              <a
+                href={venue.facebook_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-3 rounded-lg bg-[#1A202B] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">เพจร้าน (Facebook)</span>
+              </a>
+            )}
+          </div>
 
           {venue.booking_contact_url && (
             <a
               href={venue.booking_contact_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#2B2317] hover:bg-[#3A2E1D] border border-[#6B4D1D] text-[#F2C679] text-xs font-semibold transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 rounded-lg bg-[#2B2317] hover:bg-[#3A2E1D] border border-[#6B4D1D] text-[#F2C679] text-xs font-semibold transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{getBookingChannelLabel(venue.booking_contact_url)}</span>
@@ -250,7 +303,7 @@ export function VenueCard({
 
         {/* Card footer: detail drawer trigger + direct edit button */}
         <div
-          className="mt-2 pt-2 border-t border-[#293140] flex items-center justify-between gap-2 text-xs"
+          className="mt-2.5 pt-2 border-t border-[#293140] flex items-center justify-between gap-2 text-xs"
           onClick={(e) => e.stopPropagation()}
         >
           <button

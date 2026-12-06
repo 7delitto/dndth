@@ -18,9 +18,11 @@ import {
 } from 'lucide-react';
 import {
   formatDistanceKm,
+  formatPricePerSession,
   formatVerifiedDate,
   getBookingChannelLabel,
   isSampleVenue,
+  resolveVenueTransit,
 } from '../lib/venueHelpers';
 import type { Venue } from '../types/venue';
 import { VenueLogo } from './VenueLogo';
@@ -64,6 +66,8 @@ export function VenueDetailDrawer({
   const sample = isSampleVenue(venue);
   const closed = venue.status === 'closed';
   const photos = venue.photos ?? [];
+  const formattedPrice = formatPricePerSession(venue.price_range);
+  const transitInfo = resolveVenueTransit(venue);
 
   return (
     <>
@@ -241,7 +245,7 @@ export function VenueDetailDrawer({
                 <div>
                   <dt className="text-[#97A3B5]">ราคา / คน / Session</dt>
                   <dd className="font-semibold text-[#EFECE6] tabular-nums mt-0.5">
-                    {venue.price_range}
+                    {formattedPrice}
                   </dd>
                 </div>
               </div>
@@ -257,25 +261,40 @@ export function VenueDetailDrawer({
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
-              <Car className="w-4 h-4 text-[#97A3B5] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <dt className="text-[#97A3B5]">ที่จอดรถ</dt>
-                <dd className="font-semibold text-[#EFECE6] mt-0.5">
-                  {venue.parking || 'สอบถามทางร้าน'}
-                </dd>
+            {venue.parking && (
+              <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
+                <Car className="w-4 h-4 text-[#97A3B5] mt-0.5 shrink-0" aria-hidden="true" />
+                <div>
+                  <dt className="text-[#97A3B5]">ที่จอดรถ</dt>
+                  <dd className="font-semibold text-[#EFECE6] mt-0.5">
+                    {venue.parking}
+                  </dd>
+                </div>
               </div>
-            </div>
+            )}
 
-            <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
-              <TrainFront className="w-4 h-4 text-[#97A3B5] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <dt className="text-[#97A3B5]">การเดินทาง (BTS / MRT)</dt>
-                <dd className="font-semibold text-[#EFECE6] mt-0.5">
-                  {venue.transit_parking}
-                </dd>
+            {transitInfo && (
+              <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
+                <TrainFront className="w-4 h-4 text-[#7DD3FC] mt-0.5 shrink-0" aria-hidden="true" />
+                <div>
+                  <dt className="text-[#97A3B5]">รถไฟฟ้าใกล้สุด (BTS / MRT)</dt>
+                  <dd className="font-semibold mt-0.5">
+                    {transitInfo.directionsUrl ? (
+                      <a
+                        href={transitInfo.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#7DD3FC] hover:text-[#EFECE6] underline"
+                      >
+                        {transitInfo.label} (ดูเส้นทาง)
+                      </a>
+                    ) : (
+                      <span className="text-[#EFECE6]">{transitInfo.label}</span>
+                    )}
+                  </dd>
+                </div>
               </div>
-            </div>
+            )}
           </dl>
 
           {/* Supported RPG systems */}

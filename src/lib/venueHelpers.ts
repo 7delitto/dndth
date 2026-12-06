@@ -1,3 +1,7 @@
+import {
+  BKK_TRANSIT_STATIONS,
+  type TransitStation,
+} from '../data/bkkTransitStations';
 import type { Venue, VenueFilters } from '../types/venue';
 
 const THAI_MONTHS = [
@@ -18,6 +22,12 @@ const THAI_MONTHS = [
 export interface UserCoordinates {
   lat: number;
   lng: number;
+}
+
+export interface NearestTransitInfo {
+  label: string;
+  distanceKm?: number;
+  directionsUrl?: string;
 }
 
 /**
@@ -65,6 +75,19 @@ export function getBookingChannelLabel(url: string): string {
 }
 
 /**
+ * Formats bare numeric prices (e.g. "300" or "250-350") cleanly with "บาท/คน/Session",
+ * while leaving already-annotated Thai price text unchanged.
+ */
+export function formatPricePerSession(raw: string | undefined): string {
+  const trimmed = (raw ?? '').trim();
+  if (!trimmed) return 'สอบถามทางร้าน';
+  if (/^\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?$/.test(trimmed)) {
+    return `${trimmed} บาท/คน/Session`;
+  }
+  return trimmed;
+}
+
+/**
  * Computes straight-line distance in kilometers between two lat/lng points (Haversine).
  */
 export function calculateDistanceKm(
@@ -95,6 +118,74 @@ export function formatDistanceKm(distanceKm: number): string {
   return `${Math.round(distanceKm)} กม.`;
 }
 
+/**
+ * Finds the nearest Bangkok BTS/MRT/ARL station within maxDistanceKm (default 2.5 km).
+ * Returns null when no rail transit station is nearby.
+ */
+export function findNearestTransitStation(
+  lat: number,
+  lng: number,
+  maxDistanceKm = 2.5,
+): { station: TransitStation; distanceKm: number; directionsUrl: string } | null {
+  let closest: TransitStation | null = null;
+  let minDistance = Number.POSITIVE_INFINITY;
+
+  for (const station of BKK_TRANSIT_STATIONS) {
+    const dist = calculateDistanceKm({ lat, lng }, { lat: station.lat, lng: station.lng });
+    if (dist < minDistance) {
+      minDistance = dist;
+      closest = station;
+    }
+  }
+
+  if (!closest || minDistance > maxDistanceKm) {
+    return null;
+  }
+
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${closest.lat},${closest.lng}&destination=${lat},${lng}&travelmode=transit`;
+
+  return {
+    station: closest,
+    distanceKm: minDistance,
+    directionsUrl,
+  };
+}
+
+/**
+ * Resolves displayable BTS/MRT transit info for a venue:
+ * 1. If a real BTS/MRT/ARL station is within 2.5 km, links directly to it with distance.
+ * 2. Else if the user manually entered specific BTS/MRT text (ignoring generic placeholders), shows it.
+ * 3. Otherwise returns null so the transit row is hidden cleanly.
+ */
+export function resolveVenueTransit(venue: Venue): NearestTransitInfo | null {
+  const nearest = findNearestTransitStation(venue.lat, venue.lng, 2.5);
+  const manual = (venue.transit_parking ?? '').trim();
+  const isGenericPlaceholder =
+    !manual ||
+    manual === 'ดูเส้นทางใน Google Maps' ||
+    manual === '-';
+
+  if (nearest) {
+    const label =
+      !isGenericPlaceholder && /(?:bts|mrt|arl)/i.test(manual)
+        ? `${manual} (~${formatDistanceKm(nearest.distanceKm)})`
+        : `${nearest.station.name} (~${formatDistanceKm(nearest.distanceKm)})`;
+    return {
+      label,
+      distanceKm: nearest.distanceKm,
+      directionsUrl: nearest.directionsUrl,
+    };
+  }
+
+  if (!isGenericPlaceholder && /(?:bts|mrt|arl)/i.test(manual)) {
+    return {
+      label: manual,
+    };
+  }
+
+  return null;
+}
+
 export function filterVenues(venues: Venue[], filters: VenueFilters): Venue[] {
   const q = filters.query.trim().toLowerCase();
 
@@ -120,11 +211,14 @@ export function filterVenues(venues: Venue[], filters: VenueFilters): Venue[] {
     }
 
     if (q.length > 0) {
+      const nearest = findNearestTransitStation(venue.lat, venue.lng, 2.5);
       const searchable = [
         venue.name,
         venue.district,
         venue.province,
         venue.transit_parking,
+        venue.parking ?? '',
+        nearest?.station.name ?? '',
         venue.notes ?? '',
         ...venue.systems,
       ]
