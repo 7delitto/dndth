@@ -28,6 +28,10 @@ export interface Venue {
   google_maps_url: string;
   facebook_url: string;
   booking_contact_url?: string;
+  /** Contact phone number (e.g. "081-234-5678") */
+  phone?: string;
+  /** Line group / Line OA QR code image URL or compressed data URL */
+  line_qr_url?: string;
   last_verified: string;
   status: VenueStatus;
   notes?: string;

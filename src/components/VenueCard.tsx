@@ -10,6 +10,8 @@ import {
   MessageCircle,
   Navigation,
   Pencil,
+  Phone,
+  QrCode,
   Sparkles,
   TrainFront,
   Users,
@@ -215,7 +217,7 @@ export function VenueCard({
             </div>
           </div>
 
-          {(venue.opening_hours || venue.food_drink || venue.parking || transitInfo) && (
+          {(venue.opening_hours || venue.food_drink || venue.parking || venue.phone || venue.line_qr_url || transitInfo) && (
             <div className="pt-2 border-t border-[#262E3C] space-y-1.5">
               {venue.opening_hours && (
                 <div className="flex items-start gap-1.5">
@@ -279,6 +281,53 @@ export function VenueCard({
                   <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
                     <dt className="text-[11px] text-[#97A3B5]">ที่จอดรถ:</dt>
                     <dd className="text-[#C6CDD8]">{venue.parking}</dd>
+                  </div>
+                </div>
+              )}
+
+              {venue.phone && (
+                <div className="flex items-start gap-1.5">
+                  <Phone
+                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#34D399]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
+                    <dt className="text-[11px] text-[#97A3B5]">เบอร์โทร:</dt>
+                    <dd
+                      className="font-medium tabular-nums"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <a
+                        href={`tel:${venue.phone.replace(/[^\d+]/g, '')}`}
+                        className="text-[#34D399] hover:text-[#EFECE6] underline"
+                      >
+                        {venue.phone}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+              )}
+
+              {venue.line_qr_url && (
+                <div className="flex items-start gap-1.5">
+                  <QrCode
+                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#34D399]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
+                    <dt className="text-[11px] text-[#97A3B5]">กลุ่ม Line:</dt>
+                    <dd>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenDetail(venue);
+                        }}
+                        className="text-[#34D399] hover:text-[#EFECE6] underline font-medium cursor-pointer"
+                      >
+                        ดูภาพ QR เข้ากลุ่ม
+                      </button>
+                    </dd>
                   </div>
                 </div>
               )}

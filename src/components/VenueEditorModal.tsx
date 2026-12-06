@@ -11,7 +11,9 @@ import {
   Link2,
   MapPin,
   Pencil,
+  Phone,
   Plus,
+  QrCode,
   Sparkles,
   Trash2,
   Upload,
@@ -76,6 +78,8 @@ interface FormState {
   google_maps_url: string;
   facebook_url: string;
   booking_contact_url: string;
+  phone: string;
+  line_qr_url: string;
   status: VenueStatus;
   notes: string;
 }
@@ -112,6 +116,8 @@ function venueToFormState(venue: Venue | null, userLocation: UserCoordinates | n
       google_maps_url: '',
       facebook_url: '',
       booking_contact_url: '',
+      phone: '',
+      line_qr_url: '',
       status: 'active',
       notes: '',
     };
@@ -140,6 +146,8 @@ function venueToFormState(venue: Venue | null, userLocation: UserCoordinates | n
     google_maps_url: venue.google_maps_url,
     facebook_url: venue.facebook_url,
     booking_contact_url: venue.booking_contact_url ?? '',
+    phone: venue.phone ?? '',
+    line_qr_url: venue.line_qr_url ?? '',
     status: venue.status,
     notes: venue.notes ?? '',
   };
@@ -294,6 +302,21 @@ export function VenueEditorModal({
     }));
   };
 
+  const handleLineQrUpload = async (files: FileList | null) => {
+    const file = files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setErrorMsg(null);
+    try {
+      const compressed = await compressImageFile(file, 480, 0.85);
+      setForm((prev) => ({ ...prev, line_qr_url: compressed }));
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'อัปโหลดภาพ QR Line ไม่สำเร็จ');
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const handleGoogleMapsUrlChange = (value: string) => {
     const extracted = extractCoordsFromGoogleMapsUrl(value);
     if (extracted) {
@@ -410,6 +433,8 @@ export function VenueEditorModal({
         `https://www.google.com/maps?q=${latNum},${lngNum}`,
       facebook_url: form.facebook_url.trim(),
       booking_contact_url: form.booking_contact_url.trim() || undefined,
+      phone: form.phone.trim() || undefined,
+      line_qr_url: form.line_qr_url.trim() || undefined,
       last_verified: getCurrentYearMonth(),
       status: form.status,
       notes: form.notes.trim() || undefined,
@@ -1020,6 +1045,74 @@ export function VenueEditorModal({
                   placeholder="https://line.me/... หรือ https://discord.gg/..."
                   className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
                 />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="flex items-center gap-1.5 text-xs font-medium text-[#C6CDD8] mb-1">
+                  <Phone className="w-3.5 h-3.5 text-[#97A3B5]" aria-hidden="true" />
+                  <span>เบอร์โทรติดต่อ</span>
+                </label>
+                <input
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  placeholder="เช่น 081-234-5678"
+                  className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none tabular-nums"
+                />
+              </div>
+
+              <div>
+                <label className="flex items-center gap-1.5 text-xs font-medium text-[#C6CDD8] mb-1">
+                  <QrCode className="w-3.5 h-3.5 text-[#34D399]" aria-hidden="true" />
+                  <span>ภาพ QR เข้ากลุ่ม Line</span>
+                </label>
+                <div className="flex items-center gap-2">
+                  <label className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-[#181D26] hover:bg-[#2A3342] border border-[#394457] text-xs font-semibold text-[#EFECE6] cursor-pointer shrink-0">
+                    <Upload className="w-3.5 h-3.5 text-[#34D399]" aria-hidden="true" />
+                    <span>อัปโหลด QR</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        void handleLineQrUpload(e.target.files);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <input
+                    type="url"
+                    value={form.line_qr_url.startsWith('data:') ? '' : form.line_qr_url}
+                    onChange={(e) =>
+                      setForm({ ...form, line_qr_url: e.target.value })
+                    }
+                    placeholder={
+                      form.line_qr_url.startsWith('data:')
+                        ? 'อัปโหลดภาพ QR แล้ว'
+                        : 'หรือวาง URL ภาพ QR'
+                    }
+                    className="flex-1 min-w-0 h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-xs text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
+                  />
+                  {form.line_qr_url && (
+                    <div className="relative w-11 h-11 rounded-lg overflow-hidden border border-[#394457] bg-[#FFFFFF] shrink-0">
+                      <img
+                        src={form.line_qr_url}
+                        alt="ตัวอย่าง QR เข้ากลุ่ม Line"
+                        className="w-full h-full object-contain"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setForm({ ...form, line_qr_url: '' })}
+                        aria-label="ลบภาพ QR Line"
+                        className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#13171D] text-[#FCA5A5] flex items-center justify-center cursor-pointer"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 

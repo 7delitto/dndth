@@ -11,6 +11,8 @@ import {
   MessageCircle,
   Navigation,
   Pencil,
+  Phone,
+  QrCode,
   Sparkles,
   TrainFront,
   Users,
@@ -299,6 +301,23 @@ export function VenueDetailDrawer({
               </div>
             )}
 
+            {venue.phone && (
+              <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
+                <Phone className="w-4 h-4 text-[#34D399] mt-0.5 shrink-0" aria-hidden="true" />
+                <div>
+                  <dt className="text-[#97A3B5]">เบอร์โทรติดต่อ</dt>
+                  <dd className="font-semibold mt-0.5 tabular-nums">
+                    <a
+                      href={`tel:${venue.phone.replace(/[^\d+]/g, '')}`}
+                      className="text-[#34D399] hover:text-[#EFECE6] underline"
+                    >
+                      {venue.phone}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+            )}
+
             {transitInfo && (
               <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
                 <TrainFront className="w-4 h-4 text-[#7DD3FC] mt-0.5 shrink-0" aria-hidden="true" />
@@ -385,6 +404,32 @@ export function VenueDetailDrawer({
                 </a>
               )}
             </div>
+
+            {venue.line_qr_url && (
+              <div className="mt-1 rounded-xl bg-[#181D26] border border-[#2D3646] p-3 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setLightboxPhoto(venue.line_qr_url ?? null)}
+                  className="w-16 h-16 rounded-lg overflow-hidden bg-[#FFFFFF] border border-[#394457] shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                  title="กดเพื่อขยายภาพ QR เข้ากลุ่ม Line"
+                >
+                  <img
+                    src={venue.line_qr_url}
+                    alt={`QR เข้ากลุ่ม Line ของ ${venue.name}`}
+                    className="w-full h-full object-contain"
+                  />
+                </button>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#EFECE6]">
+                    <QrCode className="w-3.5 h-3.5 text-[#34D399]" aria-hidden="true" />
+                    <span>QR เข้ากลุ่ม Line</span>
+                  </div>
+                  <p className="text-[11px] text-[#97A3B5] mt-0.5">
+                    สแกนหรือกดที่ภาพเพื่อขยาย QR สำหรับเข้ากลุ่ม Line ของร้าน
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Direct edit footer */}
