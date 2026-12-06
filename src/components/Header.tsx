@@ -19,25 +19,12 @@ export function Header({
     <header className="shrink-0 bg-[#13171D] text-[#EFECE6] border-b-2 border-[#D98A1C]">
       <div className="h-14 lg:h-16 px-3.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div
-            className="w-9 h-9 rounded-lg bg-[#D98A1C] text-[#13171D] flex items-center justify-center shrink-0"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
-              <polygon
-                points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5"
-                stroke="#13171D"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M16 4L25.5 21H6.5L16 4Z"
-                stroke="#13171D"
-                strokeWidth="1.9"
-                strokeLinejoin="round"
-              />
-              <circle cx="16" cy="16.5" r="2" fill="#13171D" />
-            </svg>
+          <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#D98A1C]/70 bg-[#13171D] shrink-0">
+            <img
+              src="/logo.jpg"
+              alt="DND-TH Logo"
+              className="w-full h-full object-cover block"
+            />
           </div>
           <div className="flex items-baseline gap-3 min-w-0">
             <h1 className="font-display text-xl sm:text-[22px] font-bold tracking-[-0.02em] text-[#EFECE6] leading-none">
