@@ -172,13 +172,13 @@
 
 .dndth-logo-pin__frame {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   padding: 3px;
-  border-radius: 12px;
+  border-radius: 13px;
   background-color: #FFFFFF;
-  border: 2.5px solid #13171D;
-  box-shadow: 0 6px 18px rgba(7, 10, 15, 0.38);
+  border: 2.5px solid var(--dnd-accent);
+  box-shadow: 0 0 0 3px rgba(217, 138, 28, 0.26), 0 8px 22px rgba(7, 10, 15, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -193,8 +193,8 @@
   width: 11px;
   height: 11px;
   background-color: #FFFFFF;
-  border-right: 2.5px solid #13171D;
-  border-bottom: 2.5px solid #13171D;
+  border-right: 2.5px solid var(--dnd-accent);
+  border-bottom: 2.5px solid var(--dnd-accent);
   transform: translateX(-50%) rotate(45deg);
   transition: border-color 160ms ease;
 }
@@ -228,20 +228,20 @@
   top: calc(100% + 9px);
   left: 50%;
   transform: translateX(-50%);
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
-  background-color: rgba(19, 23, 29, 0.94);
-  border: 1px solid #394457;
+  background-color: #13171D;
+  border: 1.5px solid var(--dnd-accent);
   color: #EFECE6;
   font-family: 'Anuphan', 'Noto Sans Thai', sans-serif;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
-  max-width: 162px;
+  max-width: 172px;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 4px 12px rgba(7, 10, 15, 0.36);
+  box-shadow: 0 4px 14px rgba(7, 10, 15, 0.45);
   pointer-events: none;
 }
 

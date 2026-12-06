@@ -15,13 +15,31 @@ declare global {
   }
 }
 
+const GOOGLE_LIGHT_STYLE = [
+  { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.attraction', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.government', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.medical', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.place_of_worship', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.school', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.sports_complex', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+];
+
 const GOOGLE_DARK_STYLE = [
   { elementType: 'geometry', stylers: [{ color: '#1d2430' }] },
   { elementType: 'labels.text.stroke', stylers: [{ color: '#171c24' }] },
   { elementType: 'labels.text.fill', stylers: [{ color: '#9aa5b5' }] },
+  { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.attraction', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.government', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.medical', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.place_of_worship', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.school', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.sports_complex', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
   { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2b3444' }] },
   { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3b475c' }] },
   { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#d4b483' }] },
+  { featureType: 'transit.station', elementType: 'labels.text.fill', stylers: [{ color: '#7dd3fc' }] },
   { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#121821' }] },
   { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1b2b27' }] },
 ];
@@ -133,8 +151,9 @@ export function GoogleVenueMap({
           mapTypeControl: false,
           streetViewControl: false,
           fullscreenControl: false,
+          clickableIcons: false,
           zoomControl: true,
-          styles: mapTheme === 'dark' ? GOOGLE_DARK_STYLE : [],
+          styles: mapTheme === 'dark' ? GOOGLE_DARK_STYLE : GOOGLE_LIGHT_STYLE,
         });
 
         mapRef.current = map;
@@ -154,7 +173,7 @@ export function GoogleVenueMap({
   useEffect(() => {
     if (!mapRef.current) return;
     mapRef.current.setOptions({
-      styles: mapTheme === 'dark' ? GOOGLE_DARK_STYLE : [],
+      styles: mapTheme === 'dark' ? GOOGLE_DARK_STYLE : GOOGLE_LIGHT_STYLE,
     });
   }, [mapTheme]);
 
