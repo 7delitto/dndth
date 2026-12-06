@@ -18,6 +18,16 @@ import { VenueDetailDrawer } from './components/VenueDetailDrawer';
 import { VenueEditorModal } from './components/VenueEditorModal';
 import { VenueMap } from './components/VenueMap';
 import { APP_CONFIG } from './config';
+import {
+  approveCloudSubmission,
+  deleteCloudVenue,
+  fetchCloudPending,
+  fetchCloudVenues,
+  rejectCloudSubmission,
+  saveCloudVenue,
+  submitCloudPending,
+  verifyCloudAdminPin,
+} from './lib/apiClient';
 import { loadVenues } from './lib/csvLoader';
 import {
   calculateDistanceKm,
@@ -78,7 +88,7 @@ function VenueListSkeleton() {
 export function App() {
   const [baseVenues, setBaseVenues] = useState<Venue[]>([]);
   const [venues, setVenues] = useState<Venue[]>([]);
-  const [dataSource, setDataSource] = useState<'sheets' | 'local'>('local');
+  const [dataSource, setDataSource] = useState<'cloud' | 'sheets' | 'local'>('local');
   const [localEditCount, setLocalEditCount] = useState<number>(() => countLocalEdits());
   const [fallbackNotice, setFallbackNotice] = useState<string | undefined>();
   const [isLoading, setIsLoading] = useState(true);
@@ -93,10 +103,12 @@ export function App() {
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingVenue, setEditingVenue] = useState<Venue | null>(null);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminPin, setAdminPin] = useState<string | null>(null);
+  const isAdmin = adminPin !== null;
   const [pendingSubmissions, setPendingSubmissions] = useState<PendingSubmission[]>(() =>
     readPendingSubmissions(),
   );
+  const [cloudPendingCount, setCloudPendingCount] = useState<number>(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Geolocation state
@@ -141,28 +153,38 @@ export function App() {
     );
   }, []);
 
-  // Load venues, merge local edits, and gently request user location on startup
+  // Load venues from Cloudflare KV API first, falling back to Google Sheets / local venues.json
   useEffect(() => {
     const controller = new AbortController();
 
-    loadVenues(controller.signal)
-      .then((result) => {
+    async function initVenues() {
+      try {
+        const cloud = await fetchCloudVenues(controller.signal);
+        if (cloud) {
+          setVenues(cloud.venues);
+          setBaseVenues(cloud.venues);
+          setCloudPendingCount(cloud.pendingCount);
+          setDataSource('cloud');
+          return;
+        }
+
+        const result = await loadVenues(controller.signal);
         setBaseVenues(result.venues);
         setVenues(mergeVenuesWithLocalEdits(result.venues));
         setDataSource(result.source);
         setFallbackNotice(result.fallbackNotice);
         setLocalEditCount(countLocalEdits());
-      })
-      .catch((error: unknown) => {
+      } catch (error: unknown) {
         if (error instanceof DOMException && error.name === 'AbortError') {
           return;
         }
         setFallbackNotice('เกิดข้อผิดพลาดระหว่างโหลดข้อมูลร้าน');
-      })
-      .finally(() => {
+      } finally {
         setIsLoading(false);
-      });
+      }
+    }
 
+    void initVenues();
     requestUserLocation(true);
 
     return () => controller.abort();
@@ -259,9 +281,68 @@ export function App() {
     }, 4500);
   }, []);
 
+  const handleVerifyAdminPin = useCallback(
+    async (pin: string): Promise<boolean> => {
+      if (dataSource === 'cloud') {
+        const res = await verifyCloudAdminPin(pin);
+        if (res.ok) {
+          setAdminPin(pin);
+          setPendingSubmissions(res.pending);
+          setCloudPendingCount(res.pending.length);
+          return true;
+        }
+        return false;
+      }
+
+      if (pin === APP_CONFIG.ADMIN_PIN) {
+        setAdminPin(pin);
+        setPendingSubmissions(readPendingSubmissions());
+        return true;
+      }
+      return false;
+    },
+    [dataSource],
+  );
+
+  const handleOpenAdminModal = useCallback(() => {
+    setAdminModalOpen(true);
+    if (dataSource === 'cloud' && adminPin) {
+      void fetchCloudPending(adminPin).then((list) => {
+        setPendingSubmissions(list);
+        setCloudPendingCount(list.length);
+      });
+    }
+  }, [dataSource, adminPin]);
+
   const handleSaveVenue = useCallback(
-    (savedVenue: Venue, action: 'create' | 'edit', submittedBy?: string) => {
-      if (isAdmin) {
+    async (savedVenue: Venue, action: 'create' | 'edit', submittedBy?: string) => {
+      if (dataSource === 'cloud') {
+        try {
+          if (adminPin) {
+            const { venues: nextVenues } = await saveCloudVenue(adminPin, savedVenue);
+            setVenues(nextVenues);
+            setBaseVenues(nextVenues);
+            setSelectedVenueId(savedVenue.id);
+            setDrawerVenueId(savedVenue.id);
+            setEditorOpen(false);
+            showToast(`บันทึก "${savedVenue.name}" อัปเดตทุกเครื่องเรียบร้อยแล้ว`);
+            return;
+          }
+
+          const { pendingCount } = await submitCloudPending(savedVenue, action, submittedBy);
+          setCloudPendingCount(pendingCount);
+          setEditorOpen(false);
+          showToast(
+            `ส่งคำขอ "${savedVenue.name}" เรียบร้อยแล้ว — รอแอดมินตรวจสอบและอนุมัติก่อนแสดงบนหน้าเว็บ`,
+          );
+          return;
+        } catch (err) {
+          showToast(err instanceof Error ? err.message : 'เกิดข้อผิดพลาดในการบันทึก');
+          return;
+        }
+      }
+
+      if (adminPin) {
         saveVenueOverride(savedVenue);
         const nextVenues = mergeVenuesWithLocalEdits(baseVenues);
         setVenues(nextVenues);
@@ -280,11 +361,27 @@ export function App() {
         `ส่งคำขอ "${savedVenue.name}" เรียบร้อยแล้ว — รอแอดมินตรวจสอบและอนุมัติก่อนแสดงบนหน้าเว็บ`,
       );
     },
-    [baseVenues, isAdmin, showToast],
+    [baseVenues, dataSource, adminPin, showToast],
   );
 
   const handleApproveSubmission = useCallback(
-    (submissionId: string) => {
+    async (submissionId: string) => {
+      if (dataSource === 'cloud' && adminPin) {
+        try {
+          const res = await approveCloudSubmission(adminPin, submissionId);
+          setVenues(res.venues);
+          setBaseVenues(res.venues);
+          setPendingSubmissions(res.pending);
+          setCloudPendingCount(res.pending.length);
+          setSelectedVenueId(res.approvedVenue.id);
+          setDrawerVenueId(res.approvedVenue.id);
+          showToast(`อนุมัติ "${res.approvedVenue.name}" อัปเดตทุกเครื่องเรียบร้อยแล้ว`);
+        } catch {
+          showToast('อนุมัติคำขอไม่สำเร็จ');
+        }
+        return;
+      }
+
       const approved = approvePendingSubmission(submissionId);
       setPendingSubmissions(readPendingSubmissions());
       if (approved) {
@@ -295,20 +392,47 @@ export function App() {
         showToast(`อนุมัติ "${approved.name}" ขึ้นหน้าเว็บเรียบร้อยแล้ว`);
       }
     },
-    [baseVenues, showToast],
+    [baseVenues, dataSource, adminPin, showToast],
   );
 
   const handleRejectSubmission = useCallback(
-    (submissionId: string) => {
+    async (submissionId: string) => {
+      if (dataSource === 'cloud' && adminPin) {
+        try {
+          const res = await rejectCloudSubmission(adminPin, submissionId);
+          setPendingSubmissions(res.pending);
+          setCloudPendingCount(res.pending.length);
+          showToast('ลบคำขอออกจากคิวรออนุมัติแล้ว');
+        } catch {
+          showToast('ลบคำขอไม่สำเร็จ');
+        }
+        return;
+      }
+
       rejectPendingSubmission(submissionId);
       setPendingSubmissions(readPendingSubmissions());
       showToast('ลบคำขอออกจากคิวรออนุมัติแล้ว');
     },
-    [showToast],
+    [dataSource, adminPin, showToast],
   );
 
   const handleDeleteVenue = useCallback(
-    (venueId: string) => {
+    async (venueId: string) => {
+      if (dataSource === 'cloud' && adminPin) {
+        try {
+          const { venues: nextVenues } = await deleteCloudVenue(adminPin, venueId);
+          setVenues(nextVenues);
+          setBaseVenues(nextVenues);
+          if (selectedVenueId === venueId) setSelectedVenueId(null);
+          if (drawerVenueId === venueId) setDrawerVenueId(null);
+          setEditorOpen(false);
+          showToast('ลบร้านออกจากทุกเครื่องเรียบร้อยแล้ว');
+        } catch {
+          showToast('ลบร้านไม่สำเร็จ');
+        }
+        return;
+      }
+
       deleteVenueOverride(venueId);
       const nextVenues = mergeVenuesWithLocalEdits(baseVenues);
       setVenues(nextVenues);
@@ -317,7 +441,7 @@ export function App() {
       if (drawerVenueId === venueId) setDrawerVenueId(null);
       setEditorOpen(false);
     },
-    [baseVenues, selectedVenueId, drawerVenueId],
+    [baseVenues, dataSource, adminPin, selectedVenueId, drawerVenueId, showToast],
   );
 
   const handleExportJson = useCallback(() => {
@@ -328,10 +452,10 @@ export function App() {
     <div className="h-dvh flex flex-col bg-[#171C24] text-[#EFECE6] overflow-hidden">
       <Header
         totalActiveCount={activeVenueTotal}
-        pendingCount={pendingSubmissions.length}
+        pendingCount={dataSource === 'cloud' ? cloudPendingCount : pendingSubmissions.length}
         isAdmin={isAdmin}
         onOpenEditor={handleOpenAddModal}
-        onOpenAdmin={() => setAdminModalOpen(true)}
+        onOpenAdmin={handleOpenAdminModal}
       />
 
       {toastMessage && (
@@ -400,11 +524,13 @@ export function App() {
 
               <span className="inline-flex items-center gap-1 text-[11px] text-[#97A3B5]">
                 <Database className="w-3 h-3" aria-hidden="true" />
-                {localEditCount > 0
-                  ? `แก้ไขในเครื่อง (${localEditCount})`
-                  : dataSource === 'sheets'
-                    ? 'Google Sheets'
-                    : 'ฐานข้อมูลตั้งต้น'}
+                {dataSource === 'cloud'
+                  ? 'ฐานข้อมูลออนไลน์ (ซิงก์ทุกเครื่อง)'
+                  : localEditCount > 0
+                    ? `แก้ไขในเครื่อง (${localEditCount})`
+                    : dataSource === 'sheets'
+                      ? 'Google Sheets'
+                      : 'ฐานข้อมูลตั้งต้น'}
               </span>
             </div>
           </div>
@@ -585,9 +711,9 @@ export function App() {
         isAdmin={isAdmin}
         pendingItems={pendingSubmissions}
         onClose={() => setAdminModalOpen(false)}
-        onUnlock={() => setIsAdmin(true)}
+        onVerifyPin={handleVerifyAdminPin}
         onLogout={() => {
-          setIsAdmin(false);
+          setAdminPin(null);
           setAdminModalOpen(false);
         }}
         onApprove={handleApproveSubmission}

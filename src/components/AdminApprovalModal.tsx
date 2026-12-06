@@ -10,7 +10,6 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { APP_CONFIG } from '../config';
 import { formatPricePerSession } from '../lib/venueHelpers';
 import type { PendingSubmission } from '../lib/venueStore';
 import { VenueLogo } from './VenueLogo';
@@ -20,7 +19,7 @@ interface AdminApprovalModalProps {
   isAdmin: boolean;
   pendingItems: PendingSubmission[];
   onClose: () => void;
-  onUnlock: () => void;
+  onVerifyPin: (pin: string) => Promise<boolean>;
   onLogout: () => void;
   onApprove: (submissionId: string) => void;
   onReject: (submissionId: string) => void;
@@ -43,7 +42,7 @@ export function AdminApprovalModal({
   isAdmin,
   pendingItems,
   onClose,
-  onUnlock,
+  onVerifyPin,
   onLogout,
   onApprove,
   onReject,
@@ -51,6 +50,7 @@ export function AdminApprovalModal({
 }: AdminApprovalModalProps) {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState(false);
   const backdropMouseDownRef = useRef(false);
 
   useEffect(() => {
@@ -70,14 +70,21 @@ export function AdminApprovalModal({
 
   if (!isOpen) return null;
 
-  const handlePinSubmit = (event: React.FormEvent) => {
+  const handlePinSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (pinInput.trim() === APP_CONFIG.ADMIN_PIN) {
-      setPinError(null);
-      setPinInput('');
-      onUnlock();
-    } else {
-      setPinError('รหัส PIN ไม่ถูกต้อง');
+    const trimmed = pinInput.trim();
+    if (!trimmed) return;
+    setVerifying(true);
+    setPinError(null);
+    try {
+      const ok = await onVerifyPin(trimmed);
+      if (ok) {
+        setPinInput('');
+      } else {
+        setPinError('รหัส PIN ไม่ถูกต้อง');
+      }
+    } finally {
+      setVerifying(false);
     }
   };
 
@@ -154,9 +161,10 @@ export function AdminApprovalModal({
               )}
               <button
                 type="submit"
-                className="w-full min-h-[44px] rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] text-[#13171D] text-sm font-bold cursor-pointer transition-colors"
+                disabled={verifying}
+                className="w-full min-h-[44px] rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] text-[#13171D] text-sm font-bold cursor-pointer transition-colors disabled:opacity-60"
               >
-                ยืนยันรหัสแอดมิน
+                {verifying ? 'กำลังตรวจสอบ...' : 'ยืนยันรหัสแอดมิน'}
               </button>
             </div>
           </form>
