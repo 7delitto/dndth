@@ -1,13 +1,11 @@
 import { Plus } from 'lucide-react';
-import { APP_CONFIG, isPlaceholderFormUrl } from '../config';
 
 interface HeaderProps {
   totalActiveCount: number;
+  onOpenEditor: () => void;
 }
 
-export function Header({ totalActiveCount }: HeaderProps) {
-  const isPlaceholder = isPlaceholderFormUrl(APP_CONFIG.SUBMIT_VENUE_FORM_URL);
-
+export function Header({ totalActiveCount, onOpenEditor }: HeaderProps) {
   return (
     <header className="shrink-0 bg-[#13171D] text-[#EFECE6] border-b-2 border-[#D98A1C]">
       <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -42,20 +40,14 @@ export function Header({ totalActiveCount }: HeaderProps) {
           </div>
         </div>
 
-        <a
-          href={APP_CONFIG.SUBMIT_VENUE_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={
-            isPlaceholder
-              ? 'ตั้งค่าลิงก์ Google Form จริงได้ที่ src/config.ts'
-              : undefined
-          }
-          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] active:bg-[#C27812] text-[#13171D] font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors duration-150"
+        <button
+          type="button"
+          onClick={onOpenEditor}
+          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] active:bg-[#C27812] text-[#13171D] font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer"
         >
           <Plus className="w-4 h-4 stroke-[2.5] shrink-0" aria-hidden="true" />
           <span>เพิ่มร้าน / อัปเดตข้อมูล</span>
-        </a>
+        </button>
       </div>
     </header>
   );

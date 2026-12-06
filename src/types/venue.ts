@@ -11,8 +11,16 @@ export interface Venue {
   has_gm: boolean;
   private_room: boolean;
   systems: string[];
+  /** Price per person per session (e.g. "350 บาท/คน/Session") */
   price_range: string;
+  /** Advance booking lead time (e.g. "ล่วงหน้า 3 วัน") */
+  advance_booking_days?: string;
+  /** Dedicated parking information (e.g. "มีที่จอดรถในโครงการ") */
+  parking?: string;
+  /** BTS/MRT transit & access info */
   transit_parking: string;
+  /** Store atmosphere photo URLs or compressed data URLs */
+  photos?: string[];
   google_maps_url: string;
   facebook_url: string;
   booking_contact_url?: string;

@@ -12,8 +12,8 @@ import { Header } from './components/Header';
 import { MobileViewToggle, type MobileView } from './components/MobileViewToggle';
 import { VenueCard } from './components/VenueCard';
 import { VenueDetailDrawer } from './components/VenueDetailDrawer';
+import { VenueEditorModal } from './components/VenueEditorModal';
 import { VenueMap } from './components/VenueMap';
-import { APP_CONFIG, isPlaceholderFormUrl } from './config';
 import { loadVenues } from './lib/csvLoader';
 import {
   calculateDistanceKm,
@@ -23,6 +23,13 @@ import {
   getUniqueSystems,
   type UserCoordinates,
 } from './lib/venueHelpers';
+import {
+  countLocalEdits,
+  deleteVenueOverride,
+  exportVenuesJsonDownload,
+  mergeVenuesWithLocalEdits,
+  saveVenueOverride,
+} from './lib/venueStore';
 import type { Venue, VenueFilters } from './types/venue';
 
 const INITIAL_FILTERS: VenueFilters = {
@@ -60,8 +67,10 @@ function VenueListSkeleton() {
 }
 
 export function App() {
+  const [baseVenues, setBaseVenues] = useState<Venue[]>([]);
   const [venues, setVenues] = useState<Venue[]>([]);
   const [dataSource, setDataSource] = useState<'sheets' | 'local'>('local');
+  const [localEditCount, setLocalEditCount] = useState<number>(() => countLocalEdits());
   const [fallbackNotice, setFallbackNotice] = useState<string | undefined>();
   const [isLoading, setIsLoading] = useState(true);
   const [filters, setFilters] = useState<VenueFilters>(INITIAL_FILTERS);
@@ -71,6 +80,11 @@ export function App() {
   const [mobileView, setMobileView] = useState<MobileView>('list');
   const [mobileMapFiltersOpen, setMobileMapFiltersOpen] = useState(false);
 
+  // Built-in Add / Edit Venue Modal state
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [editingVenue, setEditingVenue] = useState<Venue | null>(null);
+
+  // Geolocation state
   const [userLocation, setUserLocation] = useState<UserCoordinates | null>(null);
   const [isLocating, setIsLocating] = useState(false);
   const [locationNotice, setLocationNotice] = useState<string | undefined>();
@@ -112,15 +126,17 @@ export function App() {
     );
   }, []);
 
-  // Load venues and gently request user location on startup
+  // Load venues, merge local edits, and gently request user location on startup
   useEffect(() => {
     const controller = new AbortController();
 
     loadVenues(controller.signal)
       .then((result) => {
-        setVenues(result.venues);
+        setBaseVenues(result.venues);
+        setVenues(mergeVenuesWithLocalEdits(result.venues));
         setDataSource(result.source);
         setFallbackNotice(result.fallbackNotice);
+        setLocalEditCount(countLocalEdits());
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError') {
@@ -173,7 +189,6 @@ export function App() {
   );
 
   const activeFilterCount = countActiveFilters(filters);
-  const submitPlaceholder = isPlaceholderFormUrl(APP_CONFIG.SUBMIT_VENUE_FORM_URL);
 
   const handleResetFilters = useCallback(() => {
     setFilters(INITIAL_FILTERS);
@@ -212,9 +227,52 @@ export function App() {
     }
   }, []);
 
+  const handleOpenAddModal = useCallback(() => {
+    setEditingVenue(null);
+    setEditorOpen(true);
+  }, []);
+
+  const handleOpenEditModal = useCallback((venue: Venue) => {
+    setEditingVenue(venue);
+    setEditorOpen(true);
+  }, []);
+
+  const handleSaveVenue = useCallback(
+    (savedVenue: Venue) => {
+      saveVenueOverride(savedVenue);
+      const nextVenues = mergeVenuesWithLocalEdits(baseVenues);
+      setVenues(nextVenues);
+      setLocalEditCount(countLocalEdits());
+      setSelectedVenueId(savedVenue.id);
+      setDrawerVenueId(savedVenue.id);
+      setEditorOpen(false);
+    },
+    [baseVenues],
+  );
+
+  const handleDeleteVenue = useCallback(
+    (venueId: string) => {
+      deleteVenueOverride(venueId);
+      const nextVenues = mergeVenuesWithLocalEdits(baseVenues);
+      setVenues(nextVenues);
+      setLocalEditCount(countLocalEdits());
+      if (selectedVenueId === venueId) setSelectedVenueId(null);
+      if (drawerVenueId === venueId) setDrawerVenueId(null);
+      setEditorOpen(false);
+    },
+    [baseVenues, selectedVenueId, drawerVenueId],
+  );
+
+  const handleExportJson = useCallback(() => {
+    exportVenuesJsonDownload(venues);
+  }, [venues]);
+
   return (
     <div className="h-dvh flex flex-col bg-[#171C24] text-[#EFECE6] overflow-hidden">
-      <Header totalActiveCount={activeVenueTotal} />
+      <Header
+        totalActiveCount={activeVenueTotal}
+        onOpenEditor={handleOpenAddModal}
+      />
 
       <MobileViewToggle
         activeView={mobileView}
@@ -272,7 +330,11 @@ export function App() {
 
               <span className="inline-flex items-center gap-1 text-[11px] text-[#97A3B5]">
                 <Database className="w-3 h-3" aria-hidden="true" />
-                {dataSource === 'sheets' ? 'Google Sheets' : 'ฐานข้อมูลตั้งต้น'}
+                {localEditCount > 0
+                  ? `แก้ไขในเครื่อง (${localEditCount})`
+                  : dataSource === 'sheets'
+                    ? 'Google Sheets'
+                    : 'ฐานข้อมูลตั้งต้น'}
               </span>
             </div>
           </div>
@@ -301,7 +363,7 @@ export function App() {
                     ไม่พบร้านที่ตรงกับเงื่อนไขนี้
                   </h2>
                   <p className="text-xs text-[#97A3B5] max-w-[34ch] mx-auto leading-relaxed">
-                    ลองล้างตัวกรองบางตัว เช่น ระบบเกมหรือจังหวัด หรือช่วยเพิ่มร้านที่คุณรู้จักเข้าสู่รายชื่อชุมชน
+                    ลองล้างตัวกรองบางตัว เช่น ระบบเกมหรือจังหวัด หรือกดเพิ่มร้านใหม่เข้าสู่แผนที่ได้ทันที
                   </p>
                 </div>
                 <div className="pt-1 flex flex-wrap items-center justify-center gap-2">
@@ -313,20 +375,14 @@ export function App() {
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>ล้างตัวกรองทั้งหมด</span>
                   </button>
-                  <a
-                    href={APP_CONFIG.SUBMIT_VENUE_FORM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={
-                      submitPlaceholder
-                        ? 'ตั้งค่าลิงก์ Google Form จริงได้ที่ src/config.ts'
-                        : undefined
-                    }
-                    className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-[#181D26] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold transition-colors"
+                  <button
+                    type="button"
+                    onClick={handleOpenAddModal}
+                    className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-4 rounded-lg bg-[#181D26] hover:bg-[#2A3342] border border-[#394457] text-[#EFECE6] text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>แนะนำร้านใหม่</span>
-                  </a>
+                    <span>เพิ่มร้านใหม่</span>
+                  </button>
                 </div>
               </div>
             ) : (
@@ -339,6 +395,7 @@ export function App() {
                     isSelected={venue.id === selectedVenueId}
                     onSelect={handleSelectCard}
                     onOpenDetail={handleOpenDetail}
+                    onEdit={handleOpenEditModal}
                     onHoverChange={setHoveredVenueId}
                   />
                 ))}
@@ -347,19 +404,13 @@ export function App() {
                 <footer className="pt-2 pb-4 text-center text-xs text-[#97A3B5]">
                   <p>
                     รู้จักร้านเล่น D&amp;D หรือ TRPG ที่ยังไม่อยู่ในแผนที่นี้ไหม?{' '}
-                    <a
-                      href={APP_CONFIG.SUBMIT_VENUE_FORM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={
-                        submitPlaceholder
-                          ? 'ตั้งค่าลิงก์ Google Form จริงได้ที่ src/config.ts'
-                          : undefined
-                      }
-                      className="font-semibold text-[#F2C679] hover:text-[#EFECE6] underline"
+                    <button
+                      type="button"
+                      onClick={handleOpenAddModal}
+                      className="font-semibold text-[#F2C679] hover:text-[#EFECE6] underline cursor-pointer"
                     >
-                      ช่วยส่งข้อมูลร้านเพิ่มเติม
-                    </a>
+                      เพิ่มร้านหรือแก้ไขข้อมูลได้เลย
+                    </button>
                   </p>
                 </footer>
               </>
@@ -426,8 +477,21 @@ export function App() {
           venue={drawerVenue}
           distanceKm={drawerVenue ? distanceMap.get(drawerVenue.id) : undefined}
           onClose={handleCloseDrawer}
+          onEdit={handleOpenEditModal}
         />
       </main>
+
+      {/* Built-in Add / Edit Venue Modal */}
+      <VenueEditorModal
+        isOpen={editorOpen}
+        initialVenue={editingVenue}
+        allVenues={venues}
+        userLocation={userLocation}
+        onClose={() => setEditorOpen(false)}
+        onSave={handleSaveVenue}
+        onDelete={handleDeleteVenue}
+        onExportJson={handleExportJson}
+      />
     </div>
   );
 }

@@ -1,16 +1,18 @@
 import {
+  CalendarClock,
+  Car,
   DoorClosed,
   ExternalLink,
-  Flag,
+  Image as ImageIcon,
   Info,
   MapPin,
   MessageCircle,
   Navigation,
+  Pencil,
   Sparkles,
   TrainFront,
   Users,
 } from 'lucide-react';
-import { buildReportIssueUrl, isPlaceholderFormUrl } from '../config';
 import {
   formatDistanceKm,
   formatVerifiedDate,
@@ -26,6 +28,7 @@ interface VenueCardProps {
   isSelected: boolean;
   onSelect: (venue: Venue) => void;
   onOpenDetail: (venue: Venue) => void;
+  onEdit: (venue: Venue) => void;
   onHoverChange?: (venueId: string | null) => void;
 }
 
@@ -35,12 +38,12 @@ export function VenueCard({
   isSelected,
   onSelect,
   onOpenDetail,
+  onEdit,
   onHoverChange,
 }: VenueCardProps) {
   const sample = isSampleVenue(venue);
   const closed = venue.status === 'closed';
-  const reportUrl = buildReportIssueUrl(venue.name);
-  const placeholderReport = isPlaceholderFormUrl(reportUrl);
+  const photos = venue.photos ?? [];
 
   return (
     <article
@@ -97,7 +100,7 @@ export function VenueCard({
           </div>
         </div>
 
-        {/* Service & RPG system badges */}
+        {/* Service, booking & RPG system badges */}
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {closed && (
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#2D3646] text-[#97A3B5]">
@@ -114,7 +117,7 @@ export function VenueCard({
           {venue.has_gm ? (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2A3342] text-[#DCE2EC]">
               <Sparkles className="w-3 h-3 shrink-0 text-[#D98A1C]" aria-hidden="true" />
-              มี GM ประจำร้าน
+              GM ประจำร้าน
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#1C222C] text-[#97A3B5]">
@@ -126,7 +129,14 @@ export function VenueCard({
           {venue.private_room && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2A3342] text-[#DCE2EC]">
               <DoorClosed className="w-3 h-3 shrink-0 text-[#D98A1C]" aria-hidden="true" />
-              ห้องส่วนตัว
+              Private Room
+            </span>
+          )}
+
+          {venue.advance_booking_days && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[#2B2317] border border-[#5C441E] text-[#F2C679]">
+              <CalendarClock className="w-3 h-3 shrink-0" aria-hidden="true" />
+              {venue.advance_booking_days}
             </span>
           )}
 
@@ -139,6 +149,31 @@ export function VenueCard({
             </span>
           ))}
         </div>
+
+        {/* Store atmosphere thumbnail preview if photos exist */}
+        {photos.length > 0 && (
+          <div className="mt-2.5 flex items-center gap-1.5 overflow-hidden">
+            {photos.slice(0, 3).map((src, idx) => (
+              <div
+                key={`${src.slice(0, 20)}-${idx}`}
+                className="relative w-16 h-12 rounded-md overflow-hidden border border-[#394457] bg-[#13171D] shrink-0"
+              >
+                <img
+                  src={src}
+                  alt={`บรรยากาศ ${venue.name} ${idx + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+            {photos.length > 3 && (
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#181D26] border border-[#2D3646] text-[11px] font-medium text-[#C6CDD8] tabular-nums">
+                <ImageIcon className="w-3 h-3 text-[#97A3B5]" aria-hidden="true" />
+                +{photos.length - 3} รูป
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Optional venue note */}
         {venue.notes &&
@@ -153,15 +188,24 @@ export function VenueCard({
             </div>
           ))}
 
-        {/* Structured logistics row: Transit/Parking + Tabular Price */}
-        <div className="mt-2.5 py-2 border-y border-[#2D3646] flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-1.5 text-[#C6CDD8] min-w-0">
-            <TrainFront className="w-3.5 h-3.5 shrink-0 text-[#97A3B5]" aria-hidden="true" />
-            <span className="truncate">{venue.transit_parking}</span>
+        {/* Structured logistics block: Transit, Parking & Price/Session */}
+        <div className="mt-2.5 py-2 border-y border-[#2D3646] space-y-1.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[#C6CDD8] min-w-0">
+              <TrainFront className="w-3.5 h-3.5 shrink-0 text-[#97A3B5]" aria-hidden="true" />
+              <span className="truncate">{venue.transit_parking}</span>
+            </div>
+            <span className="font-semibold text-[#EFECE6] tabular-nums whitespace-nowrap">
+              {venue.price_range}
+            </span>
           </div>
-          <span className="font-semibold text-[#EFECE6] tabular-nums whitespace-nowrap">
-            {venue.price_range}
-          </span>
+
+          {venue.parking && (
+            <div className="flex items-center gap-1.5 text-[#97A3B5]">
+              <Car className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{venue.parking}</span>
+            </div>
+          )}
         </div>
 
         {/* Action handoffs */}
@@ -204,7 +248,7 @@ export function VenueCard({
           )}
         </div>
 
-        {/* Card footer: detail drawer trigger + pre-filled issue report link */}
+        {/* Card footer: detail drawer trigger + direct edit button */}
         <div
           className="mt-2 pt-2 border-t border-[#293140] flex items-center justify-between gap-2 text-xs"
           onClick={(e) => e.stopPropagation()}
@@ -214,23 +258,17 @@ export function VenueCard({
             onClick={() => onOpenDetail(venue)}
             className="inline-flex items-center min-h-[44px] lg:min-h-[30px] text-xs font-semibold text-[#C6CDD8] hover:text-[#EFECE6] underline cursor-pointer"
           >
-            ดูรายละเอียดและพิกัด
+            ดูรายละเอียดและรูปบรรยากาศ
           </button>
 
-          <a
-            href={reportUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={
-              placeholderReport
-                ? 'ตั้งค่าลิงก์ Google Form จริงได้ที่ src/config.ts'
-                : undefined
-            }
-            className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-[30px] text-[11px] font-medium text-[#97A3B5] hover:text-[#EFECE6] underline transition-colors"
+          <button
+            type="button"
+            onClick={() => onEdit(venue)}
+            className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-[30px] text-[11px] font-semibold text-[#F2C679] hover:text-[#EFECE6] underline cursor-pointer transition-colors"
           >
-            <Flag className="w-3 h-3 shrink-0" aria-hidden="true" />
-            <span>แจ้งข้อมูลคลาดเคลื่อน / ร้านปิด</span>
-          </a>
+            <Pencil className="w-3 h-3 shrink-0" aria-hidden="true" />
+            <span>แก้ไขข้อมูลร้าน</span>
+          </button>
         </div>
       </div>
     </article>

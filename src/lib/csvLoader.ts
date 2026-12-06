@@ -116,6 +116,15 @@ export function parseVenuesFromCsv(csvText: string): Venue[] {
     const logoUrl = get('logo_url');
     const bookingContact = get('booking_contact_url');
     const notes = get('notes');
+    const advanceBooking = get('advance_booking_days');
+    const parking = get('parking');
+    const photosRaw = get('photos');
+    const photos = photosRaw
+      ? photosRaw
+          .split('|')
+          .map((item) => item.trim())
+          .filter(Boolean)
+      : [];
 
     venues.push({
       id,
@@ -129,7 +138,10 @@ export function parseVenuesFromCsv(csvText: string): Venue[] {
       private_room: parseBoolean(get('private_room')),
       systems: parseSystems(get('systems')),
       price_range: get('price_range') || 'สอบถามทางร้าน',
+      advance_booking_days: advanceBooking || undefined,
+      parking: parking || undefined,
       transit_parking: get('transit_parking') || 'ดูเส้นทางใน Google Maps',
+      photos,
       google_maps_url:
         get('google_maps_url') || `https://www.google.com/maps?q=${lat},${lng}`,
       facebook_url: get('facebook_url'),

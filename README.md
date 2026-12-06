@@ -38,8 +38,11 @@ Create a Google Sheet with the following **exact column headers** in Row 1:
 | `has_gm` | `TRUE` | `TRUE` (`มี GM ประจำร้าน`) or `FALSE` (`เช่าโต๊ะ/ห้องอย่างเดียว`) |
 | `private_room` | `TRUE` | `TRUE` (`มีห้องส่วนตัว/เก็บเสียง`) or `FALSE` |
 | `systems` | `D&D 5e \| Daggerheart \| Call of Cthulhu` | Separate systems with `\|`, `;`, or `,` |
-| `price_range` | `100-150 บาท/ชม.` | Free-text Thai price range |
-| `transit_parking` | `BTS ปุณณวิถี / มีที่จอดรถ` | BTS/MRT & parking info |
+| `price_range` | `350 บาท/คน/Session` | Price per person per session |
+| `advance_booking_days` | `ล่วงหน้าอย่างน้อย 3 วัน` | Advance booking lead time |
+| `parking` | `มีที่จอดรถในโครงการ` | Dedicated parking availability |
+| `transit_parking` | `BTS ปุณณวิถี` | BTS/MRT & transit access |
+| `photos` | `https://.../1.jpg \| https://.../2.jpg` | Optional store atmosphere photos separated by `\|` |
 | `google_maps_url` | `https://maps.google.com/...` | Direct Google Maps link |
 | `facebook_url` | `https://facebook.com/...` | Venue Facebook page URL |
 | `booking_contact_url` | `https://line.me/...` | Optional Line OA / Discord invite URL |
