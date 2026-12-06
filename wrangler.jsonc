@@ -2,6 +2,12 @@
   "name": "dndth",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    {
+      "binding": "DNDTH_KV",
+      "id": "259d968b75204beb81bfb4b5a9d86f96"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
