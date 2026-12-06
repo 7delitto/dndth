@@ -1,6 +1,7 @@
 import {
   CalendarClock,
   Car,
+  Clock,
   DoorClosed,
   ExternalLink,
   Image as ImageIcon,
@@ -12,6 +13,7 @@ import {
   Sparkles,
   TrainFront,
   Users,
+  Utensils,
   Wallet,
 } from 'lucide-react';
 import {
@@ -213,8 +215,34 @@ export function VenueCard({
             </div>
           </div>
 
-          {(venue.parking || transitInfo) && (
+          {(venue.opening_hours || venue.food_drink || venue.parking || transitInfo) && (
             <div className="pt-2 border-t border-[#262E3C] space-y-1.5">
+              {venue.opening_hours && (
+                <div className="flex items-start gap-1.5">
+                  <Clock
+                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#97A3B5]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
+                    <dt className="text-[11px] text-[#97A3B5]">เวลาเปิด-ปิด:</dt>
+                    <dd className="text-[#EFECE6] tabular-nums">{venue.opening_hours}</dd>
+                  </div>
+                </div>
+              )}
+
+              {venue.food_drink && (
+                <div className="flex items-start gap-1.5">
+                  <Utensils
+                    className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#D98A1C]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
+                    <dt className="text-[11px] text-[#97A3B5]">อาหาร/เครื่องดื่ม:</dt>
+                    <dd className="text-[#C6CDD8]">{venue.food_drink}</dd>
+                  </div>
+                </div>
+              )}
+
               {transitInfo && (
                 <div className="flex items-start gap-1.5">
                   <TrainFront

@@ -40,6 +40,8 @@ Create a Google Sheet with the following **exact column headers** in Row 1:
 | `systems` | `D&D 5e \| Daggerheart \| Call of Cthulhu` | Separate systems with `\|`, `;`, or `,` |
 | `price_range` | `350 บาท/คน/Session` | Price per person per session |
 | `advance_booking_days` | `ล่วงหน้าอย่างน้อย 3 วัน` | Advance booking lead time |
+| `opening_hours` | `13:00–22:00 (หยุดวันจันทร์)` | Opening hours & closed days |
+| `food_drink` | `มีอาหาร/เครื่องดื่มขาย` | Food & drink policy |
 | `parking` | `มีที่จอดรถในโครงการ` | Dedicated parking availability |
 | `transit_parking` | `BTS ปุณณวิถี` | BTS/MRT & transit access |
 | `photos` | `https://.../1.jpg \| https://.../2.jpg` | Optional store atmosphere photos separated by `\|` |

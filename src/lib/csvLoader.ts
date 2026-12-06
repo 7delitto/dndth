@@ -117,6 +117,8 @@ export function parseVenuesFromCsv(csvText: string): Venue[] {
     const bookingContact = get('booking_contact_url');
     const notes = get('notes');
     const advanceBooking = get('advance_booking_days');
+    const openingHours = get('opening_hours');
+    const foodDrink = get('food_drink');
     const parking = get('parking');
     const photosRaw = get('photos');
     const photos = photosRaw
@@ -139,6 +141,8 @@ export function parseVenuesFromCsv(csvText: string): Venue[] {
       systems: parseSystems(get('systems')),
       price_range: get('price_range') || 'สอบถามทางร้าน',
       advance_booking_days: advanceBooking || undefined,
+      opening_hours: openingHours || undefined,
+      food_drink: foodDrink || undefined,
       parking: parking || undefined,
       transit_parking: get('transit_parking'),
       photos,

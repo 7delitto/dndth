@@ -15,6 +15,10 @@ export interface Venue {
   price_range: string;
   /** Advance booking lead time (e.g. "ล่วงหน้า 3 วัน") */
   advance_booking_days?: string;
+  /** Opening hours & closed days (e.g. "13:00–22:00 (หยุดวันจันทร์)") */
+  opening_hours?: string;
+  /** Food & drink policy (e.g. "มีอาหาร/เครื่องดื่มขาย · นำอาหารเข้าได้") */
+  food_drink?: string;
   /** Dedicated parking information (e.g. "มีที่จอดรถในโครงการ") */
   parking?: string;
   /** BTS/MRT transit & access info */

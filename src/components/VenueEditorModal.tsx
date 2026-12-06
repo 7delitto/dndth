@@ -3,6 +3,7 @@ import {
   CalendarClock,
   Car,
   Check,
+  Clock,
   Crosshair,
   DoorClosed,
   Download,
@@ -14,6 +15,7 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  Utensils,
   X,
 } from 'lucide-react';
 import { TOP_15_TRPG_SYSTEMS } from '../data/trpgSystems';
@@ -29,6 +31,13 @@ import {
 import type { Venue, VenueStatus } from '../types/venue';
 
 const PRESET_SYSTEMS: readonly string[] = TOP_15_TRPG_SYSTEMS;
+
+const FOOD_DRINK_PRESETS = [
+  'มีอาหาร/เครื่องดื่มขาย',
+  'นำอาหารเข้าได้',
+  'มีเครื่องดื่มขาย / นำอาหารเข้าได้',
+  'งดนำอาหารเข้า',
+];
 
 const MAX_PHOTOS = 6;
 
@@ -58,6 +67,8 @@ interface FormState {
   customSystem: string;
   price_range: string;
   advance_booking_days: string;
+  opening_hours: string;
+  food_drink: string;
   parking: string;
   transit_parking: string;
   photos: string[];
@@ -92,6 +103,8 @@ function venueToFormState(venue: Venue | null, userLocation: UserCoordinates | n
       customSystem: '',
       price_range: '',
       advance_booking_days: 'ล่วงหน้าอย่างน้อย 2-3 วัน',
+      opening_hours: '',
+      food_drink: '',
       parking: '',
       transit_parking: '',
       photos: [],
@@ -118,6 +131,8 @@ function venueToFormState(venue: Venue | null, userLocation: UserCoordinates | n
     customSystem: '',
     price_range: venue.price_range,
     advance_booking_days: venue.advance_booking_days ?? '',
+    opening_hours: venue.opening_hours ?? '',
+    food_drink: venue.food_drink ?? '',
     parking: venue.parking ?? '',
     transit_parking: venue.transit_parking,
     photos: [...(venue.photos ?? [])],
@@ -385,6 +400,8 @@ export function VenueEditorModal({
       systems: form.systems.length > 0 ? form.systems : ['D&D 5e'],
       price_range: form.price_range.trim() || 'สอบถามทางร้าน',
       advance_booking_days: form.advance_booking_days.trim() || undefined,
+      opening_hours: form.opening_hours.trim() || undefined,
+      food_drink: form.food_drink.trim() || undefined,
       parking: form.parking.trim() || undefined,
       transit_parking: form.transit_parking.trim(),
       photos: form.photos,
@@ -707,6 +724,52 @@ export function VenueEditorModal({
                   placeholder="เช่น ล่วงหน้าอย่างน้อย 3 วัน"
                   className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
                 />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="flex items-center gap-1.5 text-xs font-medium text-[#C6CDD8] mb-1">
+                  <Clock className="w-3.5 h-3.5 text-[#97A3B5]" aria-hidden="true" />
+                  <span>เวลาเปิด-ปิด และวันหยุดร้าน</span>
+                </label>
+                <input
+                  type="text"
+                  value={form.opening_hours}
+                  onChange={(e) => setForm({ ...form, opening_hours: e.target.value })}
+                  placeholder="เช่น 13:00–22:00 (หยุดวันจันทร์)"
+                  className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="flex items-center gap-1.5 text-xs font-medium text-[#C6CDD8] mb-1">
+                  <Utensils className="w-3.5 h-3.5 text-[#D98A1C]" aria-hidden="true" />
+                  <span>อาหาร / เครื่องดื่ม</span>
+                </label>
+                <input
+                  type="text"
+                  value={form.food_drink}
+                  onChange={(e) => setForm({ ...form, food_drink: e.target.value })}
+                  placeholder="เช่น มีอาหารขาย / นำอาหารเข้าได้"
+                  className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
+                />
+                <div className="mt-1.5 flex flex-wrap gap-1">
+                  {FOOD_DRINK_PRESETS.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setForm({ ...form, food_drink: preset })}
+                      className={`px-2 py-0.5 rounded text-[11px] border cursor-pointer transition-colors ${
+                        form.food_drink === preset
+                          ? 'bg-[#2B2317] border-[#D98A1C] text-[#F2C679]'
+                          : 'bg-[#161B23] border-[#2D3646] text-[#97A3B5] hover:text-[#EFECE6]'
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 

@@ -254,6 +254,22 @@ export function AdminApprovalModal({
                             {v.parking || '-'}
                           </strong>
                         </div>
+                        {(v.opening_hours || v.food_drink) && (
+                          <>
+                            <div className="col-span-2">
+                              <span className="text-[#97A3B5] block">เวลาเปิด-ปิด</span>
+                              <strong className="text-[#EFECE6]">
+                                {v.opening_hours || '-'}
+                              </strong>
+                            </div>
+                            <div className="col-span-2">
+                              <span className="text-[#97A3B5] block">อาหาร / เครื่องดื่ม</span>
+                              <strong className="text-[#EFECE6]">
+                                {v.food_drink || '-'}
+                              </strong>
+                            </div>
+                          </>
+                        )}
                       </div>
 
                       {v.photos && v.photos.length > 0 && (

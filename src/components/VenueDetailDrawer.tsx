@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   CalendarClock,
   Car,
+  Clock,
   DoorClosed,
   ExternalLink,
   ImagePlus,
@@ -13,6 +14,7 @@ import {
   Sparkles,
   TrainFront,
   Users,
+  Utensils,
   Wallet,
   X,
 } from 'lucide-react';
@@ -260,6 +262,30 @@ export function VenueDetailDrawer({
                 </div>
               </div>
             </div>
+
+            {venue.opening_hours && (
+              <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
+                <Clock className="w-4 h-4 text-[#97A3B5] mt-0.5 shrink-0" aria-hidden="true" />
+                <div>
+                  <dt className="text-[#97A3B5]">เวลาเปิด-ปิด และวันหยุดร้าน</dt>
+                  <dd className="font-semibold text-[#EFECE6] tabular-nums mt-0.5">
+                    {venue.opening_hours}
+                  </dd>
+                </div>
+              </div>
+            )}
+
+            {venue.food_drink && (
+              <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
+                <Utensils className="w-4 h-4 text-[#D98A1C] mt-0.5 shrink-0" aria-hidden="true" />
+                <div>
+                  <dt className="text-[#97A3B5]">อาหาร / เครื่องดื่ม</dt>
+                  <dd className="font-semibold text-[#EFECE6] mt-0.5">
+                    {venue.food_drink}
+                  </dd>
+                </div>
+              </div>
+            )}
 
             {venue.parking && (
               <div className="flex items-start gap-2.5 pt-2 border-t border-[#2D3646]">
