@@ -96,7 +96,7 @@ export function App() {
   const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
   const [hoveredVenueId, setHoveredVenueId] = useState<string | null>(null);
   const [drawerVenueId, setDrawerVenueId] = useState<string | null>(null);
-  const [mobileView, setMobileView] = useState<MobileView>('list');
+  const [mobileView, setMobileView] = useState<MobileView>('map');
   const [mobileMapFiltersOpen, setMobileMapFiltersOpen] = useState(false);
 
   // Built-in Add / Edit Venue Modal & Admin Approval Queue state
