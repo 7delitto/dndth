@@ -166,3 +166,23 @@ export async function deleteCloudVenue(
 
   return (await res.json()) as { venues: Venue[] };
 }
+
+export async function importCloudVenues(
+  pin: string,
+  venues: Venue[],
+): Promise<{ venues: Venue[]; importedCount: number }> {
+  const res = await fetch('/api/admin/import', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Admin-Pin': pin,
+    },
+    body: JSON.stringify({ venues }),
+  });
+
+  if (!res.ok) {
+    throw new Error('นำเข้าข้อมูลร้านไม่สำเร็จ');
+  }
+
+  return (await res.json()) as { venues: Venue[]; importedCount: number };
+}

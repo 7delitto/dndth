@@ -210,6 +210,24 @@ export default {
         return json({ ok: true, venues: nextVenues, venue: body.venue });
       }
 
+      // POST /api/admin/import — bulk import / sync seed venues into KV
+      if (url.pathname === '/api/admin/import' && request.method === 'POST') {
+        const body = (await request.json()) as { venues?: Venue[] };
+        if (!Array.isArray(body.venues) || body.venues.length === 0) {
+          return json({ error: 'INVALID_PAYLOAD', message: 'ไม่มีข้อมูลร้านสำหรับนำเข้า' }, 400);
+        }
+        let nextVenues = await readVenues(kv);
+        let importedCount = 0;
+        for (const item of body.venues) {
+          if (item && item.id && item.name) {
+            nextVenues = upsertVenue(nextVenues, item);
+            importedCount += 1;
+          }
+        }
+        await kv.put(VENUES_KEY, JSON.stringify(nextVenues));
+        return json({ ok: true, venues: nextVenues, importedCount });
+      }
+
       // DELETE /api/admin/venues/:id — direct admin delete
       if (url.pathname.startsWith('/api/admin/venues/') && request.method === 'DELETE') {
         const id = decodeURIComponent(url.pathname.slice('/api/admin/venues/'.length));

@@ -18,11 +18,13 @@ import { VenueDetailDrawer } from './components/VenueDetailDrawer';
 import { VenueEditorModal } from './components/VenueEditorModal';
 import { VenueMap } from './components/VenueMap';
 import { APP_CONFIG } from './config';
+import localVenuesData from './data/venues.json';
 import {
   approveCloudSubmission,
   deleteCloudVenue,
   fetchCloudPending,
   fetchCloudVenues,
+  importCloudVenues,
   rejectCloudSubmission,
   saveCloudVenue,
   submitCloudPending,
@@ -417,6 +419,25 @@ export function App() {
     [dataSource, adminPin, showToast],
   );
 
+  const handleSyncSeedVenues = useCallback(async () => {
+    const seedVenues = localVenuesData as Venue[];
+    if (dataSource === 'cloud' && adminPin) {
+      try {
+        const res = await importCloudVenues(adminPin, seedVenues);
+        setVenues(res.venues);
+        setBaseVenues(res.venues);
+        showToast(`ซิงก์ร้านทั้งหมด ${res.importedCount} ร้านเข้าฐานข้อมูลออนไลน์เรียบร้อยแล้ว`);
+      } catch {
+        showToast('ซิงก์ข้อมูลร้านไม่สำเร็จ กรุณาลองใหม่');
+      }
+      return;
+    }
+
+    setBaseVenues(seedVenues);
+    setVenues(mergeVenuesWithLocalEdits(seedVenues));
+    showToast(`ซิงก์ร้านทั้งหมด ${seedVenues.length} ร้านเรียบร้อยแล้ว`);
+  }, [dataSource, adminPin, showToast]);
+
   const handleDeleteVenue = useCallback(
     async (venueId: string) => {
       if (dataSource === 'cloud' && adminPin) {
@@ -720,6 +741,7 @@ export function App() {
         onApprove={handleApproveSubmission}
         onReject={handleRejectSubmission}
         onExportJson={handleExportJson}
+        onSyncSeedVenues={handleSyncSeedVenues}
       />
     </div>
   );

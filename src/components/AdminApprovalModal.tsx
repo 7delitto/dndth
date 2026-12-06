@@ -6,6 +6,7 @@ import {
   Lock,
   LogOut,
   MapPin,
+  RefreshCw,
   ShieldCheck,
   Trash2,
   X,
@@ -24,6 +25,7 @@ interface AdminApprovalModalProps {
   onApprove: (submissionId: string) => void;
   onReject: (submissionId: string) => void;
   onExportJson: () => void;
+  onSyncSeedVenues: () => Promise<void>;
 }
 
 function formatSubmittedTime(iso: string): string {
@@ -47,10 +49,12 @@ export function AdminApprovalModal({
   onApprove,
   onReject,
   onExportJson,
+  onSyncSeedVenues,
 }: AdminApprovalModalProps) {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState<string | null>(null);
   const [verifying, setVerifying] = useState(false);
+  const [syncing, setSyncing] = useState(false);
   const backdropMouseDownRef = useRef(false);
 
   useEffect(() => {
@@ -316,14 +320,33 @@ export function AdminApprovalModal({
             </div>
 
             <div className="shrink-0 bg-[#181D26] border-t border-[#2D3646] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={onExportJson}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg bg-[#212834] hover:bg-[#2A3342] border border-[#394457] text-xs font-semibold text-[#C6CDD8] cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>ส่งออก venues.json (อัปขึ้นเว็บถาวร)</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={syncing}
+                  onClick={async () => {
+                    setSyncing(true);
+                    try {
+                      await onSyncSeedVenues();
+                    } finally {
+                      setSyncing(false);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg bg-[#D98A1C]/15 hover:bg-[#D98A1C]/25 border border-[#D98A1C]/40 text-xs font-semibold text-[#F2C679] cursor-pointer disabled:opacity-60"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} aria-hidden="true" />
+                  <span>{syncing ? 'กำลังซิงก์...' : 'ซิงก์รายชื่อร้านล่าสุดเข้าฐานข้อมูล'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onExportJson}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg bg-[#212834] hover:bg-[#2A3342] border border-[#394457] text-xs font-semibold text-[#C6CDD8] cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>ส่งออก venues.json</span>
+                </button>
+              </div>
 
               <button
                 type="button"
