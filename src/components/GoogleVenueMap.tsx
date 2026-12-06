@@ -16,6 +16,14 @@ declare global {
 }
 
 const GOOGLE_LIGHT_STYLE = [
+  { elementType: 'geometry', stylers: [{ saturation: -42 }, { lightness: 6 }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#5c6675' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#f5f4f0' }] },
+  { featureType: 'road.highway', elementType: 'geometry.fill', stylers: [{ color: '#e4dfd4' }] },
+  { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#cdc6b8' }] },
+  { featureType: 'road.arterial', elementType: 'geometry.fill', stylers: [{ color: '#f2f0eb' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#cad7e3' }] },
+  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#dce4d7' }] },
   { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
   { featureType: 'poi.attraction', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
   { featureType: 'poi.government', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
@@ -26,9 +34,9 @@ const GOOGLE_LIGHT_STYLE = [
 ];
 
 const GOOGLE_DARK_STYLE = [
-  { elementType: 'geometry', stylers: [{ color: '#1d2430' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#171c24' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#9aa5b5' }] },
+  { elementType: 'geometry', stylers: [{ color: '#181e28' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#13171d' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#8b97a8' }] },
   { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
   { featureType: 'poi.attraction', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
   { featureType: 'poi.government', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
@@ -36,12 +44,12 @@ const GOOGLE_DARK_STYLE = [
   { featureType: 'poi.place_of_worship', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
   { featureType: 'poi.school', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
   { featureType: 'poi.sports_complex', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
-  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2b3444' }] },
-  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3b475c' }] },
-  { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#d4b483' }] },
+  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#242d3b' }] },
+  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#313d50' }] },
+  { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#b4bcc8' }] },
   { featureType: 'transit.station', elementType: 'labels.text.fill', stylers: [{ color: '#7dd3fc' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#121821' }] },
-  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1b2b27' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#10151d' }] },
+  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#172521' }] },
 ];
 
 function loadGoogleMapsApi(apiKey: string): Promise<any> {
@@ -271,7 +279,7 @@ export function GoogleVenueMap({
           const el = document.createElement('div');
           el.style.position = 'absolute';
           el.style.zIndex = isSelected ? '100' : isHovered ? '70' : '10';
-          el.innerHTML = `<div class="dndth-logo-pin ${stateClasses}"><div class="dndth-logo-pin__frame">${innerLogo}</div><span class="dndth-logo-pin__caption">${safeName}</span></div>`;
+          el.innerHTML = `<div class="dndth-logo-pin ${stateClasses}"><div class="dndth-logo-pin__frame">${innerLogo}</div><span class="dndth-logo-pin__anchor" aria-hidden="true"></span><span class="dndth-logo-pin__caption">${safeName}</span></div>`;
           el.addEventListener('click', (e) => {
             e.stopPropagation();
             onSelectRef.current(venue);
@@ -363,8 +371,8 @@ export function GoogleVenueMap({
   return (
     <div
       className={`relative isolate w-full h-full bg-[#1A2029] ${
-        mapZoom < 13 ? 'dndth-map--compact-pins' : ''
-      }`}
+        mapTheme === 'dark' ? 'dndth-map--dark' : 'dndth-map--light'
+      } ${mapZoom < 13 ? 'dndth-map--compact-pins' : ''}`}
     >
       <div
         ref={containerRef}
