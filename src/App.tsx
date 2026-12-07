@@ -27,6 +27,7 @@ import {
   rejectCloudSubmission,
   saveCloudVenue,
   submitCloudPending,
+  testCloudAdminNotification,
   verifyCloudAdminPin,
 } from './lib/apiClient';
 import { loadVenues } from './lib/csvLoader';
@@ -437,6 +438,20 @@ export function App() {
     showToast(`ซิงก์ร้านทั้งหมด ${seedVenues.length} ร้านเรียบร้อยแล้ว`);
   }, [dataSource, adminPin, showToast]);
 
+  const handleTestNotify = useCallback(async () => {
+    if (!adminPin) return;
+    try {
+      const res = await testCloudAdminNotification(adminPin);
+      if (res.sent) {
+        showToast('ส่งข้อความทดสอบเข้า Discord แล้ว! ลองเช็กในห้อง #dndth ได้เลย');
+      } else {
+        showToast(`ส่งไม่สำเร็จ (${res.error || `HTTP ${res.status}`})`);
+      }
+    } catch {
+      showToast('ทดสอบแจ้งเตือนไม่สำเร็จ');
+    }
+  }, [adminPin, showToast]);
+
   const handleDeleteVenue = useCallback(
     async (venueId: string) => {
       if (dataSource === 'cloud' && adminPin) {
@@ -726,6 +741,7 @@ export function App() {
         onReject={handleRejectSubmission}
         onExportJson={handleExportJson}
         onSyncSeedVenues={handleSyncSeedVenues}
+        onTestNotify={handleTestNotify}
       />
     </div>
   );

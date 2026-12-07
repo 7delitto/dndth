@@ -90,7 +90,7 @@ async function sendAdminNotification(
   item: PendingSubmission,
   pendingCount: number,
   siteOrigin: string,
-): Promise<void> {
+): Promise<{ sent: boolean; status?: number; error?: string }> {
   const isEdit = item.action === 'edit';
   const title = isEdit ? '✏️ คำขอแก้ไขข้อมูลร้าน (DND-TH)' : '🆕 คำขอเพิ่มร้านใหม่ (DND-TH)';
   const location = [item.venue.district, item.venue.province].filter(Boolean).join(' · ');
@@ -107,16 +107,28 @@ async function sendAdminNotification(
   ];
   const plainText = summaryLines.join('\n');
 
-  const tasks: Promise<unknown>[] = [];
-
   const webhookUrl = env.NOTIFY_WEBHOOK_URL?.trim();
+  const tgToken = env.TELEGRAM_BOT_TOKEN?.trim();
+  const tgChatId = env.TELEGRAM_CHAT_ID?.trim();
+
+  if (!webhookUrl && !(tgToken && tgChatId)) {
+    return { sent: false, error: 'NO_WEBHOOK_CONFIGURED' };
+  }
+
+  let lastStatus: number | undefined;
+  let lastError: string | undefined;
+
   if (webhookUrl) {
-    const lower = webhookUrl.toLowerCase();
-    if (lower.includes('discord.com/api/webhooks') || lower.includes('discordapp.com/api/webhooks')) {
-      tasks.push(
-        fetch(webhookUrl, {
+    try {
+      const lower = webhookUrl.toLowerCase();
+      let res: Response;
+      if (lower.includes('discord.com/api/webhooks') || lower.includes('discordapp.com/api/webhooks')) {
+        res = await fetch(webhookUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': 'DND-TH-Notifier/1.0',
+          },
           body: JSON.stringify({
             content: `${title} — **${item.venue.name}**`,
             embeds: [
@@ -135,11 +147,9 @@ async function sendAdminNotification(
               },
             ],
           }),
-        }).catch(() => undefined),
-      );
-    } else if (lower.includes('ntfy.sh/')) {
-      tasks.push(
-        fetch(webhookUrl, {
+        });
+      } else if (lower.includes('ntfy.sh/')) {
+        res = await fetch(webhookUrl, {
           method: 'POST',
           headers: {
             Title: isEdit ? `Edit: ${item.venue.name}` : `New Venue: ${item.venue.name}`,
@@ -147,13 +157,14 @@ async function sendAdminNotification(
             Click: siteOrigin,
           },
           body: plainText,
-        }).catch(() => undefined),
-      );
-    } else {
-      tasks.push(
-        fetch(webhookUrl, {
+        });
+      } else {
+        res = await fetch(webhookUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': 'DND-TH-Notifier/1.0',
+          },
           body: JSON.stringify({
             text: plainText,
             action: item.action,
@@ -165,29 +176,41 @@ async function sendAdminNotification(
               district: item.venue.district,
             },
           }),
-        }).catch(() => undefined),
-      );
+        });
+      }
+      lastStatus = res.status;
+      if (!res.ok) {
+        lastError = (await res.text().catch(() => '')).slice(0, 180) || `HTTP ${res.status}`;
+      }
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : 'WEBHOOK_FETCH_ERROR';
     }
   }
 
-  const tgToken = env.TELEGRAM_BOT_TOKEN?.trim();
-  const tgChatId = env.TELEGRAM_CHAT_ID?.trim();
   if (tgToken && tgChatId) {
-    tasks.push(
-      fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: tgChatId,
           text: plainText,
         }),
-      }).catch(() => undefined),
-    );
+      });
+      lastStatus = res.status;
+      if (!res.ok) {
+        lastError = (await res.text().catch(() => '')).slice(0, 180) || `HTTP ${res.status}`;
+      }
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : 'TELEGRAM_FETCH_ERROR';
+    }
   }
 
-  if (tasks.length > 0) {
-    await Promise.allSettled(tasks);
-  }
+  return {
+    sent: !lastError,
+    status: lastStatus,
+    error: lastError,
+  };
 }
 
 export default {
@@ -248,12 +271,7 @@ export default {
         const updated = [item, ...current];
         await kv.put(PENDING_KEY, JSON.stringify(updated));
 
-        const notifyPromise = sendAdminNotification(env, item, updated.length, url.origin);
-        if (ctx?.waitUntil) {
-          ctx.waitUntil(notifyPromise);
-        } else {
-          await notifyPromise;
-        }
+        await sendAdminNotification(env, item, updated.length, url.origin);
 
         return json({ ok: true, submission: item, pendingCount: updated.length }, 201);
       } catch {
@@ -327,6 +345,36 @@ export default {
         const nextVenues = upsertVenue(venues, body.venue);
         await kv.put(VENUES_KEY, JSON.stringify(nextVenues));
         return json({ ok: true, venues: nextVenues, venue: body.venue });
+      }
+
+      // POST /api/admin/test-notify — send a test notification to verify webhook
+      if (url.pathname === '/api/admin/test-notify' && request.method === 'POST') {
+        const pending = await readPending(kv);
+        const testItem: PendingSubmission = {
+          submissionId: 'test-notify',
+          action: 'create',
+          submittedAt: new Date().toISOString(),
+          submittedBy: 'แอดมิน (ทดสอบระบบแจ้งเตือน)',
+          venue: {
+            id: 'test-venue',
+            name: 'ทดสอบระบบแจ้งเตือน DND-TH',
+            province: 'กรุงเทพมหานคร',
+            district: 'ทดสอบการเชื่อมต่อ Discord',
+            lat: 13.7367,
+            lng: 100.5631,
+            has_gm: true,
+            private_room: false,
+            systems: ['D&D 5e'],
+            price_range: '-',
+            transit_parking: '-',
+            google_maps_url: url.origin,
+            facebook_url: '',
+            last_verified: '2026-12',
+            status: 'active',
+          },
+        };
+        const result = await sendAdminNotification(env, testItem, pending.length, url.origin);
+        return json({ ok: result.sent, ...result });
       }
 
       // POST /api/admin/import — bulk import / sync seed venues into KV

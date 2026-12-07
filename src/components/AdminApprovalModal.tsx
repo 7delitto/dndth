@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  Bell,
   CheckCircle2,
   Clock,
   Download,
@@ -26,6 +27,7 @@ interface AdminApprovalModalProps {
   onReject: (submissionId: string) => void;
   onExportJson: () => void;
   onSyncSeedVenues: () => Promise<void>;
+  onTestNotify: () => Promise<void>;
 }
 
 function formatSubmittedTime(iso: string): string {
@@ -50,11 +52,13 @@ export function AdminApprovalModal({
   onReject,
   onExportJson,
   onSyncSeedVenues,
+  onTestNotify,
 }: AdminApprovalModalProps) {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState<string | null>(null);
   const [verifying, setVerifying] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [testingNotify, setTestingNotify] = useState(false);
   const backdropMouseDownRef = useRef(false);
 
   useEffect(() => {
@@ -336,6 +340,23 @@ export function AdminApprovalModal({
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} aria-hidden="true" />
                   <span>{syncing ? 'กำลังซิงก์...' : 'ซิงก์รายชื่อร้านล่าสุดเข้าฐานข้อมูล'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={testingNotify}
+                  onClick={async () => {
+                    setTestingNotify(true);
+                    try {
+                      await onTestNotify();
+                    } finally {
+                      setTestingNotify(false);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg bg-[#212834] hover:bg-[#2A3342] border border-[#394457] text-xs font-semibold text-[#7DD3FC] cursor-pointer disabled:opacity-60"
+                >
+                  <Bell className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{testingNotify ? 'กำลังส่ง...' : 'ทดสอบแจ้งเตือน Discord'}</span>
                 </button>
 
                 <button

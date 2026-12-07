@@ -186,3 +186,18 @@ export async function importCloudVenues(
 
   return (await res.json()) as { venues: Venue[]; importedCount: number };
 }
+
+export async function testCloudAdminNotification(
+  pin: string,
+): Promise<{ ok: boolean; sent: boolean; status?: number; error?: string }> {
+  const res = await fetch('/api/admin/test-notify', {
+    method: 'POST',
+    headers: { 'X-Admin-Pin': pin },
+  });
+
+  if (!res.ok) {
+    throw new Error('ทดสอบแจ้งเตือนไม่สำเร็จ');
+  }
+
+  return (await res.json()) as { ok: boolean; sent: boolean; status?: number; error?: string };
+}
