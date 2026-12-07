@@ -37,7 +37,6 @@ const PRESET_SYSTEMS: readonly string[] = TOP_15_TRPG_SYSTEMS;
 const FOOD_DRINK_PRESETS = [
   'มีอาหาร/เครื่องดื่มขาย',
   'นำอาหารเข้าได้',
-  'มีเครื่องดื่มขาย / นำอาหารเข้าได้',
   'งดนำอาหารเข้า',
 ];
 
@@ -779,21 +778,39 @@ export function VenueEditorModal({
                   placeholder="เช่น มีอาหารขาย / นำอาหารเข้าได้"
                   className="w-full h-11 px-3 rounded-lg bg-[#161B23] border border-[#394457] text-sm text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
                 />
-                <div className="mt-1.5 flex flex-wrap gap-1">
-                  {FOOD_DRINK_PRESETS.map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setForm({ ...form, food_drink: preset })}
-                      className={`px-2 py-0.5 rounded text-[11px] border cursor-pointer transition-colors ${
-                        form.food_drink === preset
-                          ? 'bg-[#2B2317] border-[#D98A1C] text-[#F2C679]'
-                          : 'bg-[#161B23] border-[#2D3646] text-[#97A3B5] hover:text-[#EFECE6]'
-                      }`}
-                    >
-                      {preset}
-                    </button>
-                  ))}
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {FOOD_DRINK_PRESETS.map((preset) => {
+                    const parts = form.food_drink
+                      .split(/\s*\/\s*/)
+                      .map((p) => p.trim())
+                      .filter(Boolean);
+                    const isActive = parts.includes(preset);
+                    return (
+                      <button
+                        key={preset}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => {
+                          let next = isActive
+                            ? parts.filter((p) => p !== preset)
+                            : [...parts, preset];
+                          if (!isActive && preset === 'งดนำอาหารเข้า') {
+                            next = next.filter((p) => p !== 'นำอาหารเข้าได้');
+                          } else if (!isActive && preset === 'นำอาหารเข้าได้') {
+                            next = next.filter((p) => p !== 'งดนำอาหารเข้า');
+                          }
+                          setForm({ ...form, food_drink: next.join(' / ') });
+                        }}
+                        className={`px-2.5 py-1 rounded text-[11px] font-medium border cursor-pointer transition-colors ${
+                          isActive
+                            ? 'bg-[#2B2317] border-[#D98A1C] text-[#F2C679]'
+                            : 'bg-[#161B23] border-[#2D3646] text-[#97A3B5] hover:text-[#EFECE6]'
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
