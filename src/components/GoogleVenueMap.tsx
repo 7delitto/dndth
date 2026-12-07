@@ -397,14 +397,15 @@ export function GoogleVenueMap({
             type="button"
             onClick={handleLocateMe}
             disabled={isLocating}
-            className="inline-flex items-center gap-1.5 min-h-[38px] lg:min-h-[34px] px-2.5 sm:px-3 rounded-lg hover:bg-[#212834] text-[#EFECE6] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors disabled:opacity-70"
+            aria-label="พื้นที่ของฉัน"
+            title="พื้นที่ของฉัน"
+            className="inline-flex items-center justify-center w-9 h-9 lg:w-8 lg:h-8 rounded-lg hover:bg-[#212834] text-[#EFECE6] cursor-pointer transition-colors disabled:opacity-70"
           >
             {isLocating ? (
-              <Loader2 className="w-3.5 h-3.5 text-[#38BDF8] animate-spin shrink-0" aria-hidden="true" />
+              <Loader2 className="w-4 h-4 text-[#38BDF8] animate-spin shrink-0" aria-hidden="true" />
             ) : (
-              <Crosshair className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" aria-hidden="true" />
+              <Crosshair className="w-4 h-4 text-[#38BDF8] shrink-0" aria-hidden="true" />
             )}
-            <span>{isLocating ? 'กำลังหา...' : 'พื้นที่ของฉัน'}</span>
           </button>
 
           {venues.length > 0 && (
@@ -413,10 +414,11 @@ export function GoogleVenueMap({
               <button
                 type="button"
                 onClick={handleFitAll}
-                className="inline-flex items-center gap-1.5 min-h-[38px] lg:min-h-[34px] px-2.5 sm:px-3 rounded-lg hover:bg-[#212834] text-[#C6CDD8] hover:text-[#EFECE6] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                aria-label="ดูทั้งประเทศ"
+                title="ดูทั้งประเทศ"
+                className="inline-flex items-center justify-center w-9 h-9 lg:w-8 lg:h-8 rounded-lg hover:bg-[#212834] text-[#C6CDD8] hover:text-[#EFECE6] cursor-pointer transition-colors"
               >
-                <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>ทั้งประเทศ</span>
+                <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </>
           )}
@@ -425,19 +427,14 @@ export function GoogleVenueMap({
           <button
             type="button"
             onClick={handleToggleMapTheme}
-            className="inline-flex items-center gap-1.5 min-h-[38px] lg:min-h-[34px] px-2.5 sm:px-3 rounded-lg hover:bg-[#212834] text-[#EFECE6] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+            aria-label={mapTheme === 'light' ? 'สลับเป็นแผนที่เข้ม' : 'สลับเป็นแผนที่สว่าง'}
             title={mapTheme === 'light' ? 'สลับเป็นแผนที่เข้ม' : 'สลับเป็นแผนที่สว่าง'}
+            className="inline-flex items-center justify-center w-9 h-9 lg:w-8 lg:h-8 rounded-lg hover:bg-[#212834] text-[#EFECE6] cursor-pointer transition-colors"
           >
             {mapTheme === 'light' ? (
-              <>
-                <Moon className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">แผนที่เข้ม</span>
-              </>
+              <Moon className="w-4 h-4 text-[#D98A1C] shrink-0" aria-hidden="true" />
             ) : (
-              <>
-                <Sun className="w-3.5 h-3.5 text-[#D98A1C] shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">แผนที่สว่าง</span>
-              </>
+              <Sun className="w-4 h-4 text-[#D98A1C] shrink-0" aria-hidden="true" />
             )}
           </button>
         </div>
