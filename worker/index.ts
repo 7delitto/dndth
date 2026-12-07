@@ -126,31 +126,44 @@ async function sendAdminNotification(
       const lower = webhookUrl.toLowerCase();
       let res: Response;
       if (lower.includes('discord.com/api/webhooks') || lower.includes('discordapp.com/api/webhooks')) {
+        const discordPayload = JSON.stringify({
+          content: `${title} — **${item.venue.name}**`,
+          embeds: [
+            {
+              title: item.venue.name,
+              url: siteOrigin,
+              color: isEdit ? 0xf2c679 : 0xd98a1c,
+              fields: [
+                { name: 'ประเภท', value: isEdit ? 'แก้ไขข้อมูลร้าน' : 'เพิ่มร้านใหม่', inline: true },
+                { name: 'พื้นที่', value: location || '-', inline: true },
+                { name: 'ผู้ส่งข้อมูล', value: sender, inline: true },
+                { name: 'ระบบเกม', value: systems, inline: false },
+                { name: 'คิวรออนุมัติ', value: `${pendingCount} รายการ`, inline: true },
+              ],
+              footer: { text: `กดเข้า ${siteOrigin} แล้วเปิดเมนูแอดมินเพื่ออนุมัติ` },
+            },
+          ],
+        });
+        const discordHeaders = {
+          'Content-Type': 'application/json',
+          'User-Agent': 'DND-TH-Notifier/1.0',
+        };
         res = await fetch(webhookUrl, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'User-Agent': 'DND-TH-Notifier/1.0',
-          },
-          body: JSON.stringify({
-            content: `${title} — **${item.venue.name}**`,
-            embeds: [
-              {
-                title: item.venue.name,
-                url: siteOrigin,
-                color: isEdit ? 0xf2c679 : 0xd98a1c,
-                fields: [
-                  { name: 'ประเภท', value: isEdit ? 'แก้ไขข้อมูลร้าน' : 'เพิ่มร้านใหม่', inline: true },
-                  { name: 'พื้นที่', value: location || '-', inline: true },
-                  { name: 'ผู้ส่งข้อมูล', value: sender, inline: true },
-                  { name: 'ระบบเกม', value: systems, inline: false },
-                  { name: 'คิวรออนุมัติ', value: `${pendingCount} รายการ`, inline: true },
-                ],
-                footer: { text: `กดเข้า ${siteOrigin} แล้วเปิดเมนูแอดมินเพื่ออนุมัติ` },
-              },
-            ],
-          }),
+          headers: discordHeaders,
+          body: discordPayload,
         });
+        // Fallback if Cloudflare edge hits 530/1016 routing to discord.com
+        if (res.status === 530 || res.status === 521 || res.status === 522) {
+          const altUrl = webhookUrl.replace('https://discord.com/', 'https://discordapp.com/');
+          if (altUrl !== webhookUrl) {
+            res = await fetch(altUrl, {
+              method: 'POST',
+              headers: discordHeaders,
+              body: discordPayload,
+            });
+          }
+        }
       } else if (lower.includes('ntfy.sh/')) {
         res = await fetch(webhookUrl, {
           method: 'POST',
