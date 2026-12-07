@@ -10,10 +10,17 @@ interface AssetsFetcher {
   fetch(request: Request): Promise<Response>;
 }
 
+interface ExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+}
+
 interface Env {
   ASSETS: AssetsFetcher;
   DNDTH_KV?: KVNamespace;
   ADMIN_PIN?: string;
+  NOTIFY_WEBHOOK_URL?: string;
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_CHAT_ID?: string;
 }
 
 interface PendingSubmission {
@@ -78,8 +85,113 @@ function upsertVenue(list: Venue[], incoming: Venue): Venue[] {
   return [incoming, ...list];
 }
 
+async function sendAdminNotification(
+  env: Env,
+  item: PendingSubmission,
+  pendingCount: number,
+  siteOrigin: string,
+): Promise<void> {
+  const isEdit = item.action === 'edit';
+  const title = isEdit ? '✏️ คำขอแก้ไขข้อมูลร้าน (DND-TH)' : '🆕 คำขอเพิ่มร้านใหม่ (DND-TH)';
+  const location = [item.venue.district, item.venue.province].filter(Boolean).join(' · ');
+  const systems = item.venue.systems?.slice(0, 5).join(', ') || '-';
+  const sender = item.submittedBy || 'ไม่ระบุ';
+  const summaryLines = [
+    `${title}`,
+    `ร้าน: ${item.venue.name}`,
+    `พื้นที่: ${location || '-'}`,
+    `ระบบเกม: ${systems}`,
+    `ผู้ส่ง: ${sender}`,
+    `รออนุมัติทั้งหมด: ${pendingCount} รายการ`,
+    `เปิดหน้าเว็บเพื่ออนุมัติ: ${siteOrigin}`,
+  ];
+  const plainText = summaryLines.join('\n');
+
+  const tasks: Promise<unknown>[] = [];
+
+  const webhookUrl = env.NOTIFY_WEBHOOK_URL?.trim();
+  if (webhookUrl) {
+    const lower = webhookUrl.toLowerCase();
+    if (lower.includes('discord.com/api/webhooks') || lower.includes('discordapp.com/api/webhooks')) {
+      tasks.push(
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: `${title} — **${item.venue.name}**`,
+            embeds: [
+              {
+                title: item.venue.name,
+                url: siteOrigin,
+                color: isEdit ? 0xf2c679 : 0xd98a1c,
+                fields: [
+                  { name: 'ประเภท', value: isEdit ? 'แก้ไขข้อมูลร้าน' : 'เพิ่มร้านใหม่', inline: true },
+                  { name: 'พื้นที่', value: location || '-', inline: true },
+                  { name: 'ผู้ส่งข้อมูล', value: sender, inline: true },
+                  { name: 'ระบบเกม', value: systems, inline: false },
+                  { name: 'คิวรออนุมัติ', value: `${pendingCount} รายการ`, inline: true },
+                ],
+                footer: { text: `กดเข้า ${siteOrigin} แล้วเปิดเมนูแอดมินเพื่ออนุมัติ` },
+              },
+            ],
+          }),
+        }).catch(() => undefined),
+      );
+    } else if (lower.includes('ntfy.sh/')) {
+      tasks.push(
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            Title: isEdit ? `Edit: ${item.venue.name}` : `New Venue: ${item.venue.name}`,
+            Priority: 'high',
+            Click: siteOrigin,
+          },
+          body: plainText,
+        }).catch(() => undefined),
+      );
+    } else {
+      tasks.push(
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: plainText,
+            action: item.action,
+            pendingCount,
+            venue: {
+              id: item.venue.id,
+              name: item.venue.name,
+              province: item.venue.province,
+              district: item.venue.district,
+            },
+          }),
+        }).catch(() => undefined),
+      );
+    }
+  }
+
+  const tgToken = env.TELEGRAM_BOT_TOKEN?.trim();
+  const tgChatId = env.TELEGRAM_CHAT_ID?.trim();
+  if (tgToken && tgChatId) {
+    tasks.push(
+      fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: tgChatId,
+          text: plainText,
+        }),
+      }).catch(() => undefined),
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.allSettled(tasks);
+  }
+}
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     if (!url.pathname.startsWith('/api/')) {
@@ -135,6 +247,13 @@ export default {
         const current = await readPending(kv);
         const updated = [item, ...current];
         await kv.put(PENDING_KEY, JSON.stringify(updated));
+
+        const notifyPromise = sendAdminNotification(env, item, updated.length, url.origin);
+        if (ctx?.waitUntil) {
+          ctx.waitUntil(notifyPromise);
+        } else {
+          await notifyPromise;
+        }
 
         return json({ ok: true, submission: item, pendingCount: updated.length }, 201);
       } catch {
