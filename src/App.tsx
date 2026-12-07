@@ -25,6 +25,7 @@ import {
   fetchCloudVenues,
   importCloudVenues,
   rejectCloudSubmission,
+  saveCloudAdminWebhook,
   saveCloudVenue,
   submitCloudPending,
   testCloudAdminNotification,
@@ -438,6 +439,19 @@ export function App() {
     showToast(`ซิงก์ร้านทั้งหมด ${seedVenues.length} ร้านเรียบร้อยแล้ว`);
   }, [dataSource, adminPin, showToast]);
 
+  const handleSaveWebhook = useCallback(
+    async (webhookUrl: string) => {
+      if (!adminPin) return;
+      try {
+        await saveCloudAdminWebhook(adminPin, webhookUrl);
+        showToast('บันทึกลิงก์แจ้งเตือน Discord เรียบร้อยแล้ว กด "ทดสอบแจ้งเตือน" ได้เลย');
+      } catch {
+        showToast('บันทึกลิงก์แจ้งเตือนไม่สำเร็จ');
+      }
+    },
+    [adminPin, showToast],
+  );
+
   const handleTestNotify = useCallback(async () => {
     if (!adminPin) return;
     try {
@@ -741,6 +755,7 @@ export function App() {
         onReject={handleRejectSubmission}
         onExportJson={handleExportJson}
         onSyncSeedVenues={handleSyncSeedVenues}
+        onSaveWebhook={handleSaveWebhook}
         onTestNotify={handleTestNotify}
       />
     </div>

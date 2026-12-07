@@ -33,6 +33,7 @@ interface PendingSubmission {
 
 const VENUES_KEY = 'venues_v1';
 const PENDING_KEY = 'pending_v1';
+const WEBHOOK_KEY = 'admin_webhook_v1';
 const DEFAULT_ADMIN_PIN = '8705';
 
 function json(data: unknown, status = 200): Response {
@@ -87,6 +88,7 @@ function upsertVenue(list: Venue[], incoming: Venue): Venue[] {
 
 async function sendAdminNotification(
   env: Env,
+  kv: KVNamespace,
   item: PendingSubmission,
   pendingCount: number,
   siteOrigin: string,
@@ -107,7 +109,8 @@ async function sendAdminNotification(
   ];
   const plainText = summaryLines.join('\n');
 
-  const webhookUrl = env.NOTIFY_WEBHOOK_URL?.trim();
+  const kvWebhook = (await kv.get(WEBHOOK_KEY))?.trim();
+  const webhookUrl = env.NOTIFY_WEBHOOK_URL?.trim() || kvWebhook;
   const tgToken = env.TELEGRAM_BOT_TOKEN?.trim();
   const tgChatId = env.TELEGRAM_CHAT_ID?.trim();
 
@@ -271,7 +274,7 @@ export default {
         const updated = [item, ...current];
         await kv.put(PENDING_KEY, JSON.stringify(updated));
 
-        await sendAdminNotification(env, item, updated.length, url.origin);
+        await sendAdminNotification(env, kv, item, updated.length, url.origin);
 
         return json({ ok: true, submission: item, pendingCount: updated.length }, 201);
       } catch {
@@ -347,6 +350,24 @@ export default {
         return json({ ok: true, venues: nextVenues, venue: body.venue });
       }
 
+      // GET /api/admin/webhook — check if webhook is configured
+      if (url.pathname === '/api/admin/webhook' && request.method === 'GET') {
+        const kvWebhook = (await kv.get(WEBHOOK_KEY))?.trim();
+        const activeUrl = env.NOTIFY_WEBHOOK_URL?.trim() || kvWebhook || '';
+        return json({
+          configured: Boolean(activeUrl),
+          source: env.NOTIFY_WEBHOOK_URL?.trim() ? 'env' : kvWebhook ? 'kv' : 'none',
+        });
+      }
+
+      // POST /api/admin/webhook — save webhook URL in KV (private, admin-only)
+      if (url.pathname === '/api/admin/webhook' && request.method === 'POST') {
+        const body = (await request.json()) as { webhookUrl?: string };
+        const nextUrl = (body.webhookUrl ?? '').trim();
+        await kv.put(WEBHOOK_KEY, nextUrl);
+        return json({ ok: true, configured: Boolean(nextUrl) });
+      }
+
       // POST /api/admin/test-notify — send a test notification to verify webhook
       if (url.pathname === '/api/admin/test-notify' && request.method === 'POST') {
         const pending = await readPending(kv);
@@ -373,7 +394,7 @@ export default {
             status: 'active',
           },
         };
-        const result = await sendAdminNotification(env, testItem, pending.length, url.origin);
+        const result = await sendAdminNotification(env, kv, testItem, pending.length, url.origin);
         return json({ ok: result.sent, ...result });
       }
 

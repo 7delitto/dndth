@@ -27,6 +27,7 @@ interface AdminApprovalModalProps {
   onReject: (submissionId: string) => void;
   onExportJson: () => void;
   onSyncSeedVenues: () => Promise<void>;
+  onSaveWebhook: (webhookUrl: string) => Promise<void>;
   onTestNotify: () => Promise<void>;
 }
 
@@ -52,6 +53,7 @@ export function AdminApprovalModal({
   onReject,
   onExportJson,
   onSyncSeedVenues,
+  onSaveWebhook,
   onTestNotify,
 }: AdminApprovalModalProps) {
   const [pinInput, setPinInput] = useState('');
@@ -59,6 +61,8 @@ export function AdminApprovalModal({
   const [verifying, setVerifying] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [testingNotify, setTestingNotify] = useState(false);
+  const [webhookInput, setWebhookInput] = useState('');
+  const [savingWebhook, setSavingWebhook] = useState(false);
   const backdropMouseDownRef = useRef(false);
 
   useEffect(() => {
@@ -323,7 +327,34 @@ export function AdminApprovalModal({
               )}
             </div>
 
-            <div className="shrink-0 bg-[#181D26] border-t border-[#2D3646] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="shrink-0 bg-[#181D26] border-t border-[#2D3646] px-5 py-3 space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="url"
+                  value={webhookInput}
+                  onChange={(e) => setWebhookInput(e.target.value)}
+                  placeholder="วางลิงก์ Discord Webhook URL เพื่อรับแจ้งเตือนทันที..."
+                  className="flex-1 min-w-[200px] h-10 px-3 rounded-lg bg-[#13171D] border border-[#394457] text-xs text-[#EFECE6] placeholder:text-[#7E8B9E] focus:border-[#D98A1C] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  disabled={savingWebhook || !webhookInput.trim()}
+                  onClick={async () => {
+                    setSavingWebhook(true);
+                    try {
+                      await onSaveWebhook(webhookInput.trim());
+                      setWebhookInput('');
+                    } finally {
+                      setSavingWebhook(false);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg bg-[#D98A1C] hover:bg-[#E59A2C] text-xs font-bold text-[#13171D] cursor-pointer disabled:opacity-50"
+                >
+                  <span>{savingWebhook ? 'กำลังบันทึก...' : 'บันทึกลิงก์แจ้งเตือน'}</span>
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -377,6 +408,7 @@ export function AdminApprovalModal({
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>ออกจากโหมดแอดมิน</span>
               </button>
+              </div>
             </div>
           </>
         )}

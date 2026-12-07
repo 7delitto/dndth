@@ -201,3 +201,23 @@ export async function testCloudAdminNotification(
 
   return (await res.json()) as { ok: boolean; sent: boolean; status?: number; error?: string };
 }
+
+export async function saveCloudAdminWebhook(
+  pin: string,
+  webhookUrl: string,
+): Promise<{ ok: boolean; configured: boolean }> {
+  const res = await fetch('/api/admin/webhook', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Admin-Pin': pin,
+    },
+    body: JSON.stringify({ webhookUrl }),
+  });
+
+  if (!res.ok) {
+    throw new Error('บันทึกลิงก์แจ้งเตือนไม่สำเร็จ');
+  }
+
+  return (await res.json()) as { ok: boolean; configured: boolean };
+}
